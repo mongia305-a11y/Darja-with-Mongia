@@ -1,0 +1,23 @@
+/* Launch booking link across the existing website navigation. */
+body > :is(.navbar,.site-header) nav a.darja-nav-book {
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:44px!important;
+  padding:8px 16px!important;
+  border:1px solid #cc8da9!important;
+  border-radius:999px!important;
+  background:#edb6cc!important;
+  color:#392e36!important;
+  font-size:14px!important;
+  font-weight:700!important;
+  line-height:1.35!important;
+  text-decoration:none!important;
+}
+body > :is(.navbar,.site-header) nav a.darja-nav-book:hover {
+  background:#f4c9d9!important;
+}
+body > :is(.navbar,.site-header) nav a.darja-nav-book:focus-visible {
+  outline:3px solid #794366!important;
+  outline-offset:3px!important;
+}
