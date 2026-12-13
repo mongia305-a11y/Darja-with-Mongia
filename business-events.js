@@ -55,6 +55,9 @@
     if (url.protocol !== "https:") return null;
     var host = url.hostname.toLowerCase();
     var path = url.pathname.replace(/\/$/, "");
+    if (host === "darjawithmongia.setmore.com") {
+      return { name: "lesson_booking_click", destination: "setmore" };
+    }
     if (host === "payhip.com" && path === "/b/qpQJc") {
       return { name: "guide_purchase_click", destination: "payhip" };
     }
