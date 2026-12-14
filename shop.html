@@ -12,14 +12,14 @@
   <link rel="stylesheet" href="shop.css">
   <script src="theme.js?v=1" defer></script>
   <script src="cookie-consent-9ecc6df2d99d.js?v=3" defer></script>
+  <link rel="stylesheet" href="/site-navigation.css">
+  <script defer src="/site-navigation.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to shop</a>
-  <header class="shop-header site-header">
+  <header class="shop-header site-header darja-site-header">
     <a class="brand" href="index.html" aria-label="Darja with Mongia home"><img src="images/full-logo.png" alt="Darja with Mongia" width="1942" height="809"></a>
-    <nav aria-label="Main website navigation">
-      <a href="index.html">Home</a><a href="free-lessons.html">Free Lessons</a><a href="podcast.html">Podcast</a><a href="index.html#about">About</a><a href="shop.html" aria-current="page">Shop</a>
-    </nav>
+    <nav class="darja-navigation" aria-label="Main website navigation" data-darja-navigation><a href="/">Home</a> <a href="/free-lessons.html">Free Lessons</a> <a href="/live-lessons/">Live Lessons</a> <a href="/placement-test.html">Level Test</a> <a href="/podcast.html">Podcast</a> <a href="/shop/">Shop</a> <a href="/meet-your-teacher/">About</a> <a href="/live-lessons/#lesson-options">Book a Lesson</a></nav>
   </header>
   <main id="main">
     <section class="shop-hero" aria-labelledby="shop-title">
@@ -80,7 +80,7 @@
       <p><a class="button secondary" href="survival-guide-audio.html#collection">Open the full audio library in a new page →</a></p>
     </section>
   </main>
-  <footer class="shop-footer"><div><img src="images/full-logo.png" alt="Darja with Mongia" width="1942" height="809"><p>A little more Darja, every day.</p></div><nav aria-label="Footer navigation"><a href="index.html">Home</a><a href="free-lessons.html">Free Lessons</a><a href="podcast.html">Podcast</a><a href="mailto:contact@darjawithmongia.com">Contact</a></nav><small>© 2026 Darja with Mongia</small></footer>
+  <footer data-darja-footer class="shop-footer"><div><img src="images/full-logo.png" alt="Darja with Mongia" width="1942" height="809"><p>A little more Darja, every day.</p></div><nav aria-label="Footer navigation"><a href="index.html">Home</a><a href="free-lessons.html">Free Lessons</a><a href="podcast.html">Podcast</a><a href="mailto:contact@darjawithmongia.com">Contact</a></nav><small>© 2026 Darja with Mongia</small></footer>
   <script>
     (() => {
       const frame = document.getElementById('shop-audio');

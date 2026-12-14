@@ -76,38 +76,20 @@
   <link rel="stylesheet" href="learning-layout.css?v=dark1">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="site-polish.css?v=1">
-<script src="business-events.js?v=2" defer></script></head>
+<script src="business-events.js?v=2" defer></script>  <link rel="stylesheet" href="/site-navigation.css">
+  <script defer src="/site-navigation.js"></script>
+</head>
 <body class="podcast-page">
-<header class="navbar">
+<header class="navbar darja-site-header">
     <a href="index.html" class="logo logo-only">
       <img src="images/full-logo.png" alt="Darja with Mongia" width="1942" height="809" srcset="images/performance/full-logo-a1aa5bfd1b-240.webp 240w, images/performance/full-logo-a1aa5bfd1b-480.webp 480w, images/performance/full-logo-a1aa5bfd1b-1942.webp 1942w" sizes="(max-width: 700px) 156px, 170px">
     </a>
 
-    <nav class="podcast-nav" aria-label="Main navigation" data-lesson-menu-nav>
-      <a href="index.html">Home</a>
-      <div class="lesson-menu" data-lesson-menu>
-        <a class="lesson-menu-link" href="free-lessons.html">Free Lessons</a>
-        <button class="lesson-menu-toggle" type="button" aria-expanded="false" aria-controls="free-lessons-topics" aria-label="Open Free Lessons topics">
-          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-        </button>
-        <ul class="lesson-menu-list" id="free-lessons-topics" hidden>
-          <li><a href="free-lessons.html#start-here">Start here · Beginners</a></li>
-          <li><a href="free-lessons.html">All free lessons</a></li>
-          <li><a href="free-lessons.html?category=vocabulary#lessons">Vocabulary</a></li>
-          <li><a href="free-lessons.html?category=conversation#lessons">Conversations</a></li>
-          <li><a href="free-lessons.html?category=grammar#lessons">Grammar</a></li>
-          <li><a href="free-lessons.html?category=culture#lessons">Tunisian culture</a></li>
-        </ul>
-      </div>
-      <a href="podcast.html" aria-current="page">Podcast</a>
-  
-      <a href="index.html#about">About</a>
-      <a href="shop/">Shop</a>
-    </nav>
+    <nav class="darja-navigation" aria-label="Main website navigation" data-darja-navigation><a href="/">Home</a> <a href="/free-lessons.html">Free Lessons</a> <a href="/live-lessons/">Live Lessons</a> <a href="/placement-test.html">Level Test</a> <a href="/podcast.html">Podcast</a> <a href="/shop/">Shop</a> <a href="/meet-your-teacher/">About</a> <a href="/live-lessons/#lesson-options">Book a Lesson</a></nav>
   </header>
   <main class="transcript-page">
     <section class="transcript-hero" aria-labelledby="podcast-title">
-      <span class="transcript-label">Listen. Read. Practise.</span>
+      <span class="transcript-label">A7ki Tounsi</span>
       <h1 id="podcast-title">Speak Tunisian Arabic <em>Podcast</em></h1>
       <p>Listen on your favourite podcast platform. Read along with the free episode transcripts and practise with short exercises.</p>
 <div class="podcast-platforms">
@@ -205,5 +187,6 @@
       </div>
     </section>
   </main>
+<footer data-darja-footer></footer>
 </body>
 </html>

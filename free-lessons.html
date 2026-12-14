@@ -227,41 +227,19 @@
   
   <link rel="stylesheet" href="site-polish.css?v=1">
 <script src="business-events.js?v=2" defer></script><style>.lesson-card .card-image img.colors-lesson-poster{object-fit:contain;object-position:center;background:#f9f7ff}</style>
+  <link rel="stylesheet" href="/site-navigation.css">
+  <script defer src="/site-navigation.js"></script>
+<link rel="stylesheet" href="/learning-paths.css">
 </head>
 <body class="lesson-library-page">
-  <header class="navbar">
+  <header class="navbar darja-site-header">
     <a class="brand-logo" href="index.html#home" aria-label="Darja with Mongia home">
       <img src="images/full-logo.png" alt="Darja with Mongia" width="1942" height="809" srcset="images/performance/full-logo-a1aa5bfd1b-240.webp 240w, images/performance/full-logo-a1aa5bfd1b-480.webp 480w, images/performance/full-logo-a1aa5bfd1b-1942.webp 1942w" sizes="(max-width: 700px) 156px, 170px">
     </a>
-    <nav class="site-nav" aria-label="Main website navigation" data-lesson-menu-nav>
-      <a href="index.html#home">Home</a>
-      <div class="lesson-menu" data-lesson-menu>
-        <a href="free-lessons.html" class="active lesson-menu-link">Free Lessons</a>
-        <button class="lesson-menu-toggle" type="button" aria-expanded="false" aria-controls="free-lessons-topics" aria-label="Open Free Lessons topics">
-          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-        </button>
-        <ul class="lesson-menu-list" id="free-lessons-topics" hidden>
-          <li><a href="free-lessons.html#start-here">Start here · Beginners</a></li>
-          <li><a href="free-lessons.html">All free lessons</a></li>
-          <li><a href="free-lessons.html?category=vocabulary#lessons">Vocabulary</a></li>
-          <li><a href="free-lessons.html?category=conversation#lessons">Conversations</a></li>
-          <li><a href="free-lessons.html?category=grammar#lessons">Grammar</a></li>
-          <li><a href="free-lessons.html?category=culture#lessons">Tunisian culture</a></li>
-        </ul>
-      </div>
-      <a href="index.html#podcast">Podcast</a>
-      <a href="index.html#about">About</a>
-      <a href="shop/">Shop</a>
-    </nav>
-    <button class="hamburger" id="menuButton" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav class="darja-navigation" aria-label="Main website navigation" data-darja-navigation><a href="/">Home</a> <a href="/free-lessons.html">Free Lessons</a> <a href="/live-lessons/">Live Lessons</a> <a href="/placement-test.html">Level Test</a> <a href="/podcast.html">Podcast</a> <a href="/shop/">Shop</a> <a href="/meet-your-teacher/">About</a> <a href="/live-lessons/#lesson-options">Book a Lesson</a></nav>
+
   </header>
-  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
-    <a href="index.html#home">Home</a>
-    <a href="free-lessons.html" class="active">Free Lessons</a>
-    <a href="index.html#podcast">Podcast</a>
-    <a href="index.html#about">About</a>
-    <a href="shop/">Shop</a>
-  </nav>
+
 
   <main>
     <section class="intro wrap">
@@ -284,7 +262,11 @@
       <a class="beginner-all-link" href="#lessons">Browse all free lessons below ↓</a>
     </section>
 
-    <div class="categories wrap" role="group" aria-label="Lesson categories">
+    <div class="wrap"><div class="darja-lesson-search">
+        <label for="lessonSearch">Search free lessons</label>
+        <input id="lessonSearch" type="search" placeholder="Try greetings, colors or pronouns">
+      </div></div>
+      <div class="categories wrap" role="group" aria-label="Lesson categories">
       <button class="category active" data-filter="all">All lessons</button>
       <button class="category" data-filter="vocabulary">Vocabulary</button>
       <button class="category" data-filter="conversation">Conversation</button>
@@ -292,14 +274,14 @@
       <button class="category" data-filter="culture">Culture</button>
     </div>
 
-    <section id="lessons" class="lessons wrap" aria-live="polite">
+    <section id="lessons" class="lessons wrap">
       <div class="section-head">
         <div><h2 id="sectionTitle" tabindex="-1">All lessons</h2><p>Short lessons you can study at your own pace.</p></div>
-        <span class="count" id="count">8 lessons</span>
+        <span class="count" id="count" role="status"></span>
       </div>
 
       <div class="grid" id="lessonGrid">
-        <a class="lesson-card" href="rooms-of-the-house.html" data-category="vocabulary" aria-label="Open Rooms of the House lesson">
+        <a class="lesson-card" href="rooms-of-the-house.html" data-category="vocabulary">
           <div class="card-image">
            
           <img src="images/performance/rooms-poster-74e1afe012-original.png" alt="Illustrated Rooms of the House lesson poster" width="1024" height="1536" srcset="images/performance/rooms-poster-74e1afe012-240.webp 240w, images/performance/rooms-poster-74e1afe012-480.webp 480w, images/performance/rooms-poster-74e1afe012-768.webp 768w, images/performance/rooms-poster-74e1afe012-1024.webp 1024w" sizes="(max-width: 640px) 90vw, (max-width: 980px) 45vw, 330px">
@@ -316,7 +298,7 @@
         </a>
 
 
-        <a class="lesson-card" href="furniture-of-the-house.html" data-category="vocabulary" aria-label="Open Furniture of the House lesson">
+        <a class="lesson-card" href="furniture-of-the-house.html" data-category="vocabulary">
           <div class="card-image">
             <img src="images/lesson-02/furniture-of-the-house-poster.jpg" alt="Furniture of the House lesson poster" width="1024" height="1536" srcset="images/performance/furniture-of-the-house-poster-bb32e43208-240.webp 240w, images/lesson-02/furniture-of-the-house-poster.jpg 1024w" sizes="(max-width: 640px) 90vw, (max-width: 980px) 45vw, 330px">
             <span class="free-badge">FREE</span>
@@ -330,7 +312,7 @@
             <span class="open">Open lesson <span aria-hidden="true">→</span></span>
           </div>
         </a>
-        <a class="lesson-card" href="farm-animals.html" data-category="vocabulary" aria-label="Open Farm Animals lesson">
+        <a class="lesson-card" href="farm-animals.html" data-category="vocabulary">
   <div class="card-image">
     <img src="images/farm-animals-poster.png" alt="Farm Animals lesson poster" width="1024" height="1536" srcset="images/performance/farm-animals-poster-40c45e7f98-240.webp 240w, images/performance/farm-animals-poster-40c45e7f98-480.webp 480w, images/performance/farm-animals-poster-40c45e7f98-768.webp 768w, images/performance/farm-animals-poster-40c45e7f98-1024.webp 1024w" sizes="(max-width: 640px) 90vw, (max-width: 980px) 45vw, 330px">
     <span class="free-badge">FREE</span>
@@ -344,7 +326,7 @@
     <span class="open">Open lesson <span aria-hidden="true">→</span></span>
   </div>
 </a>
-        <a class="lesson-card" href="colors.html" data-category="vocabulary" aria-label="Open Colors in Tunisian Arabic lesson">
+        <a class="lesson-card" href="colors.html" data-category="vocabulary">
           <div class="card-image">
             <img src="images/lesson-04/colors-poster-v2.png?v=original" class="colors-lesson-poster" alt="Colors — الألوان: white, black, red, blue, green and yellow" loading="lazy" width="577" height="556" srcset="images/performance/colors-poster-v2-3b4740811d-240.webp 240w, images/performance/colors-poster-v2-3b4740811d-480.webp 480w, images/performance/colors-poster-v2-3b4740811d-577.webp 577w" sizes="(max-width: 640px) 90vw, (max-width: 980px) 45vw, 330px">
             <span class="free-badge">FREE</span>
@@ -358,7 +340,7 @@
             <span class="open">Open lesson <span aria-hidden="true">→</span></span>
           </div>
         </a>
-        <a class="lesson-card" href="conversation-01-meeting-someone.html" data-category="conversation" aria-label="Open Meeting Someone for the First Time lesson">
+        <a class="lesson-card" href="conversation-01-meeting-someone.html" data-category="conversation">
           <div class="card-image">
             <img src="images/conversation-01-meeting-someone-poster.jpg" alt="Meeting Someone for the First Time conversation lesson poster" width="1200" height="1200" srcset="images/performance/conversation-01-meeting-someone-poster-c2257b689d-240.webp 240w, images/conversation-01-meeting-someone-poster.jpg 1200w" sizes="(max-width: 640px) 90vw, (max-width: 980px) 45vw, 330px">
             <span class="free-badge">FREE</span>
@@ -372,7 +354,7 @@
             <span class="open">Open lesson <span aria-hidden="true">→</span></span>
           </div>
         </a>
-<a class="lesson-card" href="conversation-lesson-02.html" data-category="conversation" aria-label="Open Conversation 02: When You Don’t Understand">
+<a class="lesson-card" href="conversation-lesson-02.html" data-category="conversation">
           <div class="card-image">
             <img src="images/performance/conversation-illustration-8fcd4e658d-original.jpg" alt="A Tunisian woman greeting a learner who does not understand" width="1536" height="1024" srcset="images/performance/conversation-illustration-8fcd4e658d-240.webp 240w, images/performance/conversation-illustration-8fcd4e658d-480.webp 480w, images/performance/conversation-illustration-8fcd4e658d-original.jpg 1536w" sizes="(max-width: 640px) 90vw, (max-width: 980px) 45vw, 330px">
             <span class="free-badge">FREE</span>
@@ -386,7 +368,7 @@
             <span class="open">Open lesson <span aria-hidden="true">→</span></span>
           </div>
         </a>
-        <a class="lesson-card" href="conversation-03-restaurant.html" data-category="conversation" aria-label="Open Conversation 03: At a Restaurant">
+        <a class="lesson-card" href="conversation-03-restaurant.html" data-category="conversation">
           <div class="card-image">
             <img src="images/conversation-03-restaurant-card.webp" alt="Diners sharing a meal in a Tunisian restaurant" width="640" height="349" loading="lazy">
             <span class="free-badge">FREE</span>
@@ -400,11 +382,11 @@
             <span class="open">Open lesson <span aria-hidden="true">→</span></span>
           </div>
         </a>
-        <a class="lesson-card" href="grammar-lesson-01-subject-pronouns.html" data-category="grammar" aria-label="Open Grammar Lesson 01: Subject Pronouns">
+        <a class="lesson-card" href="grammar-lesson-01-subject-pronouns.html" data-category="grammar">
           <div class="card-image"><svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="I, you and we: Tunisian Arabic subject pronouns" class="grammar-thumbnail"><rect width="640" height="400" fill="#f2eaf4"/><rect x="51" y="76" width="160" height="235" rx="23" fill="#fff"/><rect x="241" y="76" width="160" height="235" rx="23" fill="#fff"/><rect x="431" y="76" width="160" height="235" rx="23" fill="#fff"/><g fill="#b16c90"><circle cx="131" cy="129" r="17"/><path d="M103 183v-8a28 28 0 0 1 56 0v8Z"/><circle cx="321" cy="129" r="17"/><path d="M293 183v-8a28 28 0 0 1 56 0v8Z"/></g><g fill="#697987"><circle cx="489" cy="139" r="12"/><path d="M471 181v-5a18 18 0 0 1 36 0v5Z"/><circle cx="535" cy="139" r="12"/><path d="M517 181v-5a18 18 0 0 1 36 0v5Z"/></g><g text-anchor="middle" fill="#536577" font-size="42" font-family="'Noto Naskh Arabic',serif"><text x="131" y="236" lang="ar">أنا</text><text x="321" y="236" lang="ar">إنتي</text><text x="511" y="236" lang="ar">أحنا</text></g><g text-anchor="middle" fill="#8f4b6a" font-size="18" font-family="Poppins,sans-serif"><text x="131" y="273">I</text><text x="321" y="273">You</text><text x="511" y="273">We</text></g></svg><span class="free-badge">FREE</span><span class="number">GRAMMAR 01</span></div>
           <div class="card-body"><div class="meta"><span>Grammar</span><span>Beginner · A1</span></div><h3>Subject Pronouns</h3><div class="arabic" lang="ar" dir="rtl">الضمائر الشخصية</div><p class="description">Learn seven pronouns, build simple sentences and practise with a short conversation and quiz.</p><span class="open">Open lesson <span aria-hidden="true">→</span></span></div>
         </a>
-        <a class="lesson-card" href="culture-lesson-01-traditional-clothing.html" data-category="culture" aria-label="Open Culture Lesson 01: Traditional Tunisian Clothing">
+        <a class="lesson-card" href="culture-lesson-01-traditional-clothing.html" data-category="culture">
           <div class="card-image">
             <img src="images/culture-lesson-01/jebba.webp" alt="An embroidered Tunisian jebba" width="1200" height="900" loading="lazy" srcset="images/performance/jebba-1ca6812ff7-240.webp 240w, images/performance/jebba-1ca6812ff7-480.webp 480w, images/culture-lesson-01/jebba.webp 1200w" sizes="(max-width: 640px) 90vw, (max-width: 980px) 45vw, 330px">
             <span class="free-badge">FREE</span>
@@ -427,16 +409,17 @@
       </nav>
 
       <div class="empty" id="emptyState">
-        <strong>More free lessons are coming soon</strong>
-        Choose “All lessons” or “Vocabulary” to open a lesson.
+        <strong>No matching lessons</strong>
+        Try another search or choose a different category.
       </div>
     </section>
   </main>
 
-  <footer>© Darja with Mongia · Learn Tunisian Arabic</footer>
+  <footer data-darja-footer>© Darja with Mongia · Learn Tunisian Arabic</footer>
 
   <script>
     const buttons = document.querySelectorAll('.category');
+    const search = document.getElementById("lessonSearch");
     const cards = Array.from(document.querySelectorAll('.lesson-card'));
     const empty = document.getElementById('emptyState');
     const grid = document.getElementById('lessonGrid');
@@ -455,7 +438,11 @@
     let currentFilter = categoryFromUrl();
 
     function renderLessons(moveToLessons = false) {
-      const matching = cards.filter(card => currentFilter === 'all' || card.dataset.category === currentFilter);
+      const words = search.value.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
+      const matching = cards.filter(card =>
+        (currentFilter === 'all' || card.dataset.category === currentFilter)
+        && words.every(word => card.textContent.toLocaleLowerCase().includes(word)));
+      count.setAttribute('role', 'status');
       const totalPages = Math.max(1, Math.ceil(matching.length / lessonsPerPage));
       currentPage = Math.min(Math.max(1, currentPage), totalPages);
       const start = (currentPage - 1) * lessonsPerPage;
@@ -522,19 +509,13 @@
       renderLessons();
     }
 
+    search.addEventListener('input', () => { currentPage = 1; renderLessons(); });
     buttons.forEach(button => button.addEventListener('click', () => selectCategory(button.dataset.filter, true)));
     window.addEventListener('popstate', () => selectCategory(categoryFromUrl()));
     previousPage.addEventListener('click', () => { currentPage -= 1; renderLessons(true); });
     nextPage.addEventListener('click', () => { currentPage += 1; renderLessons(true); });
     selectCategory(currentFilter);
 
-    const menuButton = document.getElementById('menuButton');
-    const mobileMenu = document.getElementById('mobileMenu');
-    menuButton.addEventListener('click', () => {
-      const open = mobileMenu.classList.toggle('open');
-      menuButton.setAttribute('aria-expanded', String(open));
-      menuButton.textContent = open ? '×' : '☰';
-    });
   </script>
 </body>
 </html>
