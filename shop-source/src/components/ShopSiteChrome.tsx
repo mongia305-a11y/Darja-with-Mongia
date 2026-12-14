@@ -1,64 +1,6 @@
-import { useEffect, useState } from "react";
-import { Moon, Sun } from "lucide-react";
 import { site } from "../lib/shop";
 
 const lessons = "/free-lessons.html";
-// Keep the same preference as the homepage, including changes in other tabs.
-const themeKey = "darja-color-theme";
-
-function readDarkMode() {
-  try {
-    return localStorage.getItem(themeKey) === "dark";
-  } catch {
-    return false;
-  }
-}
-
-export function ThemeToggle() {
-  const [dark, setDark] = useState(readDarkMode);
-
-  useEffect(() => {
-    const sync = () => setDark(readDarkMode());
-    function handleStorage(event: StorageEvent) {
-      if (event.key === themeKey || event.key === null) sync();
-    }
-    window.addEventListener("storage", handleStorage);
-    window.addEventListener("pageshow", sync);
-    return () => {
-      window.removeEventListener("storage", handleStorage);
-      window.removeEventListener("pageshow", sync);
-    };
-  }, []);
-
-  useEffect(() => {
-    document.documentElement.dataset.theme = dark ? "dark" : "light";
-    document.querySelector('meta[name="theme-color"]')
-      ?.setAttribute("content", dark ? "#17151d" : "#432840");
-  }, [dark]);
-
-  const label = dark ? "Light mode" : "Dark mode";
-  const Icon = dark ? Sun : Moon;
-  return (
-    <button
-      className="shop-theme-toggle"
-      type="button"
-      aria-pressed={dark}
-      aria-label={`Switch to ${label.toLowerCase()}`}
-      onClick={() => {
-        setDark(!dark);
-        try {
-          localStorage.setItem(themeKey, dark ? "light" : "dark");
-        } catch {
-          // The toggle still works when storage is unavailable.
-        }
-      }}
-    >
-      <Icon size={18} aria-hidden="true" />
-      <span>{label}</span>
-    </button>
-  );
-}
-
 export function ShopFooter() {
   const logo = site + "images/performance/logo-a1aa5bfd1b-";
   const logoSources = [160, 240, 320, 480]
