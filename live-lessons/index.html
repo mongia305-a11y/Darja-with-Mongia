@@ -1,16 +1,10 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
+  <script src="/theme.js?v=phase2"></script>
+  <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script>
-      try {
-        document.documentElement.dataset.theme =
-          localStorage.getItem("darja-color-theme") === "dark" ? "dark" : "light";
-      } catch (_) {
-        document.documentElement.dataset.theme = "light";
-      }
-    </script>
+
     <link rel="icon" type="image/svg+xml" href="/lesson-pages-assets/lesson-page-images/favicon.svg" />
     <title>Live Tunisian Arabic Lessons | Darja with Mongia</title>
     <meta
@@ -30,16 +24,70 @@
       href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
       rel="stylesheet"
     />
-<link rel="stylesheet" href="/site-navigation.css">
-    <script defer src="/site-navigation.js"></script>
-    <script type="module" crossorigin src="/lesson-pages-assets/assets/index-CPNvXNGM.js"></script>
-    <link rel="stylesheet" crossorigin href="/lesson-pages-assets/assets/index-CVOkxek9.css">
+
+
+    <script type="module" crossorigin src="/lesson-pages-assets/assets/index-CEya4rIM.js"></script>
+    <link rel="stylesheet" crossorigin href="/lesson-pages-assets/assets/index-CMV1NMMc.css">
     <script src="/cookie-consent-9ecc6df2d99d.js?v=3" defer></script>
     <script src="/business-events.js?v=3" defer></script>
     <link rel="canonical" href="https://darjawithmongia.com/live-lessons/">
     <meta property="og:url" content="https://darjawithmongia.com/live-lessons/">
-  </head>
-  <body>
+  <link rel="stylesheet" href="/site-navigation.css?v=phase2">
+  <script defer src="/site-navigation.js?v=phase2"></script>
+</head>
+  <body class="darja-booking-contact">
+<!-- shared-header:start -->
+<header class="darja-header" data-shared-header>
+  <div class="darja-header-row">
+    <a class="darja-header-logo" href="/" aria-label="Darja with Mongia home">
+      <img src="/images/performance/logo-a1aa5bfd1b-320-lossless.webp" alt="Darja with Mongia" width="320" height="133">
+    </a>
+    <nav class="darja-header-nav" id="darja-header-nav" aria-label="Main website navigation">
+      <ul class="darja-header-links">
+        <li><a href="/">Home</a></li>
+        <li class="darja-free-nav">
+          <a href="/free-lessons.html">Free Lessons</a>
+          <details class="darja-header-dropdown darja-topic-dropdown">
+            <summary aria-label="Free Lessons topics"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <ul>
+              <li><a href="/free-lessons.html#start-here">Start Here</a></li>
+              <li><a href="/free-lessons.html">All Free Lessons</a></li>
+              <li><a href="/free-lessons.html?category=vocabulary#lessons">Vocabulary</a></li>
+              <li><a href="/free-lessons.html?category=conversation#lessons">Conversations</a></li>
+              <li><a href="/free-lessons.html?category=grammar#lessons">Grammar</a></li>
+              <li><a href="/free-lessons.html?category=culture#lessons">Tunisian Culture</a></li>
+            </ul>
+          </details>
+        </li>
+        <li><a href="/live-lessons/">Live Lessons</a></li>
+        <li><a href="/placement-test.html">Level Test</a></li>
+        <li class="darja-more-nav">
+          <details class="darja-header-dropdown darja-more-dropdown">
+            <summary>More <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <ul>
+              <li><a href="/podcast.html">Podcast</a></li>
+              <li><a href="/shop/">Shop</a></li>
+              <li><a href="/meet-your-teacher/">About Mongia</a></li>
+              <li><a href="mailto:contact@darjawithmongia.com">Contact</a></li>
+            </ul>
+          </details>
+        </li>
+      </ul>
+    </nav>
+    <div class="darja-header-actions">
+      <a class="darja-header-book" href="/live-lessons/#lesson-options">Book a Lesson</a>
+      <button class="darja-header-icon" type="button" data-shared-theme aria-label="Switch to dark mode" title="Switch to dark mode" hidden>
+        <svg data-theme-moon viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.1A9 9 0 0 1 10.9 3 9 9 0 1 0 21 13.1Z"/></svg>
+        <svg data-theme-sun viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+      </button>
+      <button class="darja-header-icon darja-header-menu" type="button" data-shared-menu aria-label="Open menu" aria-controls="darja-header-nav" aria-expanded="false" hidden>
+        <svg data-menu-open viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <svg data-menu-close viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<!-- shared-header:end -->
     <div id="root"></div>
   </body>
 </html>

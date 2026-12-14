@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script>try{document.documentElement.dataset.theme=localStorage.getItem("darja-color-theme")==="dark"?"dark":"light"}catch(_){document.documentElement.dataset.theme="light"}</script><script src="theme.js?v=1" defer></script>
+  <script src="/theme.js?v=phase2"></script>
   <link rel="stylesheet" href="home-styles-c20111c76c95.css">
 
   <script src="cookie-consent-9ecc6df2d99d.js?v=3" defer></script>
@@ -319,32 +319,69 @@
 #survival-guide.guide-feature{max-width:1040px;margin:42px auto;padding:0 5%;scroll-margin-top:180px}#survival-guide .guide-feature-card{display:grid;grid-template-columns:155px minmax(0,1fr);align-items:center;gap:36px;padding:32px 40px;background:var(--darja-bg-1,#fff);border:1px solid #eadfeb;border-radius:22px;text-align:left}#survival-guide .guide-feature-cover{display:block;line-height:0}#survival-guide .guide-feature-cover img{display:block;width:100%;height:auto;border-radius:3px;box-shadow:5px 8px 18px #3e2c431a}#survival-guide .guide-feature-kicker{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--darja-fg-199,#94607a);font-weight:500}#survival-guide h2{font-size:27px!important;line-height:1.3!important;margin:10px 0 12px!important;text-align:left!important;letter-spacing:-.025em}#survival-guide p{font-size:14px!important;line-height:1.8!important;margin:0 0 20px!important;max-width:440px;text-align:left!important}#survival-guide .guide-feature-actions{display:flex;align-items:center;gap:20px;flex-wrap:wrap}#survival-guide .guide-feature-button{display:inline-flex;align-items:center;min-height:44px;padding:11px 22px;border-radius:999px;background:#e7a6c2;color:#392e36;font-size:13px;font-weight:600;text-decoration:none}#survival-guide .guide-feature-audio{font-size:12px;color:var(--darja-fg-199,#69475a);text-underline-offset:4px}#survival-guide a:focus-visible{outline:3px solid #94607a;outline-offset:4px}@media(max-width:600px){#survival-guide.guide-feature{margin:30px auto;padding:0 5%}#survival-guide .guide-feature-card{grid-template-columns:90px minmax(0,1fr);gap:18px;padding:22px 18px;border-radius:18px}#survival-guide h2{font-size:19px!important;margin:7px 0 9px!important}#survival-guide .guide-feature-kicker{font-size:9px;letter-spacing:.05em}#survival-guide p{font-size:12px!important;line-height:1.7!important;margin-bottom:15px!important}#survival-guide .guide-feature-actions{gap:10px}#survival-guide .guide-feature-button{font-size:11px;padding:9px 15px}#survival-guide .guide-feature-audio{font-size:10px}}@media(max-width:360px){#survival-guide .guide-feature-card{grid-template-columns:74px minmax(0,1fr);gap:14px;padding:18px 14px}#survival-guide h2{font-size:17px!important}}
 #survival-guide .guide-feature-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 12px;margin:0 0 18px;font-size:14px}#survival-guide .guide-feature-price strong{font-size:25px;color:var(--darja-fg-136,#b65f85)}#survival-guide .guide-feature-price del{color:var(--darja-fg-74,#666);font-size:14px}#survival-guide .guide-price-label,#survival-guide .guide-price-saving{font-size:12px;color:var(--darja-fg-74,#666)}
 </style>
-<script src="business-events.js?v=2" defer></script>  <link rel="stylesheet" href="/site-navigation.css">
-  <script defer src="/site-navigation.js"></script>
+<script src="business-events.js?v=2" defer></script>
+
 <link rel="stylesheet" href="/learning-paths.css">
+  <link rel="stylesheet" href="/site-navigation.css?v=phase2">
+  <script defer src="/site-navigation.js?v=phase2"></script>
 </head>
 
 <body class="home-page">
 
 
 <a class="darja-skip-link" href="#main-content">Skip to main content</a>
-<header class="navbar darja-site-header">
-
-  <a href="#home" class="logo logo-only">
-  <img src="images/full-logo.png" alt="Darja with Mongia" width="1942" height="809" srcset="images/performance/logo-a1aa5bfd1b-160-lossless.webp 160w, images/performance/logo-a1aa5bfd1b-240-lossless.webp 240w, images/performance/logo-a1aa5bfd1b-320-lossless.webp 320w, images/performance/logo-a1aa5bfd1b-480-lossless.webp 480w" sizes="190px">
-</a>
-
-  <nav class="darja-navigation" aria-label="Main website navigation" data-darja-navigation><a href="/">Home</a> <a href="/free-lessons.html">Free Lessons</a> <a href="/live-lessons/">Live Lessons</a> <a href="/placement-test.html">Level Test</a> <a href="/podcast.html">Podcast</a> <a href="/shop/">Shop</a> <a href="/meet-your-teacher/">About</a> <a href="/live-lessons/#lesson-options">Book a Lesson</a></nav>
-  <div class="language-switcher">
-    
+<!-- shared-header:start -->
+<header class="darja-header" data-shared-header>
+  <div class="darja-header-row">
+    <a class="darja-header-logo" href="/" aria-label="Darja with Mongia home">
+      <img src="/images/performance/logo-a1aa5bfd1b-320-lossless.webp" alt="Darja with Mongia" width="320" height="133">
+    </a>
+    <nav class="darja-header-nav" id="darja-header-nav" aria-label="Main website navigation">
+      <ul class="darja-header-links">
+        <li><a href="/">Home</a></li>
+        <li class="darja-free-nav">
+          <a href="/free-lessons.html">Free Lessons</a>
+          <details class="darja-header-dropdown darja-topic-dropdown">
+            <summary aria-label="Free Lessons topics"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <ul>
+              <li><a href="/free-lessons.html#start-here">Start Here</a></li>
+              <li><a href="/free-lessons.html">All Free Lessons</a></li>
+              <li><a href="/free-lessons.html?category=vocabulary#lessons">Vocabulary</a></li>
+              <li><a href="/free-lessons.html?category=conversation#lessons">Conversations</a></li>
+              <li><a href="/free-lessons.html?category=grammar#lessons">Grammar</a></li>
+              <li><a href="/free-lessons.html?category=culture#lessons">Tunisian Culture</a></li>
+            </ul>
+          </details>
+        </li>
+        <li><a href="/live-lessons/">Live Lessons</a></li>
+        <li><a href="/placement-test.html">Level Test</a></li>
+        <li class="darja-more-nav">
+          <details class="darja-header-dropdown darja-more-dropdown">
+            <summary>More <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <ul>
+              <li><a href="/podcast.html">Podcast</a></li>
+              <li><a href="/shop/">Shop</a></li>
+              <li><a href="/meet-your-teacher/">About Mongia</a></li>
+              <li><a href="mailto:contact@darjawithmongia.com">Contact</a></li>
+            </ul>
+          </details>
+        </li>
+      </ul>
+    </nav>
+    <div class="darja-header-actions">
+      <a class="darja-header-book" href="/live-lessons/#lesson-options">Book a Lesson</a>
+      <button class="darja-header-icon" type="button" data-shared-theme aria-label="Switch to dark mode" title="Switch to dark mode" hidden>
+        <svg data-theme-moon viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13.1A9 9 0 0 1 10.9 3 9 9 0 1 0 21 13.1Z"/></svg>
+        <svg data-theme-sun viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+      </button>
+      <button class="darja-header-icon darja-header-menu" type="button" data-shared-menu aria-label="Open menu" aria-controls="darja-header-nav" aria-expanded="false" hidden>
+        <svg data-menu-open viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <svg data-menu-close viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
   </div>
- <!--
-  <div class="auth">
-    <a href="#">Sign In</a>
-    <button>Sign Up</button>
-  </div>
- -->
 </header>
+<!-- shared-header:end -->
 
  
 <main id="main-content" tabindex="-1">
@@ -360,24 +397,26 @@ with <em>confidence.</em>
       <a href="/live-lessons/#free-introduction" class="main-btn hero-start-btn">Book your free introduction</a>
       <a href="/free-lessons.html" class="hero-test-btn">Explore free lessons</a>
     </div>
+    <div class="darja-trust-card">
     <dl class="hero-teaching-stats" aria-label="Mongia’s teaching experience">
       <div class="hero-teaching-stat">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5C9 3 5 3 2 4v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-3-1-7-1-10 1Z"/><path d="M12 5v15"/></svg>
-        <dt>Lessons Taught</dt>
-        <dd>1,542 on Preply</dd>
+        <dt>Lessons taught on Preply</dt>
+        <dd>1,542</dd>
       </div>
       <div class="hero-teaching-stat">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="m12 2 3.1 6.3L22 9.3l-5 4.9 1.2 6.8L12 17.8 5.8 21 7 14.2 2 9.3l6.9-1Z"/></svg>
-        <dt>Student Reviews</dt>
-        <dd aria-label="5 out of 5 stars">5★</dd>
+        <dt>Student rating on Preply</dt>
+        <dd>5.0/5</dd>
       </div>
       <div class="hero-teaching-stat">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M7 14h2m4 0h2m-8 3h2m4 0h2"/></svg>
-        <dt>Teaching Online</dt>
-        <dd>Since 2022</dd>
+        <dt>Teaching experience</dt>
+        <dd>4+ years</dd>
       </div>
     </dl>
-    <p class="darja-stats-source"><a href="https://preply.com/en/tutor/2654132" target="_blank" rel="noopener noreferrer">Preply profile</a> · checked 14 December 2026</p>
+    <p class="darja-stats-source"><a href="https://preply.com/en/tutor/2654132" target="_blank" rel="noopener noreferrer">View my teaching profile and student reviews</a></p>
+    </div>
   </div>
 
   <div class="hero-portrait">
@@ -623,7 +662,7 @@ Darja with Mongia was created to make Tunisian Arabic accessible through clear, 
 
 <section class="darja-learning-path" aria-labelledby="student-feedback-heading">
   <h2 id="student-feedback-heading">What students say</h2>
-  <p>Read student feedback on <a href="https://preply.com/en/tutor/2654132" target="_blank" rel="noopener noreferrer">Mongia’s public Preply profile</a>.</p>
+  <p><a href="https://preply.com/en/tutor/2654132#reviews" target="_blank" rel="noopener noreferrer">Read more student reviews on Preply</a>.</p>
 </section>
 
 <section class="faq" id="faq">

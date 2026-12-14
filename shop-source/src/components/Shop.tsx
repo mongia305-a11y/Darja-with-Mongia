@@ -33,7 +33,7 @@ import {
 import { ProductDetail } from "./ProductDetail";
 import { AudioLibrary } from "./AudioLibrary";
 import { Modal } from "./Modal";
-import { ShopFooter, ThemeToggle } from "./ShopSiteChrome";
+import { ShopFooter } from "./ShopSiteChrome";
 export default function Shop() {
   const [items, setItems] = useState<Product[]>([]),
     [loading, setLoading] = useState(true),
@@ -263,17 +263,6 @@ export default function Shop() {
       <a className="skip-link" href="#collection">
         Skip to collection
       </a>
-      <header className="header">
-        <div className="shell header-inner darja-shop-header">
-          <a className="brand" href="/" aria-label="Darja with Mongia home">
-            <img src={asset("images/brand.webp")} alt="Darja with Mongia" />
-          </a>
-          <nav aria-label="Main website navigation" data-darja-navigation />
-          <div className="header-actions">
-            <ThemeToggle />
-          </div>
-        </div>
-      </header>
       <main>
         <section className="hero">
           <div className="hero-pattern" aria-hidden="true" />

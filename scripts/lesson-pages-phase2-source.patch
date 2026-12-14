@@ -1,0 +1,30 @@
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -3 +2,0 @@
+-import { ThemeProvider } from './lib/ThemeContext';
+@@ -22 +20,0 @@
+-    <ThemeProvider>
+@@ -36 +33,0 @@
+-    </ThemeProvider>
+--- a/src/components/Layout.tsx
++++ b/src/components/Layout.tsx
+@@ -2,2 +1,0 @@
+-import { Moon, Sun } from 'lucide-react';
+-import { useTheme } from '../lib/ThemeContext';
+@@ -7 +4,0 @@
+-  const { theme, toggleTheme } = useTheme();
+@@ -11,14 +7,0 @@
+-      <header className="sticky top-0 z-40 border-b border-[var(--line)] bg-[var(--surface)]/95 backdrop-blur-md">
+-        <div className="darja-site-header mx-auto max-w-7xl px-4 py-2 sm:px-6">
+-          <a href="/" aria-label="Darja with Mongia home">
+-            <img src={`${import.meta.env.BASE_URL}lesson-page-images/full-logo.webp`} alt="Darja with Mongia" width={156} height={65} className="darja-logo-img w-32 sm:w-36" />
+-          </a>
+-          <nav aria-label="Main website navigation" data-darja-navigation>
+-            <a href="/">Home</a><a href="/free-lessons.html">Free Lessons</a><a href="/live-lessons/">Live Lessons</a><a href="/placement-test.html">Level Test</a><a href="/podcast.html">Podcast</a><a href="/shop/">Shop</a><a href="/meet-your-teacher/">About</a>
+-          </nav>
+-          <button type="button" onClick={toggleTheme} aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} className="darja-theme-toggle inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--rose-border)] bg-[var(--rose-tint)] px-3 text-sm text-[var(--ink)]">
+-            {theme === 'dark' ? <Sun size={16} aria-hidden /> : <Moon size={16} aria-hidden />}
+-            {theme === 'dark' ? 'Light' : 'Dark'}
+-          </button>
+-        </div>
+-      </header>
