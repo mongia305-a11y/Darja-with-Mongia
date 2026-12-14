@@ -321,9 +321,11 @@
 </style>
 <script src="business-events.js?v=2" defer></script>
 
-<link rel="stylesheet" href="/learning-paths.css?v=homepage-links">
+<link rel="stylesheet" href="/learning-paths.css?v=homepage-video">
   <link rel="stylesheet" href="/site-navigation.css?v=phase2">
   <script defer src="/site-navigation.js?v=phase2"></script>
+  <link rel="stylesheet" href="/homepage-video.css">
+  <script defer src="/homepage-video.js"></script>
 </head>
 
 <body class="home-page">
@@ -419,35 +421,28 @@ with <em>confidence.</em>
     </div>
   </div>
 
-  <div class="hero-portrait">
-    <div class="portrait-shape">
-      <img
-        src="images/mongia-new-portrait.png"
-        alt="Mongia, Tunisian Arabic teacher"
-       width="1087" height="1447" srcset="images/performance/portrait-4b780ce58f-240-q95.webp 240w, images/performance/portrait-4b780ce58f-320-q95.webp 320w, images/performance/portrait-4b780ce58f-480-q95.webp 480w, images/performance/portrait-4b780ce58f-640-q95.webp 640w, images/performance/portrait-4b780ce58f-800-q95.webp 800w, images/performance/portrait-4b780ce58f-1087-q95.webp 1087w" sizes="(max-width: 600px) 256px, (max-width: 900px) 312px, (max-width: 1180px) calc(42.5vw - 79.65px), 402px" fetchpriority="high">
+  <div class="home-video" data-home-video>
+    <div class="home-video-frame">
+      <div class="home-video-poster" aria-hidden="true">
+        <img src="/images/performance/portrait-4b780ce58f-480-q95.webp" alt="" width="480" height="639" fetchpriority="high">
+        <strong>Learn Tunisian Arabic.<br><em>Speak like a local.</em></strong>
+      </div>
+      <video class="home-video-preview" data-preview-src="/media/homepage/meet-mongia-preview.mp4" preload="none" muted playsinline aria-hidden="true" hidden></video>
+      <a class="home-video-play" href="/media/homepage/meet-mongia.mp4" aria-label="Play Meet your teacher video">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        <span>Meet your teacher</span>
+      </a>
+      <button class="home-video-pause" type="button" hidden>Pause preview</button>
+      <video class="home-video-full" preload="none" playsinline controls aria-label="Meet Mongia, your Tunisian Arabic teacher" hidden></video>
     </div>
-
-
-
-    <div class="greeting-note">
-      <strong lang="ar" dir="rtl">عسلامة!</strong>
-      <span>3asslema — hello!</span>
-    </div>
-
-    <div class="teacher-note">
- <span class="experience-text">
-  <strong>
-    <span class="experience-number">4+</span>
-    years
-  </strong>
-
-  <small>Teaching Tunisian Arabic with passion</small>
-</span>
-    </div>
+    <ul class="home-video-materials" aria-label="Lesson materials">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h5M9 12h6m-6 4h6"/></svg>PDF materials</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14v-2a9 9 0 1 1 18 0v2M3 13h5v7H5a2 2 0 0 1-2-2zm18 0h-5v7h3a2 2 0 0 0 2-2z"/></svg>Audio recordings</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="14" height="13" rx="2"/><path d="M4 16H3V4h14v1m-6 7h6m-6 4h4"/></svg>Flashcards</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Vocabulary lists</li>
+    </ul>
+    <a class="home-video-book" href="/live-lessons/#free-introduction">Book your free 30-minute introduction</a>
   </div>
-
-
-
 </section>
 
 <section class="darja-learning-path" aria-labelledby="learning-path-heading">
@@ -478,7 +473,7 @@ Whether you're learning for family, travel, relationships, or personal interest,
 
 Darja with Mongia was created to make Tunisian Arabic accessible through clear, step-by-step learning.
       </p>
-      <a href="/meet-your-teacher/">Read about Mongia’s teaching approach</a>
+      <a class="darja-home-text-link" href="/meet-your-teacher/">Read about Mongia’s teaching approach</a>
     </div>
 
     <div class="about-image">
@@ -662,7 +657,7 @@ Darja with Mongia was created to make Tunisian Arabic accessible through clear, 
 
 <section class="darja-learning-path" aria-labelledby="student-feedback-heading">
   <h2 id="student-feedback-heading">What students say</h2>
-  <p><a href="https://preply.com/en/tutor/2654132#reviews" target="_blank" rel="noopener noreferrer">Read more student reviews on Preply</a>.</p>
+  <p><a class="darja-home-text-link" href="https://preply.com/en/tutor/2654132#reviews" target="_blank" rel="noopener noreferrer">Read more student reviews on Preply</a></p>
 </section>
 
 <section class="faq" id="faq">
