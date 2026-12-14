@@ -51,13 +51,31 @@
   color: var(--polish-ink, #3f3240);
   font: inherit;
 }
-.darja-sr-only {
+.darja-sr-only,
+.darja-skip-link:not(:focus) {
   position: absolute;
   inline-size: 1px;
   block-size: 1px;
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+.darja-skip-link {
+  position: fixed;
+  inset-block-start: .75rem;
+  inset-inline-start: .75rem;
+  z-index: 100;
+  padding: .6rem .9rem;
+  color: #493743;
+  background: #fffafd;
+  border-radius: .5rem;
+  outline: 2px solid #873e63;
+  outline-offset: 2px;
+}
+html[data-theme="dark"] .darja-skip-link {
+  color: #fae9f4;
+  background: #332636;
+  outline-color: #f7b7da;
 }
 html[data-theme="dark"] .darja-path-grid article,
 html[data-theme="dark"] .darja-lesson-search input {
@@ -106,7 +124,16 @@ html[data-theme="dark"] .darja-lesson-search input {
   border-top: 1px solid #e8d3e2;
   text-align: center;
 }
-.hero .darja-trust-card .darja-stats-source a { color: #873e63; text-decoration: underline; text-underline-offset: .18em; }
+.hero .darja-trust-card .darja-stats-source a {
+  color: #873e63;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+.hero .darja-trust-card .darja-stats-source a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: .2em;
+}
 html[data-theme="dark"] .hero .darja-trust-card {
   color: #fae9f4;
   background: #332636;
