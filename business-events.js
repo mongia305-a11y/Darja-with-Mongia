@@ -55,6 +55,15 @@
     if (url.protocol !== "https:") return null;
     var host = url.hostname.toLowerCase();
     var path = url.pathname.replace(/\/$/, "");
+    if (host === "darjawithmongia.setmore.com") {
+      var bookingKind = link.dataset.bookingKind;
+      var validKinds = ["general", "teacher", "intro", "private", "promotion", "mobile"];
+      return {
+        name: "lesson_booking_click",
+        destination: "setmore",
+        bookingKind: validKinds.includes(bookingKind) ? bookingKind : "general"
+      };
+    }
     if (host === "payhip.com" && path === "/b/qpQJc") {
       return { name: "guide_purchase_click", destination: "payhip" };
     }
@@ -84,6 +93,7 @@
       window.gtag("event", action.name, {
         send_to: measurementId,
         destination: action.destination,
+        ...(action.bookingKind ? { booking_kind: action.bookingKind } : {}),
         page_location: location.origin + location.pathname,
         page_referrer: "",
         transport_type: "beacon"
