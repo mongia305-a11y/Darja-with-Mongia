@@ -292,7 +292,7 @@ max-height: 60px;
 
     .primary-button,
     .secondary-button,
-    .preply-button {
+    .lesson-booking-button {
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -306,7 +306,7 @@ max-height: 60px;
     }
 
     .primary-button,
-    .preply-button {
+    .lesson-booking-button {
       color: var(--darja-fg-10, #fff);
       background: linear-gradient(135deg, var(--pink), var(--pink-dark));
       border: 0;
@@ -315,8 +315,8 @@ max-height: 60px;
 
     .primary-button:hover,
     .primary-button:focus-visible,
-    .preply-button:hover,
-    .preply-button:focus-visible {
+    .lesson-booking-button:hover,
+    .lesson-booking-button:focus-visible {
       transform: translateY(-2px);
       box-shadow: 0 16px 34px var(--darja-shadow-226, rgba(216, 82, 130, 0.32));
     }
@@ -648,7 +648,7 @@ max-height: 60px;
       animation: result-reveal 0.85s cubic-bezier(0.2, 0.85, 0.3, 1.15) both;
     }
 
-    .preply-button.celebrate-cta {
+    .lesson-booking-button.celebrate-cta {
       animation: cta-glow 1.05s ease-in-out 2.6s 3;
     }
 
@@ -1205,36 +1205,20 @@ animation: none;
   <link rel="stylesheet" href="learning-layout.css?v=dark1">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="site-polish.css?v=1">
-<script src="business-events.js?v=2" defer></script></head>
+<script src="business-events.js?v=2" defer></script>  <link rel="stylesheet" href="/site-navigation.css">
+  <script defer src="/site-navigation.js"></script>
+<script defer src="/learning-interactions.js"></script>
+</head>
 
 <body class="level-test-page">
   <a class="skip-link" href="#test-app">Skip to the test</a>
 
-  <header class="site-header">
+  <header class="site-header darja-site-header">
     <a class="brand-link" href="index.html" aria-label="Darja with Mongia home">
       <img src="images/full-logo.png" alt="Darja with Mongia" width="1942" height="809" srcset="images/performance/full-logo-a1aa5bfd1b-240.webp 240w, images/performance/full-logo-a1aa5bfd1b-480.webp 480w, images/performance/full-logo-a1aa5bfd1b-1942.webp 1942w" sizes="(max-width: 700px) 156px, 170px">
     </a>
 
-    <nav class="site-nav" aria-label="Primary navigation" data-lesson-menu-nav>
-      <a href="index.html#home">Home</a>
-     <div class="lesson-menu" data-lesson-menu>
-       <a class="lesson-menu-link" href="free-lessons.html">Free Lessons</a>
-       <button class="lesson-menu-toggle" type="button" aria-expanded="false" aria-controls="free-lessons-topics" aria-label="Open Free Lessons topics">
-         <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-       </button>
-       <ul class="lesson-menu-list" id="free-lessons-topics" hidden>
-         <li><a href="free-lessons.html#start-here">Start here · Beginners</a></li>
-          <li><a href="free-lessons.html">All free lessons</a></li>
-         <li><a href="free-lessons.html?category=vocabulary#lessons">Vocabulary</a></li>
-         <li><a href="free-lessons.html?category=conversation#lessons">Conversations</a></li>
-         <li><a href="free-lessons.html?category=grammar#lessons">Grammar</a></li>
-         <li><a href="free-lessons.html?category=culture#lessons">Tunisian culture</a></li>
-       </ul>
-     </div>
-      <a href="podcast.html">Podcast</a>
-      <a href="index.html#about">About</a>
-      <a href="shop/">Shop</a>
-    </nav>
+    <nav class="darja-navigation" aria-label="Main website navigation" data-darja-navigation><a href="/">Home</a> <a href="/free-lessons.html">Free Lessons</a> <a href="/live-lessons/">Live Lessons</a> <a href="/placement-test.html">Level Test</a> <a href="/podcast.html">Podcast</a> <a href="/shop/">Shop</a> <a href="/meet-your-teacher/">About</a> <a href="/live-lessons/#lesson-options">Book a Lesson</a></nav>
   </header>
 
   <main class="test-main" id="test-app">
@@ -1328,12 +1312,12 @@ animation: none;
 
           <div class="next-step">
             <strong>Recommended next step</strong>
-            <span id="result-next-step"></span>
+            <span id="result-next-step"></span> <a id="result-lesson-link" href="/free-lessons.html#start-here">Practise with a free lesson</a>
           </div>
 
           <p class="booking-note">Ready to turn your Tunisian Arabic into real conversation? Learn with Mongia in a lesson personalized to your level and goals.</p>
           <div class="result-actions">
-            <a class="preply-button" id="preply-button" href="https://preply.in/MONGIA6EN878583110?ts=17806792" target="_blank" rel="noopener noreferrer">Continue Learning with Mongia on Preply</a>
+            <a class="lesson-booking-button" id="lesson-booking-button" href="/live-lessons/#free-introduction">Book your free introduction</a>
             <button class="secondary-button" id="restart-button" type="button">Retake the Test</button>
           </div>
 
@@ -1363,7 +1347,7 @@ animation: none;
     </div>
   </div>
 
-  <footer class="site-footer">© 2026 Darja with Mongia · Tunisian Arabic made practical</footer>
+  <footer data-darja-footer class="site-footer">© 2026 Darja with Mongia · Tunisian Arabic made practical</footer>
 
   <script>
     const questions = [
@@ -1529,7 +1513,7 @@ animation: none;
     const audioError = document.getElementById("audio-error");
     const replayStatus = document.getElementById("replay-status");
     const resultCard = document.querySelector(".result-card");
-    const preplyButton = document.getElementById("preply-button");
+    const lessonBookingButton = document.getElementById("lesson-booking-button");
     const celebrationOverlay = document.getElementById("celebration-overlay");
     const celebrationConfetti = document.getElementById("celebration-confetti");
     const fireworksCanvas = document.getElementById("fireworks-canvas");
@@ -1633,7 +1617,7 @@ animation: none;
       stopFireworks();
       celebrationOverlay.hidden = true;
       resultCard.classList.remove("result-reveal");
-      preplyButton.classList.remove("celebrate-cta");
+      lessonBookingButton.classList.remove("celebrate-cta");
       currentQuestion = 0;
       selectedAnswers = new Array(questions.length).fill(null);
       showScreen("welcome");
@@ -1653,13 +1637,17 @@ animation: none;
       document.getElementById("result-description").textContent = result.description;
   
       document.getElementById("result-next-step").textContent = result.nextStep;
+      const recommendedLesson = document.getElementById("result-lesson-link");
+      recommendedLesson.href = score <= 6 ? "/free-lessons.html#start-here"
+        : score <= 11 ? "/free-lessons.html?category=conversation#lessons"
+        : "/conversation-03-restaurant.html";
 
       showScreen("result");
       resultCard.classList.remove("result-reveal");
-      preplyButton.classList.remove("celebrate-cta");
+      lessonBookingButton.classList.remove("celebrate-cta");
       void resultCard.offsetWidth;
       resultCard.classList.add("result-reveal");
-      preplyButton.classList.add("celebrate-cta");
+      lessonBookingButton.classList.add("celebrate-cta");
       startCelebration();
       document.getElementById("result-title").focus({ preventScroll: true });
     }

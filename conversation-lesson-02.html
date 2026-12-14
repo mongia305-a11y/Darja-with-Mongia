@@ -146,32 +146,15 @@
   <link rel="stylesheet" href="site-polish.css?v=1">
   <link rel="stylesheet" href="lesson-community.css?v=2">
   <script src="lesson-community.js?v=3" defer></script>
-<script src="business-events.js?v=2" defer></script></head>
+<script src="business-events.js?v=2" defer></script>  <link rel="stylesheet" href="/site-navigation.css">
+  <script defer src="/site-navigation.js"></script>
+</head>
 <body class="conversation-lesson min-h-screen pb-24 text-ink-900 selection:bg-terracotta-100 selection:text-terracotta-600">
-<header class="site-header">
+<header class="site-header darja-site-header">
 <a aria-label="Darja with Mongia home" class="brand-logo" href="https://darjawithmongia.com/index.html#home">
 <img alt="Darja with Mongia" src="https://darjawithmongia.com/images/full-logo.png" width="1942" height="809" srcset="images/performance/full-logo-a1aa5bfd1b-240.webp 240w, images/performance/full-logo-a1aa5bfd1b-480.webp 480w, images/performance/full-logo-a1aa5bfd1b-1942.webp 1942w" sizes="(max-width: 700px) 156px, 170px"/>
 </a>
-<nav aria-label="Main website navigation" class="site-nav" data-lesson-menu-nav>
-<a href="https://darjawithmongia.com/index.html#home">Home</a>
-<div class="lesson-menu" data-lesson-menu>
-  <a class="active lesson-menu-link" href="https://darjawithmongia.com/free-lessons.html">Free Lessons</a>
-  <button class="lesson-menu-toggle" type="button" aria-expanded="false" aria-controls="free-lessons-topics" aria-label="Open Free Lessons topics">
-    <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-  </button>
-  <ul class="lesson-menu-list" id="free-lessons-topics" hidden>
-    <li><a href="free-lessons.html#start-here">Start here · Beginners</a></li>
-          <li><a href="free-lessons.html">All free lessons</a></li>
-    <li><a href="free-lessons.html?category=vocabulary#lessons">Vocabulary</a></li>
-    <li><a href="free-lessons.html?category=conversation#lessons">Conversations</a></li>
-    <li><a href="free-lessons.html?category=grammar#lessons">Grammar</a></li>
-    <li><a href="free-lessons.html?category=culture#lessons">Tunisian culture</a></li>
-  </ul>
-</div>
-<a href="https://darjawithmongia.com/podcast.html">Podcast</a>
-<a href="https://darjawithmongia.com/index.html#about">About</a>
-      <a href="shop/">Shop</a>
-</nav>
+<nav class="darja-navigation" aria-label="Main website navigation" data-darja-navigation><a href="/">Home</a> <a href="/free-lessons.html">Free Lessons</a> <a href="/live-lessons/">Live Lessons</a> <a href="/placement-test.html">Level Test</a> <a href="/podcast.html">Podcast</a> <a href="/shop/">Shop</a> <a href="/meet-your-teacher/">About</a> <a href="/live-lessons/#lesson-options">Book a Lesson</a></nav>
 </header>
 <div class="lesson-subnav">
 <div class="max-w-4xl mx-auto px-5 py-3 flex items-center justify-between gap-3">
@@ -728,7 +711,7 @@
   <noscript><p class="dwm-c-noscript">To leave feedback, <a href="mailto:contact@darjawithmongia.com?subject=Lesson%20feedback%20%E2%80%94%20When%20You%20Don%E2%80%99t%20Understand%20in%20Tunisian%20Arabic">email Mongia</a>. You can also copy this lesson’s address from your browser.</p></noscript>
 </section>
 <!-- End DWM compact lesson feedback -->
-<footer class="pt-6 space-y-6">
+<footer data-darja-footer class="pt-6 space-y-6">
 <div class="border-t border-sand-200 pt-8">
 <div class="text-center max-w-md mx-auto space-y-2 mb-8">
 <span class="text-xs uppercase font-bold tracking-widest text-ink-400">Keep learning</span>

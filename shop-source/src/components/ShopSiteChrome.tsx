@@ -1,82 +1,8 @@
-import { useEffect, useId, useRef, useState } from "react";
-import { ChevronDown, Moon, Sun } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Moon, Sun } from "lucide-react";
 import { site } from "../lib/shop";
 
-const lessons = site + "free-lessons.html";
-const topics = [
-  ["Start here · Beginners", "#start-here"],
-  ["All free lessons", ""],
-  ["Vocabulary", "?category=vocabulary#lessons"],
-  ["Conversations", "?category=conversation#lessons"],
-  ["Grammar", "?category=grammar#lessons"],
-  ["Tunisian culture", "?category=culture#lessons"],
-];
-
-export function LessonMenu() {
-  const [open, setOpen] = useState(false);
-  const menu = useRef<HTMLDivElement>(null);
-  const toggle = useRef<HTMLButtonElement>(null);
-  const topicsId = useId();
-
-  useEffect(() => {
-    if (!open) return;
-
-    function closeOutside(event: PointerEvent) {
-      if (event.target instanceof Node && !menu.current?.contains(event.target)) {
-        setOpen(false);
-      }
-    }
-    function closeOnEscape(event: KeyboardEvent) {
-      if (event.key !== "Escape") return;
-      setOpen(false);
-      if (menu.current?.contains(document.activeElement)) {
-        event.preventDefault();
-        toggle.current?.focus();
-      }
-    }
-    function close() {
-      setOpen(false);
-    }
-
-    document.addEventListener("pointerdown", closeOutside);
-    document.addEventListener("keydown", closeOnEscape);
-    window.addEventListener("pageshow", close);
-    return () => {
-      document.removeEventListener("pointerdown", closeOutside);
-      document.removeEventListener("keydown", closeOnEscape);
-      window.removeEventListener("pageshow", close);
-    };
-  }, [open]);
-
-  return (
-    <div
-      className="shop-lesson-menu"
-      ref={menu}
-      onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
-      }}
-    >
-      <a href={lessons}>Free Lessons</a>
-      <button
-        className="shop-lesson-toggle"
-        ref={toggle}
-        type="button"
-        aria-expanded={open}
-        aria-controls={topicsId}
-        aria-label={open ? "Close Free Lessons topics" : "Open Free Lessons topics"}
-        onClick={() => setOpen(!open)}
-      >
-        <ChevronDown size={16} aria-hidden="true" />
-      </button>
-      <ul id={topicsId} className="shop-lesson-topics" hidden={!open}>
-        {topics.map(([label, suffix]) => (
-          <li key={label}><a href={lessons + suffix}>{label}</a></li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
+const lessons = "/free-lessons.html";
 // Keep the same preference as the homepage, including changes in other tabs.
 const themeKey = "darja-color-theme";
 
@@ -140,7 +66,7 @@ export function ShopFooter() {
     .join(", ");
 
   return (
-    <footer className="shop-site-footer">
+    <footer className="shop-site-footer" data-darja-footer>
       <div className="shop-footer-main">
         <div className="shop-footer-brand">
           <img
@@ -155,16 +81,16 @@ export function ShopFooter() {
         </div>
         <div className="shop-footer-column">
           <h3>Explore</h3>
-          <a href={site + "#home"}>Home</a>
+          <a href={"/"}>Home</a>
           <a href={lessons}>Free Lessons</a>
-          <a href={site + "#podcast"}>Podcast</a>
-          <a href={site + "#about"}>About Mongia</a>
-          <a href={site + "#faq"}>FAQ</a>
-          <a href={site + "#newsletter"}>Email updates</a>
+          <a href={"/podcast.html"}>Podcast</a>
+          <a href={"/meet-your-teacher/"}>About Mongia</a>
+          <a href={"/#faq"}>FAQ</a>
+          <a href={"/#newsletter"}>Email updates</a>
         </div>
         <div className="shop-footer-column">
           <h3>Learn with me</h3>
-          <a href="https://preply.com/en/tutor/2654132" target="_blank" rel="noopener noreferrer">
+          <a href="/live-lessons/#lesson-options">
             Book a private lesson
           </a>
           <a href="https://open.spotify.com/show/4dMV2mNPZem28TFqm37qv8" target="_blank" rel="noopener noreferrer">

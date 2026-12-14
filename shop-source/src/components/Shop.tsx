@@ -7,7 +7,6 @@ import {
   ChevronDown,
   Headphones,
   LayoutGrid,
-  Menu,
   Search,
   SlidersHorizontal,
   Sparkles,
@@ -22,7 +21,6 @@ import {
   icons,
   categories,
   singular,
-  site,
   asset,
   apiBase,
   staticMode,
@@ -35,7 +33,7 @@ import {
 import { ProductDetail } from "./ProductDetail";
 import { AudioLibrary } from "./AudioLibrary";
 import { Modal } from "./Modal";
-import { LessonMenu, ShopFooter, ThemeToggle } from "./ShopSiteChrome";
+import { ShopFooter, ThemeToggle } from "./ShopSiteChrome";
 export default function Shop() {
   const [items, setItems] = useState<Product[]>([]),
     [loading, setLoading] = useState(true),
@@ -44,7 +42,7 @@ export default function Shop() {
     [levels, setLevels] = useState<string[]>([]),
     [query, setQuery] = useState(""),
     [sort, setSort] = useState("featured");
-  const [menu, setMenu] = useState(false),
+  const
     [filters, setFilters] = useState(false),
     [route, setRoute] = useState(location.hash);
   const [saved, setSaved] = useState<string[]>([]),
@@ -104,7 +102,6 @@ export default function Shop() {
     }, 0);
     const change = () => {
       setRoute(location.hash);
-      setMenu(false);
     };
     window.addEventListener("hashchange", change);
     return () => {
@@ -179,33 +176,11 @@ export default function Shop() {
   };
   const jump = (cat: Category | "All" | "Saved") => {
     setCategory(cat);
-    setMenu(false);
     catalogRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
   const selected = items.find((p) => route === "#/product/" + p.id);
   const activeFilters = !!(query || levels.length || category !== "All");
-  const nav = (
-    <>
-      <a href={site}>Home</a>
-      <LessonMenu />
-      <a href={site + "podcast.html"}>Podcast</a>
-      <a href={site + "#about"}>About</a>
-      <a href="mailto:contact@darjawithmongia.com">Contact</a>
-      <button
-        className="nav-active"
-        aria-current="page"
-        onClick={() => {
-          closeView();
-          reset();
-          setMenu(false);
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        }}
-      >
-        <ShoppingBag size={15} />
-        Shop
-      </button>
-    </>
-  );
+
   const filterContent = (
     <>
       <div className="sidebar-title">
@@ -289,30 +264,15 @@ export default function Shop() {
         Skip to collection
       </a>
       <header className="header">
-        <div className="shell header-inner">
-          <a className="brand" href={site} aria-label="Darja with Mongia home">
+        <div className="shell header-inner darja-shop-header">
+          <a className="brand" href="/" aria-label="Darja with Mongia home">
             <img src={asset("images/brand.webp")} alt="Darja with Mongia" />
           </a>
-          <nav className="desktop-nav" aria-label="Main navigation">
-            {nav}
-          </nav>
+          <nav aria-label="Main website navigation" data-darja-navigation />
           <div className="header-actions">
             <ThemeToggle />
-            <button
-              className="mobile-menu icon-btn"
-              aria-label={menu ? "Close navigation" : "Open navigation"}
-              aria-expanded={menu}
-              onClick={() => setMenu(!menu)}
-            >
-              {menu ? <X /> : <Menu />}
-            </button>
           </div>
         </div>
-        {menu && (
-          <nav className="mobile-nav" aria-label="Mobile navigation">
-            {nav}
-          </nav>
-        )}
       </header>
       <main>
         <section className="hero">
