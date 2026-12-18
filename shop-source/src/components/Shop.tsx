@@ -176,7 +176,7 @@ export default function Shop() {
   };
   const jump = (cat: Category | "All" | "Saved") => {
     setCategory(cat);
-    catalogRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    catalogRef.current?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: "start" });
   };
   const selected = items.find((p) => route === "#/product/" + p.id);
   const activeFilters = !!(query || levels.length || category !== "All");

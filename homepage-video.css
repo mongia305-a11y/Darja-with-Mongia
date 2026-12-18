@@ -42,6 +42,9 @@ html[data-theme="dark"] .home-video {
   text-align: left;
 }
 
+/* Keep the thumbnail visible while the muted video loads its first frame. */
+.home-video-frame.preview-loading .home-video-poster { z-index: 1; }
+
 .home-video-poster img {
   position: absolute;
   inset: 0 0 0 auto;
@@ -65,6 +68,7 @@ html[data-theme="dark"] .home-video {
 .home-video-play,
 .home-video-pause {
   position: absolute;
+  z-index: 2;
   display: inline-flex;
   align-items: center;
   justify-content: center;

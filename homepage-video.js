@@ -1,91 +1,148 @@
 const homeVideo = document.querySelector('[data-home-video]');
 
 if (homeVideo) {
+  const frame = homeVideo.querySelector('.home-video-frame');
   const preview = homeVideo.querySelector('.home-video-preview');
   const player = homeVideo.querySelector('.home-video-full');
   const play = homeVideo.querySelector('.home-video-play');
   const pause = homeVideo.querySelector('.home-video-pause');
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const connection = navigator.connection;
+  const previewDelay = 3000;
   let visible = false;
   let pausedByVisitor = false;
   let previewBlocked = false;
+  let previewFinished = false;
+  let previewStarted = false;
+  let previewStarting = false;
   let fullRequested = false;
+  let previewTimer;
 
-  function canPreview() {
+  function canPreviewAutomatically() {
     return visible && !document.hidden && !motion.matches &&
       !connection?.saveData && !['slow-2g', '2g', '3g'].includes(connection?.effectiveType) &&
-      !pausedByVisitor && !previewBlocked && !fullRequested;
+      !pausedByVisitor && !previewBlocked && !previewFinished && !fullRequested;
   }
 
-  function updatePreview() {
-    if (!canPreview()) {
-      preview.pause();
-      return;
-    }
+  function clearPreviewTimer() {
+    window.clearTimeout(previewTimer);
+    previewTimer = undefined;
+  }
 
+  function showPoster() {
+    preview.pause();
+    previewStarting = false;
+    preview.hidden = true;
+    pause.hidden = true;
+    frame.classList.remove('preview-loading');
+  }
+
+  function blockPreview() {
+    previewBlocked = true;
+    previewStarting = false;
+    clearPreviewTimer();
+    showPoster();
+    if (document.activeElement === pause) play.focus({ preventScroll: true });
+  }
+
+  function startPreview() {
+    previewTimer = undefined;
+    if (!canPreviewAutomatically()) return;
     if (!preview.getAttribute('src')) preview.src = preview.dataset.previewSrc;
+    previewStarted = true;
+    previewStarting = true;
+    frame.classList.add('preview-loading');
+    preview.hidden = false;
     preview.play().catch(error => {
-      if (error.name !== 'AbortError') {
-        previewBlocked = true;
-        preview.hidden = true;
-        pause.hidden = true;
-      }
+      previewStarting = false;
+      if (error.name !== 'AbortError' && !fullRequested) blockPreview();
     });
   }
 
-  preview.addEventListener('playing', () => {
-    if (!canPreview()) {
-      preview.pause();
+  function updatePreview() {
+    clearPreviewTimer();
+    if (!canPreviewAutomatically()) {
+      if (pausedByVisitor && visible && !document.hidden && !motion.matches &&
+          !connection?.saveData && !['slow-2g', '2g', '3g'].includes(connection?.effectiveType) &&
+          !fullRequested && !previewFinished && previewStarted) {
+        preview.pause();
+        preview.hidden = false;
+        pause.hidden = false;
+        pause.textContent = 'Resume preview';
+      } else {
+        showPoster();
+      }
       return;
     }
+
+    if (!preview.paused || previewStarting) return;
+    previewTimer = window.setTimeout(startPreview, previewDelay);
+  }
+
+  preview.addEventListener('playing', () => {
+    previewStarting = false;
+    if (!canPreviewAutomatically()) {
+      showPoster();
+      return;
+    }
+    frame.classList.remove('preview-loading');
     preview.hidden = false;
     pause.hidden = false;
     pause.textContent = 'Pause preview';
   });
 
   preview.addEventListener('ended', () => {
-    previewBlocked = true;
-    preview.hidden = true;
-    pause.hidden = true;
+    previewFinished = true;
+    clearPreviewTimer();
+    showPoster();
     if (document.activeElement === pause) play.focus({ preventScroll: true });
+    preview.removeAttribute('src');
+    preview.load();
   });
+
+  preview.addEventListener('error', blockPreview);
 
   pause.addEventListener('click', () => {
-    pausedByVisitor = !pausedByVisitor;
-    pause.textContent = pausedByVisitor ? 'Resume preview' : 'Pause preview';
-    updatePreview();
+    if (previewFinished || fullRequested) return;
+    if (pausedByVisitor) {
+      pausedByVisitor = false;
+      if (canPreviewAutomatically()) {
+        preview.play().catch(error => {
+          if (error.name !== 'AbortError') blockPreview();
+        });
+      } else {
+        updatePreview();
+      }
+    } else {
+      pausedByVisitor = true;
+      preview.pause();
+      pause.textContent = 'Resume preview';
+    }
   });
 
-  function hidePreviewForPreferences() {
-    updatePreview();
-    if (motion.matches || connection?.saveData || ['slow-2g', '2g', '3g'].includes(connection?.effectiveType)) {
-      preview.hidden = true;
-      pause.hidden = true;
-    }
-  }
-
-  motion.addEventListener('change', hidePreviewForPreferences);
-  connection?.addEventListener('change', hidePreviewForPreferences);
+  motion.addEventListener('change', updatePreview);
+  connection?.addEventListener('change', updatePreview);
   document.addEventListener('visibilitychange', updatePreview);
 
-  const observer = new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting && entry.intersectionRatio >= .55;
-    updatePreview();
-  }, { threshold: .55 });
-  observer.observe(preview.parentElement);
+  let observer;
+  if ('IntersectionObserver' in window) {
+    observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting && entry.intersectionRatio >= .55;
+      updatePreview();
+    }, { threshold: .55 });
+    observer.observe(frame);
+  }
 
   play.addEventListener('click', event => {
     if (fullRequested || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
       !player.canPlayType('video/mp4')) return;
     event.preventDefault();
     fullRequested = true;
-    observer.disconnect();
-    preview.pause();
+    clearPreviewTimer();
+    observer?.disconnect();
+    showPoster();
     preview.removeAttribute('src');
     preview.load();
-    preview.hidden = true;
-    pause.hidden = true;
     play.hidden = true;
     player.src = play.href;
     player.hidden = false;

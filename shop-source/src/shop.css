@@ -512,7 +512,7 @@ p {
   transition: transform 0.45s;
 }
 .product-card:hover .card-art img {
-  transform: scale(1.035);
+  transform: scale(1.025);
 }
 .type-badge,
 .save-btn {
@@ -1889,6 +1889,10 @@ p {
   .card-art img,
   .hero-chips button {
     transition: none;
+  }
+  .product-card:hover,
+  .product-card:hover .card-art img {
+    transform: none;
   }
   .skeleton,
   .modal[open] {

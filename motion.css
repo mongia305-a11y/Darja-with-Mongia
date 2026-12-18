@@ -1,0 +1,232 @@
+/* Darja motion review: short cues for actions and state changes. */
+:root {
+  --darja-motion-ease: cubic-bezier(.2, .75, .25, 1);
+}
+
+.darja-header-dropdown > summary svg {
+  transition: transform .2s var(--darja-motion-ease);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-page .hero .hero-title,
+  .home-page .hero .hero-text > p,
+  .home-page .hero .home-video {
+    animation: darja-hero-settle .38s var(--darja-motion-ease) both;
+  }
+
+  .home-page main > section[data-darja-reveal="shown"] {
+    animation: darja-reveal .38s var(--darja-motion-ease) both;
+  }
+
+  .hero-teaching-stats.darja-stats-seen .hero-teaching-stat dd {
+    animation: darja-stat-settle .38s var(--darja-motion-ease) both;
+  }
+  .hero-teaching-stats.darja-stats-seen .hero-teaching-stat:nth-child(2) dd { animation-delay: .07s; }
+  .hero-teaching-stats.darja-stats-seen .hero-teaching-stat:nth-child(3) dd { animation-delay: .14s; }
+
+  .darja-header-dropdown[open] > ul {
+    animation: darja-menu-enter .18s var(--darja-motion-ease) both;
+  }
+  .darja-header[data-menu-open] .darja-header-nav {
+    animation: darja-menu-enter .2s var(--darja-motion-ease) both;
+  }
+
+  .darja-flip-card { transition-duration: .38s; }
+  .flashcard > strong, .flashcard > em {
+    animation: darja-card-content .26s var(--darja-motion-ease) both;
+  }
+
+  .progress-fill { transition: width .38s var(--darja-motion-ease); }
+  .result-reveal { animation: darja-arrive .42s var(--darja-motion-ease) both; }
+  #answer-list .answer-option:has(input:checked)::after {
+    animation: darja-answer-confirm .24s var(--darja-motion-ease) both;
+  }
+  .audio-panel[data-darja-audio-state="playing"] .audio-icon::after {
+    animation: darja-listening .9s ease-in-out infinite alternate;
+  }
+
+  .darja-signup [data-element="success"],
+  .darja-signup .formkit-alert-success,
+  .darja-newsletter-notice {
+    animation: darja-arrive .36s var(--darja-motion-ease) both;
+  }
+}
+
+/* A neutral marker acknowledges selection; correctness stays for the final result. */
+#answer-list .answer-option:has(input:checked) { position: relative; }
+#answer-list .answer-option:has(input:checked)::after {
+  content: "";
+  flex: 0 0 auto;
+  display: block;
+  width: 1.35rem;
+  height: 1.35rem;
+  margin-inline-start: auto;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  background: radial-gradient(circle, currentColor 0 3px, transparent 4px);
+  color: var(--polish-text, #3f424d);
+}
+
+.audio-panel .audio-icon { position: relative; }
+.audio-panel[data-darja-audio-state="playing"] .audio-icon::after {
+  content: "";
+  position: absolute;
+  bottom: .28rem;
+  width: 1rem;
+  height: .3rem;
+  background: repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 5px);
+  opacity: .9;
+}
+.audio-panel[data-darja-audio-state="buffering"] .audio-icon::after {
+  content: "…";
+  position: absolute;
+  bottom: .1rem;
+  font-size: .8rem;
+  line-height: 1;
+}
+:is(button[data-say], button.listen-btn, button.icobtn, button.pbtn)[data-darja-audio-state] {
+  position: relative;
+  outline: 2px solid #a9567e;
+  outline-offset: 2px;
+}
+:is(button[data-say], button.listen-btn, button.icobtn, button.pbtn)[data-darja-audio-state]::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+:is(button[data-say], button.listen-btn, button.icobtn, button.pbtn)[data-darja-audio-state="buffering"]::after {
+  opacity: .5;
+}
+.darja-audio-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.phrase-counter {
+  margin: .55rem 0 0;
+  color: var(--polish-muted, #626673);
+  font-size: .875rem;
+  line-height: 1.5;
+  text-align: center;
+}
+html[data-theme="dark"] .phrase-counter { color: #c8becf; }
+
+.product-card:hover .card-art img { transform: scale(1.025); }
+@media (hover: none) {
+  .product-card:hover, .product-card:hover .card-art img { transform: none; }
+}
+
+/* Preserve the current pastel colors, shadows and layout. */
+:is(.main-btn, .hero-start-btn, .hero-test-btn, .home-video-play,
+    .home-video-book, .darja-header-book, .guide-feature-button,
+    .phrase-control, .primary-button, .darja-signup button,
+    .details-btn, .product-card, .flashcard) {
+  transition: transform .18s var(--darja-motion-ease),
+              box-shadow .22s var(--darja-motion-ease),
+              background-color .18s ease, border-color .18s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :is(.main-btn, .hero-start-btn, .hero-test-btn, .home-video-play,
+      .darja-header-book, .guide-feature-button, .phrase-control,
+      .primary-button, .darja-signup button, .details-btn):not(:disabled):hover {
+    transform: translateY(-2px);
+  }
+  .product-card:hover, .product-card:focus-within {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 23px #39243716;
+  }
+  .flip-scene:hover .darja-flip-card:not(.flipped) {
+    transform: translateY(-2px);
+  }
+}
+
+:is(.main-btn, .hero-start-btn, .hero-test-btn, .home-video-play,
+    .darja-header-book, .guide-feature-button, .phrase-control,
+    .primary-button, .darja-signup button, .details-btn, .flashcard):not(:disabled):active {
+  transform: scale(.98);
+}
+.product-card:focus-within {
+  box-shadow: 0 9px 23px #39243716;
+}
+.flashcard:focus-visible { outline: 3px solid #a9567e; outline-offset: 3px; }
+
+@keyframes darja-arrive {
+  from { opacity: 0; transform: translateY(9px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes darja-hero-settle {
+  from { opacity: .9; transform: translateY(5px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes darja-reveal {
+  from { opacity: .86; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes darja-menu-enter {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes darja-stat-settle {
+  from { opacity: .55; transform: translateY(5px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes darja-card-content {
+  from { opacity: .55; transform: translateY(3px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes darja-answer-confirm {
+  from { opacity: .5; transform: scale(.82); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes darja-listening {
+  from { opacity: .5; transform: scaleY(.55); }
+  to { opacity: 1; transform: scaleY(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  html *, html *::before, html *::after {
+    animation-duration: .01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+  .home-page main > section[data-darja-reveal] { opacity: 1; transform: none; animation: none !important; }
+  .darja-header-dropdown > summary svg,
+  :is(.main-btn, .hero-start-btn, .hero-test-btn, .home-video-play,
+      .home-video-book, .darja-header-book, .guide-feature-button,
+      .phrase-control, .primary-button, .darja-signup button,
+      .details-btn, .product-card, .flashcard, .progress-fill, .card-art img),
+  .darja-flip-card { animation: none !important; transition: none !important; }
+  .darja-flip-card, .darja-flip-card.flipped { transform: none !important; }
+  .darja-card-back { transform: none !important; visibility: hidden; }
+  .darja-flip-card.flipped .darja-card-front { visibility: hidden; }
+  .darja-flip-card.flipped .darja-card-back { visibility: visible; }
+  .product-card:hover, .product-card:focus-within,
+  .product-card:hover .card-art img,
+  .flip-scene:hover .darja-flip-card,
+  #answer-list .answer-option:hover { transform: none !important; }
+  :is(.main-btn, .hero-start-btn, .hero-test-btn, .home-video-play,
+      .darja-header-book, .guide-feature-button, .phrase-control,
+      .primary-button, .darja-signup button, .details-btn, .flashcard):active {
+    transform: none;
+  }
+}
+
+@media print {
+  .home-page main > section[data-darja-reveal] { opacity: 1 !important; transform: none !important; }
+}

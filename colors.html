@@ -199,7 +199,9 @@ tailwind.config={theme:{extend:{
 
 <script defer src="/learning-interactions.js"></script>
   <link rel="stylesheet" href="/site-navigation.css?v=phase2">
+  <link rel="stylesheet" href="/motion.css?v=review1">
   <script defer src="/site-navigation.js?v=phase2"></script>
+  <script defer src="/motion.js?v=review1"></script>
 </head>
 <body class="colors-lesson bg-cream text-ink font-latin antialiased">
 <div class="grain"></div>
@@ -596,7 +598,7 @@ tailwind.config={theme:{extend:{
   </nav>
 </section>
 
-<footer data-darja-footer class="site-footer"><img src="images/full-logo.png" alt="Darja with Mongia" width="1942" height="809" srcset="images/performance/full-logo-a1aa5bfd1b-240.webp 240w, images/performance/full-logo-a1aa5bfd1b-480.webp 480w, images/performance/full-logo-a1aa5bfd1b-1942.webp 1942w" sizes="(max-width: 700px) 156px, 170px"><small>Free Tunisian Arabic • Lesson 04: Colors · الألوان</small><span class="colors-footer-thanks" lang="ar">يعيشك · Thank you!</span><button class="btn btn-cream" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top</button></footer>
+<footer data-darja-footer class="site-footer"><img src="images/full-logo.png" alt="Darja with Mongia" width="1942" height="809" srcset="images/performance/full-logo-a1aa5bfd1b-240.webp 240w, images/performance/full-logo-a1aa5bfd1b-480.webp 480w, images/performance/full-logo-a1aa5bfd1b-1942.webp 1942w" sizes="(max-width: 700px) 156px, 170px"><small>Free Tunisian Arabic • Lesson 04: Colors · الألوان</small><span class="colors-footer-thanks" lang="ar">يعيشك · Thank you!</span><button class="btn btn-cream" onclick="window.scrollTo({top:0,behavior:(window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth')})">Back to top</button></footer>
 </div>
 <button type="button" id="topBtn" aria-label="Back to top" hidden>↑</button>
 
@@ -1376,7 +1378,7 @@ function showCelebration(){
   setTimeout(()=>confetti({particleCount:80,angle:60,spread:60,origin:{x:0,y:.7},colors:CONF}),300);
   setTimeout(()=>confetti({particleCount:80,angle:120,spread:60,origin:{x:1,y:.7},colors:CONF}),500);
 }
-el('celClose').onclick=()=>{el('celebrate').classList.add('hidden');el('celebrate').classList.remove('flex');window.scrollTo({top:0,behavior:'smooth'});};
+el('celClose').onclick=()=>{el('celebrate').classList.add('hidden');el('celebrate').classList.remove('flex');window.scrollTo({top:0,behavior:(window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth')});};
 
 /* ================= OPENING COLOR OVERVIEW ================= */
 el('overviewColors').innerHTML=COLORS.map(c=>`<a class="overview-swatch" href="#color-${c.en.toLowerCase()}" aria-label="Learn ${c.en.toLowerCase()}"><span class="swatch-fill" style="background:${c.hex}"></span><span class="swatch-arabic" lang="ar" dir="rtl">${c.m}</span><span class="swatch-english">${c.en.toLowerCase()}</span></a>`).join('');
@@ -1397,7 +1399,7 @@ const lessonNavObserver=new IntersectionObserver(entries=>entries.forEach(entry=
 }),{rootMargin:'-25% 0px -60% 0px'});
 document.querySelectorAll('#hero,main section').forEach(section=>lessonNavObserver.observe(section));
 const topButton=el('topBtn');
-topButton.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+topButton.onclick=()=>window.scrollTo({top:0,behavior:(window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth')});
 window.addEventListener('scroll',()=>{topButton.hidden=window.scrollY<600;},{passive:true});
 
 startQuiz();

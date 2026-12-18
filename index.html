@@ -323,7 +323,9 @@
 
 <link rel="stylesheet" href="/learning-paths.css?v=homepage-video">
   <link rel="stylesheet" href="/site-navigation.css?v=phase2">
+  <link rel="stylesheet" href="/motion.css?v=review1">
   <script defer src="/site-navigation.js?v=phase2"></script>
+  <script defer src="/motion.js?v=review1"></script>
   <link rel="stylesheet" href="/homepage-video.css">
   <script defer src="/homepage-video.js"></script>
 </head>
@@ -536,7 +538,7 @@ Darja with Mongia was created to make Tunisian Arabic accessible through clear, 
   <div class="pocket-layout">
     <div>
       <div class="flip-scene">
-        <div class="darja-flip-card" id="darjaFlipCard" role="button" tabindex="0" aria-describedby="phrase-flip-instruction">
+        <div class="darja-flip-card" id="darjaFlipCard" role="button" tabindex="0" aria-pressed="false" aria-describedby="phrase-flip-instruction">
           <div class="darja-card-face darja-card-front">
             <div class="phrase-arabic" id="phraseArabic" lang="ar" dir="rtl">عسلامة</div>
             <div class="phrase-latin" id="phraseLatin">asslema</div>
@@ -552,6 +554,7 @@ Darja with Mongia was created to make Tunisian Arabic accessible through clear, 
 
       <p id="phrase-flip-instruction" class="darja-sr-only">Activate to switch between the phrase and its meaning.</p>
       <p id="phrase-status" class="darja-sr-only" role="status"></p>
+      <p class="phrase-counter" id="phrase-counter" aria-hidden="true">Phrase 1 of 8</p>
       <div class="phrase-controls">
         <button type="button" class="phrase-control" id="previousPhrase">← Previous</button>
         <button type="button" class="phrase-control" id="randomPhrase">✦ Surprise me</button>
@@ -831,6 +834,7 @@ Darja with Mongia was created to make Tunisian Arabic accessible through clear, 
     phraseLatin.textContent = phrase.latin;
     phraseMeaning.textContent = phrase.meaning;
     phraseExample.textContent = `“${phrase.example}”`;
+    document.getElementById("phrase-counter").textContent = `Phrase ${phraseIndex + 1} of ${darjaPhrases.length}`;
     document.getElementById("phrase-status").textContent = `Phrase ${phraseIndex + 1} of ${darjaPhrases.length}: ${phrase.latin}`;
 
     phraseButtons.forEach((button, buttonIndex) => {
@@ -843,6 +847,7 @@ Darja with Mongia was created to make Tunisian Arabic accessible through clear, 
   function showFace(showingMeaning) {
     flipCard.querySelector(".darja-card-front").setAttribute("aria-hidden", String(showingMeaning));
     flipCard.querySelector(".darja-card-back").setAttribute("aria-hidden", String(!showingMeaning));
+    flipCard.setAttribute("aria-pressed", String(showingMeaning));
   }
   function flipPhrase() {
     const showingMeaning = flipCard.classList.toggle("flipped");

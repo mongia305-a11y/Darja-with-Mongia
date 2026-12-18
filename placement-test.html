@@ -1209,7 +1209,9 @@ animation: none;
 
 <script defer src="/learning-interactions.js"></script>
   <link rel="stylesheet" href="/site-navigation.css?v=phase2">
+  <link rel="stylesheet" href="/motion.css?v=review1">
   <script defer src="/site-navigation.js?v=phase2"></script>
+  <script defer src="/motion.js?v=review1"></script>
 </head>
 
 <body class="level-test-page">
@@ -1331,7 +1333,7 @@ animation: none;
           </form>
 
           <div class="question-actions">
-            <p class="answer-hint" id="answer-hint">Choose one answer to continue.</p>
+            <p class="answer-hint" id="answer-hint" role="status" aria-live="polite">Choose one answer to continue.</p>
             <button class="primary-button" id="next-button" type="button" disabled>Next Question</button>
           </div>
         </div>
@@ -1577,7 +1579,7 @@ animation: none;
       Object.entries(screens).forEach(([screenName, element]) => {
         element.hidden = screenName !== name;
       });
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
     }
 
     function renderQuestion() {
@@ -1694,8 +1696,7 @@ animation: none;
       lessonBookingButton.classList.remove("celebrate-cta");
       void resultCard.offsetWidth;
       resultCard.classList.add("result-reveal");
-      lessonBookingButton.classList.add("celebrate-cta");
-      startCelebration();
+      // The result card provides a short, one-time confirmation without a full-screen celebration.
       document.getElementById("result-title").focus({ preventScroll: true });
     }
 

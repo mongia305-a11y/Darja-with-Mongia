@@ -802,7 +802,9 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible{outline-color
   <script src="lesson-community.js?v=3" defer></script>
 <script src="business-events.js?v=2" defer></script>
   <link rel="stylesheet" href="/site-navigation.css?v=phase2">
+  <link rel="stylesheet" href="/motion.css?v=review1">
   <script defer src="/site-navigation.js?v=phase2"></script>
+  <script defer src="/motion.js?v=review1"></script>
 </head>
 <body class="vocabulary-lesson">
 <!-- shared-header:start -->
@@ -1114,10 +1116,10 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible{outline-color
   </nav>
 </section>
 
-<footer data-darja-footer class="site-footer"><img src="images/full-logo.png" alt="Darja with Mongia" width="1942" height="809" srcset="images/performance/full-logo-a1aa5bfd1b-240.webp 240w, images/performance/full-logo-a1aa5bfd1b-480.webp 480w, images/performance/full-logo-a1aa5bfd1b-1942.webp 1942w" sizes="(max-width: 700px) 156px, 170px"><small>Free Tunisian Arabic • Lesson 02: Furniture of the House</small><button class="btn btn-cream" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top</button></footer>
+<footer data-darja-footer class="site-footer"><img src="images/full-logo.png" alt="Darja with Mongia" width="1942" height="809" srcset="images/performance/full-logo-a1aa5bfd1b-240.webp 240w, images/performance/full-logo-a1aa5bfd1b-480.webp 480w, images/performance/full-logo-a1aa5bfd1b-1942.webp 1942w" sizes="(max-width: 700px) 156px, 170px"><small>Free Tunisian Arabic • Lesson 02: Furniture of the House</small><button class="btn btn-cream" onclick="window.scrollTo({top:0,behavior:(window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth')})">Back to top</button></footer>
 </div>
 
-<button id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<button id="topBtn" onclick="window.scrollTo({top:0,behavior:(window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth')})">↑</button>
 
 <!-- MODAL -->
 <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="mTr" onclick="if(event.target===this)closeModal()">
@@ -1191,7 +1193,7 @@ const SENTENCE_AUDIO={
 };
 
 function save(){localStorage.setItem('dwm_lesson02_known',JSON.stringify([...known]));}
-function scrollToId(id){document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});}
+function scrollToId(id){document.getElementById(id).scrollIntoView({behavior:(window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'),block:'start'});}
 function toast(msg){const t=document.createElement('div');t.className='toast';t.innerHTML=msg;document.getElementById('toasts').appendChild(t);setTimeout(()=>{t.style.opacity='0';t.style.transition='.4s';setTimeout(()=>t.remove(),400)},2600);}
 function playRecording(src,label,btn){
   if(!src){toast("🎙️ Mongia's recording will be added here.");return;}
@@ -1204,7 +1206,7 @@ function playWord(id,btn){const w=WORDS.find(x=>x.id===id);playRecording(WORD_AU
 function playPhrase(id){playRecording(PHRASE_AUDIO[id],'Tunisian Arabic phrase');}
 function playSentence(id,btn){const w=WORDS.find(x=>x.id===id);playRecording(SENTENCE_AUDIO[id],w.exTr,btn);}
 function playCurrentSentence(btn){playSentence(currentWord().id,btn);}
-function jumpWord(id,target){document.querySelectorAll('.hotspot').forEach(h=>h.classList.remove('show'));target.classList.add('show');setTimeout(()=>target.classList.remove('show'),1800);setTimeout(()=>{document.getElementById('card-'+id)?.scrollIntoView({behavior:'smooth',block:'center'});const c=document.getElementById('card-'+id);if(c){c.style.transform='scale(1.03)';c.style.boxShadow='0 0 0 4px #FFE27A, 0 12px 32px rgba(0,0,0,.15)';setTimeout(()=>{c.style.transform='';c.style.boxShadow=''},1400);}},300);}
+function jumpWord(id,target){document.querySelectorAll('.hotspot').forEach(h=>h.classList.remove('show'));target.classList.add('show');setTimeout(()=>target.classList.remove('show'),1800);setTimeout(()=>{document.getElementById('card-'+id)?.scrollIntoView({behavior:(window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'),block:'center'});const c=document.getElementById('card-'+id);if(c){if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)c.style.transform='scale(1.03)';c.style.boxShadow='0 0 0 4px #FFE27A, 0 12px 32px rgba(0,0,0,.15)';setTimeout(()=>{c.style.transform='';c.style.boxShadow=''},1400);}},300);}
 
 function renderVocab(){
   const list=[...WORDS];
