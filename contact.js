@@ -24,7 +24,7 @@
         <input id="darja-contact-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" maxlength="254" required>
       </label>
       <label for="darja-contact-message">Your message
-        <textarea id="darja-contact-message" name="message" rows="5" placeholder="What would you like to ask or share?" aria-describedby="darja-contact-word-count" required></textarea>
+        <textarea id="darja-contact-message" name="message" rows="5" maxlength="10000" placeholder="What would you like to ask or share?" aria-describedby="darja-contact-word-count" required></textarea>
       </label>
       <p class="darja-contact-word-count" id="darja-contact-word-count" aria-live="polite">0 / 500 words</p>
       <input type="hidden" name="_subject" value="New message — Darja with Mongia">
@@ -128,11 +128,12 @@
       payload.name = payload.name.trim();
       payload.message = payload.message.trim();
       payload._replyto = payload.email;
-      payload._url = window.location.href;
+      payload._url = window.location.origin + window.location.pathname;
       const response = await fetch('https://formsubmit.co/ajax/contact@darjawithmongia.com', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify(payload),
+        referrerPolicy: 'no-referrer',
         signal: controller.signal
       });
       const result = await response.json();

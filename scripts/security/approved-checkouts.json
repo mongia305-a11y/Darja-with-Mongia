@@ -1,0 +1,22 @@
+{
+  "survival-guide": {
+    "purchase_url": "https://payhip.com/b/qpQJc",
+    "retailer": "Payhip",
+    "price": 5.99
+  },
+  "everyday-darja": {
+    "purchase_url": "https://payhip.com/b/QKukd",
+    "retailer": "Payhip",
+    "price": 1.5
+  },
+  "speak-tunisian": {
+    "purchase_url": null,
+    "retailer": "Payhip",
+    "price": 0
+  },
+  "survival-audio": {
+    "purchase_url": null,
+    "retailer": "Darja with Mongia",
+    "price": 0
+  }
+}
