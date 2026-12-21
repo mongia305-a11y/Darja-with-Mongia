@@ -1274,14 +1274,14 @@ function revealHint(){const un=[...document.querySelectorAll('.mtile:not(.matche
 
 // nav / reveal / top
 const ham=document.getElementById('ham'),mob=document.getElementById('mobMenu');
-ham.onclick=()=>{const open=mob.classList.toggle('open');ham.setAttribute('aria-expanded',String(open));};
-mob.querySelectorAll('a').forEach(a=>a.onclick=()=>{mob.classList.remove('open');ham.setAttribute('aria-expanded','false');});
+if(ham&&mob){ham.onclick=()=>{const open=mob.classList.toggle('open');ham.setAttribute('aria-expanded',String(open));}
+mob.querySelectorAll('a').forEach(a=>a.onclick=()=>{mob.classList.remove('open');ham.setAttribute('aria-expanded','false');});}
 const secs=['home','vocab','lab','culture'];
 const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('#deskNav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id));}});},{rootMargin:'-40% 0px -50% 0px'});
 secs.forEach(id=>{const el=document.getElementById(id);if(el)obs.observe(el);});
 const robs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>robs.observe(el));
-window.addEventListener('scroll',()=>{document.getElementById('topBtn').style.display=window.scrollY>600?'block':'none';});
+const _cq=document.getElementById('ctaQuiz');if(_cq)_cq.addEventListener('click',()=>setTimeout(()=>showTab('quiz'),400));
 document.getElementById('ctaQuiz').addEventListener('click',()=>setTimeout(()=>showTab('quiz'),400));
 
 // init
