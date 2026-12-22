@@ -16,7 +16,7 @@
     <h2 class="darja-contact-heading" id="darja-contact-title">Contact us</h2>
     <p class="darja-contact-intro" id="darja-contact-intro">Have a question about Tunisian Arabic, a lesson, or the website? Send me a message — I’d love to hear from you!</p>
     <p class="darja-contact-reply-time">I usually reply within 2 business days (Monday–Friday).</p>
-    <form action="https://formsubmit.co/contact@darjawithmongia.com" method="post">
+    <form action="https://formsubmit.co/contact@darjawithmongia.com" method="post" accept-charset="UTF-8" target="_blank" rel="noopener">
       <label for="darja-contact-name">Your name
         <input id="darja-contact-name" name="name" type="text" autocomplete="name" placeholder="Your name" maxlength="100" required autofocus>
       </label>
@@ -30,10 +30,12 @@
       <input type="hidden" name="_subject" value="New message — Darja with Mongia">
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_replyto" value="">
+      <input type="hidden" name="_url" value="">
       <input class="darja-contact-honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
       <p class="darja-contact-status" role="status" aria-live="polite" hidden></p>
       <button class="darja-contact-send" type="submit">Send message →</button>
-      <p class="darja-contact-note">Your email is used to reply to your message.</p>
+      <p class="darja-contact-note">Your message is sent through FormSubmit in a new tab. Your email is used to reply to you.</p>
     </form>
     <p class="darja-contact-email">Prefer email? <a href="mailto:contact@darjawithmongia.com">contact@darjawithmongia.com</a></p>
   `;
@@ -99,62 +101,26 @@
   }
   messageField.addEventListener('input', updateWordCount);
   updateWordCount();
-  let sending = false;
   function setStatus(message, state) {
     status.textContent = message;
     status.dataset.state = state;
     status.hidden = false;
   }
   form.elements.name.addEventListener('input', () => form.elements.name.setCustomValidity(''));
-  form.addEventListener('submit', async event => {
-    event.preventDefault();
-    if (sending) return;
+  // The site's security policy blocks background requests to FormSubmit, so the
+  // browser submits the form itself in a new tab, like the lesson feedback forms.
+  form.addEventListener('submit', event => {
     ['name', 'message'].forEach(name => {
       const field = form.elements[name];
       field.setCustomValidity(field.value.trim() ? '' : 'Please fill in this field.');
     });
     updateWordCount();
-    if (!form.reportValidity()) return;
-    if (form.elements._honey.value) return;
-    sending = true;
-    send.disabled = true;
-    send.textContent = 'Sending…';
-    form.setAttribute('aria-busy', 'true');
-    setStatus('Sending your message…', 'pending');
-    const controller = new AbortController();
-    const timeout = window.setTimeout(() => controller.abort(), 20000);
-    try {
-      const payload = Object.fromEntries(new FormData(form));
-      payload.name = payload.name.trim();
-      payload.message = payload.message.trim();
-      payload._replyto = payload.email;
-      payload._url = window.location.origin + window.location.pathname;
-      const response = await fetch('https://formsubmit.co/ajax/contact@darjawithmongia.com', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(payload),
-        referrerPolicy: 'no-referrer',
-        signal: controller.signal
-      });
-      const result = await response.json();
-      if (/activat|confirm/i.test(result.message || '')) {
-        setStatus('The contact form is being activated. Please use the email link below to reach Mongia for now.', 'error');
-      } else if (response.ok && (result.success === true || result.success === 'true')) {
-        setStatus('Thank you! Your message has been submitted. I usually reply to your email within 2 business days.', 'success');
-        form.reset();
-        updateWordCount();
-      } else {
-        throw new Error('The service did not accept the message.');
-      }
-    } catch (error) {
-      setStatus('We couldn’t confirm that your message was sent. Your text is still here — please try again or use the email link below.', 'error');
-    } finally {
-      window.clearTimeout(timeout);
-      sending = false;
-      send.disabled = false;
-      send.textContent = 'Send message →';
-      form.removeAttribute('aria-busy');
+    if (!form.reportValidity() || form.elements._honey.value) {
+      event.preventDefault();
+      return;
     }
+    form.elements._replyto.value = form.elements.email.value;
+    form.elements._url.value = window.location.origin + window.location.pathname;
+    setStatus('A new tab has opened to send your message. Please check it for the confirmation. If no tab opened, use the email link below.', 'pending');
   });
 })();
-
