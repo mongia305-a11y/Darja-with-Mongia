@@ -1,0 +1,364 @@
+/* Free flipbook offer on the homepage signup form (#newsletter).
+   Only styles the form marked .darja-flipbook-offer; every other signup form keeps its own look.
+   The Kit connection (action, data-sv-form, data-uid, field names) is untouched by this file. */
+
+.darja-flipbook-offer {
+  --fb-cream: #fdf8f1;
+  --fb-pink: #f7dde6;
+  --fb-arch: #fcf1ea;
+  --fb-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23b9577b' stroke-opacity='.17' stroke-width='1.1'%3E%3Crect x='20' y='20' width='16' height='16'/%3E%3Crect x='20' y='20' width='16' height='16' transform='rotate(45 28 28)'/%3E%3Ccircle cx='0' cy='0' r='3'/%3E%3Ccircle cx='56' cy='0' r='3'/%3E%3Ccircle cx='0' cy='56' r='3'/%3E%3Ccircle cx='56' cy='56' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  --fb-burgundy: #7a2f4b;
+  --fb-burgundy-hover: #62223b;
+  --fb-title: #5b1f35;
+  --fb-ink: #3d2a33;
+  --fb-muted: #66535c;
+  --fb-line: #eedfd3;
+  --fb-input-bg: #fff;
+  --fb-input-line: #c9b3bb;
+  --fb-btn-ink: #fff;
+  --fb-label-bg: #f9dbe5;
+  --fb-pill-bg: #fffdfb;
+  --fb-pill-line: rgba(122, 47, 75, .12);
+  --fb-ornament: #e39ab5;
+  --fb-focus: #7a2f4b;
+  --fb-success-bg: #fbeef2;
+  --fb-success-line: #7a2f4b;
+  --fb-shadow: 0 22px 50px -24px rgba(91, 31, 53, .28), 0 6px 18px rgba(91, 31, 53, .06);
+  --fb-book-shadow: 0 18px 28px -14px rgba(52, 16, 30, .55), 0 4px 10px rgba(52, 16, 30, .16);
+  color: var(--fb-ink);
+  background: var(--fb-cream);
+}
+
+html[data-theme="dark"] .darja-flipbook-offer {
+  --fb-cream: #251c22;
+  --fb-pink: #3a2430;
+  --fb-arch: #4a2e3c;
+  --fb-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23f0b3c8' stroke-opacity='.11' stroke-width='1.1'%3E%3Crect x='20' y='20' width='16' height='16'/%3E%3Crect x='20' y='20' width='16' height='16' transform='rotate(45 28 28)'/%3E%3Ccircle cx='0' cy='0' r='3'/%3E%3Ccircle cx='56' cy='0' r='3'/%3E%3Ccircle cx='0' cy='56' r='3'/%3E%3Ccircle cx='56' cy='56' r='3'/%3E%3C/g%3E%3C/svg%3E");
+  --fb-burgundy: #f0a9c1;
+  --fb-burgundy-hover: #f6c3d5;
+  --fb-title: #f8e4ec;
+  --fb-ink: #f2e6ec;
+  --fb-muted: #d2c0c9;
+  --fb-line: #4d3542;
+  --fb-input-bg: #1b1418;
+  --fb-input-line: #7a5f6c;
+  --fb-btn-ink: #3b0f22;
+  --fb-label-bg: #4d2638;
+  --fb-pill-bg: #2b2027;
+  --fb-pill-line: rgba(240, 169, 193, .18);
+  --fb-ornament: #b8607f;
+  --fb-focus: #f6c3d5;
+  --fb-success-bg: #3a2430;
+  --fb-success-line: #f0a9c1;
+  --fb-shadow: 0 22px 50px -24px rgba(0, 0, 0, .7);
+  --fb-book-shadow: 0 18px 28px -14px rgba(0, 0, 0, .8), 0 4px 10px rgba(0, 0, 0, .35);
+}
+
+/* Card chrome only in the page section; inside the homepage pop-up the dialog provides the frame. */
+.newsletter-inner .darja-signup.darja-flipbook-offer {
+  border: 1px solid var(--fb-line);
+  border-radius: 24px;
+  box-shadow: var(--fb-shadow);
+}
+
+.darja-flipbook-offer [hidden] { display: none !important; }
+
+.darja-signup.darja-flipbook-offer .darja-signup-layout {
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  align-items: stretch;
+}
+
+/* Left: real cover on a soft pink panel with a Tunisian star-tile pattern and an arch. */
+.darja-flipbook-offer .darja-fb-visual {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 26px 22px;
+  min-width: 0;
+  padding: 44px 28px;
+  background: var(--fb-pink);
+}
+
+/* Star tiles fade out towards the centre so they stay a quiet border decoration. */
+.darja-flipbook-offer .darja-fb-visual::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--fb-pattern) center / 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse at center, transparent 38%, #000 92%);
+  mask-image: radial-gradient(ellipse at center, transparent 38%, #000 92%);
+  pointer-events: none;
+}
+
+.darja-flipbook-offer .darja-fb-book {
+  position: relative;
+  flex: 0 0 auto;
+  width: clamp(168px, 19vw, 220px);
+  margin: 0;
+}
+
+.darja-flipbook-offer .darja-fb-book::before {
+  content: "";
+  position: absolute;
+  inset: -24px -22px -14px -22px;
+  border-radius: 999px 999px 12px 12px;
+  background: var(--fb-arch);
+  box-shadow: inset 0 0 0 1px var(--fb-pill-line);
+}
+
+.darja-flipbook-offer .darja-fb-book img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1400 / 1984;
+  border-radius: 3px 8px 8px 3px;
+  background: #0e5a57;
+  box-shadow: var(--fb-book-shadow);
+}
+
+/* A soft spine highlight so the cover reads as a book. */
+.darja-flipbook-offer .darja-fb-book::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 12px;
+  border-radius: 3px 0 0 3px;
+  background: linear-gradient(90deg, rgba(0, 0, 0, .22), rgba(255, 255, 255, .14) 45%, rgba(0, 0, 0, 0));
+  pointer-events: none;
+}
+
+.darja-flipbook-offer .darja-fb-benefits {
+  display: grid;
+  gap: 12px;
+  flex: 1 1 150px;
+  max-width: 190px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.darja-flipbook-offer .darja-fb-benefits li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  margin: 0;
+  padding: 10px 14px;
+  color: var(--fb-ink);
+  background: var(--fb-pill-bg);
+  border: 1px solid var(--fb-pill-line);
+  border-radius: 16px;
+  box-shadow: 0 6px 16px -10px rgba(91, 31, 53, .35);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.darja-flipbook-offer svg {
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.darja-flipbook-offer .darja-fb-benefits svg {
+  width: 22px;
+  height: 22px;
+  color: var(--fb-burgundy);
+}
+
+/* Right: text and Kit form. */
+.darja-signup.darja-flipbook-offer .darja-signup-content {
+  padding: 42px 44px 34px;
+}
+
+.darja-flipbook-offer .darja-fb-label {
+  display: inline-block;
+  margin: 0 0 16px;
+  padding: 6px 14px;
+  color: var(--fb-burgundy);
+  background: var(--fb-label-bg);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.darja-signup.darja-flipbook-offer .darja-fb-title {
+  margin: 0;
+  color: var(--fb-title);
+  font: 700 clamp(28px, 3.1vw, 38px) / 1.15 Georgia, "Times New Roman", serif;
+  letter-spacing: -.5px;
+}
+
+.darja-flipbook-offer .darja-fb-ornament {
+  display: block;
+  width: 112px;
+  height: 14px;
+  margin: 12px 0 16px;
+  color: var(--fb-ornament);
+}
+
+.darja-signup.darja-flipbook-offer .darja-fb-desc {
+  margin: 0 0 24px;
+  color: var(--fb-ink);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.darja-signup.darja-flipbook-offer .darja-signup-fields {
+  gap: 16px;
+  margin: 0 0 18px;
+}
+
+.darja-signup.darja-flipbook-offer label {
+  gap: 7px;
+  color: var(--fb-ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.darja-flipbook-offer .darja-fb-optional {
+  color: var(--fb-muted);
+  font-weight: 500;
+}
+
+.darja-signup.darja-flipbook-offer input {
+  min-height: 50px;
+  color: var(--fb-ink);
+  background: var(--fb-input-bg);
+  border: 1px solid var(--fb-input-line);
+  border-radius: 12px;
+}
+
+.darja-signup.darja-flipbook-offer input::placeholder { color: var(--fb-muted); opacity: .85; }
+
+.darja-signup.darja-flipbook-offer input:hover { border-color: var(--fb-burgundy); }
+
+/* The site-wide button theme uses !important, so this needs the same weight and a stronger selector. */
+html .darja-signup.darja-flipbook-offer button[data-element="submit"],
+html[data-theme] .darja-signup.darja-flipbook-offer button[data-element="submit"] {
+  min-height: 54px;
+  margin-top: 4px;
+  color: var(--fb-btn-ink) !important;
+  background: var(--fb-burgundy) !important;
+  border: 1px solid var(--fb-burgundy) !important;
+  border-radius: 12px;
+  box-shadow: 0 10px 20px -12px rgba(91, 31, 53, .6);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+html .darja-signup.darja-flipbook-offer button[data-element="submit"]:hover,
+html[data-theme] .darja-signup.darja-flipbook-offer button[data-element="submit"]:hover {
+  background: var(--fb-burgundy-hover) !important;
+  border-color: var(--fb-burgundy-hover) !important;
+}
+
+.darja-signup.darja-flipbook-offer button:focus-visible,
+.darja-signup.darja-flipbook-offer input:focus-visible,
+.darja-signup.darja-flipbook-offer a:focus-visible,
+.darja-flipbook-offer .darja-fb-success:focus-visible {
+  outline: 3px solid var(--fb-focus);
+  outline-offset: 3px;
+}
+
+.darja-signup.darja-flipbook-offer input:focus-visible { border-color: var(--fb-focus); }
+
+.darja-signup.darja-flipbook-offer .darja-fb-privacy {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  color: var(--fb-ink);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.darja-flipbook-offer .darja-fb-privacy svg { width: 18px; height: 18px; color: var(--fb-burgundy); }
+
+.darja-signup.darja-flipbook-offer .darja-fb-note {
+  margin: 0;
+  color: var(--fb-muted);
+  font-size: 13.5px;
+  font-style: italic;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.darja-signup.darja-flipbook-offer .darja-signup-provider {
+  margin-top: 16px;
+  color: var(--fb-muted);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+/* Kit's confirmation after a successful signup (text set by flipbook-offer.js). */
+.darja-signup.darja-flipbook-offer .formkit-alert-success,
+.darja-signup.darja-flipbook-offer [data-element="success"] {
+  margin: 0 0 18px;
+  padding: 18px 20px;
+  color: var(--fb-ink);
+  background: var(--fb-success-bg);
+  border: 1px solid var(--fb-line);
+  border-left: 4px solid var(--fb-success-line);
+  border-radius: 12px;
+  font-size: 16px;
+  line-height: 1.6;
+  list-style: none;
+}
+
+/* The confirmation takes focus only so screen readers announce it; its border already marks it. */
+.darja-flipbook-offer .darja-fb-success:focus { outline: none; }
+
+/* Inside the homepage pop-up the left column is narrower: keep cover and benefits side by side. */
+@media (min-width: 861px) {
+  .darja-newsletter-dialog .darja-flipbook-offer .darja-fb-visual { gap: 20px 18px; padding: 40px 22px; }
+  .darja-newsletter-dialog .darja-flipbook-offer .darja-fb-book { width: 168px; }
+  .darja-newsletter-dialog .darja-flipbook-offer .darja-fb-benefits { flex-basis: 140px; }
+}
+
+/* Tablet and pop-up widths: cover and benefits sit above the text and form. */
+@media (max-width: 860px) {
+  .darja-signup.darja-flipbook-offer .darja-signup-layout { grid-template-columns: 1fr; }
+  .darja-flipbook-offer .darja-fb-visual { padding: 34px 24px 30px; }
+  .darja-flipbook-offer .darja-fb-book { width: 156px; }
+  .darja-signup.darja-flipbook-offer .darja-signup-content { padding: 30px 32px 28px; }
+}
+
+/* Phones: full-width fields and button, compact cover. */
+@media (max-width: 600px) {
+  .newsletter-inner .darja-signup.darja-flipbook-offer { border-radius: 20px; }
+  .darja-flipbook-offer .darja-fb-visual { gap: 18px 16px; padding: 30px 18px 24px; }
+  .darja-flipbook-offer .darja-fb-book { width: 118px; }
+  .darja-flipbook-offer .darja-fb-book::before { inset: -16px -13px -10px -13px; }
+  .darja-flipbook-offer .darja-fb-benefits { flex-basis: 140px; gap: 8px; }
+  .darja-flipbook-offer .darja-fb-benefits li { min-height: 40px; padding: 7px 10px; gap: 8px; border-radius: 12px; font-size: 13px; }
+  .darja-flipbook-offer .darja-fb-benefits svg { width: 18px; height: 18px; }
+  .darja-signup.darja-flipbook-offer .darja-signup-content { padding: 24px 20px 22px; }
+  .darja-signup.darja-flipbook-offer .darja-fb-title { font-size: 28px; }
+  .darja-signup.darja-flipbook-offer .darja-fb-desc { font-size: 15px; margin-bottom: 20px; }
+}
+
+@media (max-width: 380px) {
+  .darja-flipbook-offer .darja-fb-label { font-size: 11px; letter-spacing: .08em; }
+  .darja-signup.darja-flipbook-offer .darja-fb-title { font-size: 26px; }
+  html .darja-signup.darja-flipbook-offer button[data-element="submit"],
+  html[data-theme] .darja-signup.darja-flipbook-offer button[data-element="submit"] { font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .darja-flipbook-offer * { transition: none !important; animation: none !important; }
+}
