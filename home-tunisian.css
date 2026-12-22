@@ -341,6 +341,40 @@ html[data-theme="dark"] :is(.sc-sun, .sc-dawn) { display: none; }
   :is(.home-words li, .benefit-card):nth-child(3) :is(img, .benefit-icon), .home-words li:nth-child(3) { animation-delay: .24s !important; }
   .home-words li:nth-child(4), .home-words li:nth-child(4) img { animation-delay: .36s !important; }
 }
+/* Scrolling Home: headings and cards glide in as they arrive, a little one after another. */
+@media (prefers-reduced-motion: no-preference) {
+  .home-page main > section[data-darja-reveal="shown"] { animation: none; }
+  .home-glide.home-seen { animation: home-glide .85s cubic-bezier(.22, .8, .3, 1) var(--glide-wait, 0s) both; }
+
+  /* The seaside follows the scroll where the browser supports it; other browsers keep the timed sunrise. */
+  @supports (animation-timeline: --scene) and (animation-range: cover) {
+    .home-scene { view-timeline: --scene block; --scene-end: cover 100%; }
+    .scene-dusk { --scene-end: cover 50%; }
+    .sc-sun { animation: sc-sun-scroll linear both; animation-timeline: --scene; animation-range: cover 5% cover 100%; }
+    .sc-dawn { animation: sc-dawn-scroll linear both; animation-timeline: --scene; animation-range: cover 5% cover 100%; }
+    .sc-moon { animation: sc-moon 6s ease-in-out infinite, sc-moon-scroll ease-out both; animation-timeline: auto, --scene; animation-range: normal, cover 5% cover 45%; }
+  }
+}
+@media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: --scene) and (animation-range: cover) {
+    .sc-mount { animation: sc-far linear both; animation-timeline: --scene; animation-range: cover 0% var(--scene-end); }
+    .sc-front { animation: sc-near linear both; animation-timeline: --scene; animation-range: cover 0% cover 48%; }
+    .sc-palm1 { animation: sc-breeze 6s ease-in-out infinite, sc-near linear both; animation-timeline: auto, --scene; animation-range: normal, cover 0% cover 48%; }
+    .sc-palm2 { animation: sc-breeze 7s ease-in-out -3s infinite, sc-near linear both; animation-timeline: auto, --scene; animation-range: normal, cover 0% cover 48%; }
+    .sc-boat { animation: sc-sail 32s ease-in-out infinite alternate, sc-middle linear both; animation-timeline: auto, --scene; animation-range: normal, cover 0% cover 60%; }
+  }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .home-page { --glide-from: 14px; }
+  .home-glide.home-seen { animation-duration: .55s; }
+}
+@keyframes home-glide { from { opacity: 0; translate: 0 var(--glide-from, 30px); } to { opacity: 1; translate: none; } }
+@keyframes sc-sun-scroll { 0% { transform: translateY(105%); } 50% { transform: translateY(0); } 100% { transform: translateY(-10%); } }
+@keyframes sc-dawn-scroll { 0% { opacity: .75; } 22% { opacity: .9; } 55%, 100% { opacity: 0; } }
+@keyframes sc-moon-scroll { from { translate: 0 110%; } to { translate: 0 0; } }
+@keyframes sc-near { from { translate: 0 11%; } to { translate: 0 0; } }
+@keyframes sc-middle { from { translate: 0 1.1rem; } to { translate: 0 0; } }
+@keyframes sc-far { from { translate: 0 0; } to { translate: 0 9%; } }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .home-booking article { transition: transform .22s ease, box-shadow .22s ease; }
   .home-booking article:hover { transform: translateY(-3px); box-shadow: 0 12px 26px #9f3f631c; }
