@@ -1,0 +1,353 @@
+/* Home: a little trip to Tunisia. Tiles, stickers and the booking section. */
+.home-tile-band {
+  height: 40px;
+  margin: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2256%22 height=%2256%22 viewBox=%220 0 56 56%22%3E%3Crect width=%2256%22 height=%2256%22 fill=%22%23fffaf7%22/%3E%3Ccircle cx=%220%22 cy=%220%22 r=%2217%22 fill=%22%23cfe5de%22/%3E%3Ccircle cx=%220%22 cy=%220%22 r=%2210%22 fill=%22%23fffaf7%22/%3E%3Ccircle cx=%220%22 cy=%220%22 r=%225%22 fill=%22%235f9c8f%22/%3E%3Ccircle cx=%220%22 cy=%2256%22 r=%2217%22 fill=%22%23cfe5de%22/%3E%3Ccircle cx=%220%22 cy=%2256%22 r=%2210%22 fill=%22%23fffaf7%22/%3E%3Ccircle cx=%220%22 cy=%2256%22 r=%225%22 fill=%22%235f9c8f%22/%3E%3Ccircle cx=%2256%22 cy=%220%22 r=%2217%22 fill=%22%23cfe5de%22/%3E%3Ccircle cx=%2256%22 cy=%220%22 r=%2210%22 fill=%22%23fffaf7%22/%3E%3Ccircle cx=%2256%22 cy=%220%22 r=%225%22 fill=%22%235f9c8f%22/%3E%3Ccircle cx=%2256%22 cy=%2256%22 r=%2217%22 fill=%22%23cfe5de%22/%3E%3Ccircle cx=%2256%22 cy=%2256%22 r=%2210%22 fill=%22%23fffaf7%22/%3E%3Ccircle cx=%2256%22 cy=%2256%22 r=%225%22 fill=%22%235f9c8f%22/%3E%3Cg fill=%22%23e9a6c3%22%3E%3Crect x=%2215.5%22 y=%2215.5%22 width=%2225.0%22 height=%2225.0%22/%3E%3Crect x=%2215.5%22 y=%2215.5%22 width=%2225.0%22 height=%2225.0%22 transform=%22rotate(45 28 28)%22/%3E%3C/g%3E%3Cg fill=%22%23fffaf7%22%3E%3Crect x=%2219.5%22 y=%2219.5%22 width=%2217.0%22 height=%2217.0%22/%3E%3Crect x=%2219.5%22 y=%2219.5%22 width=%2217.0%22 height=%2217.0%22 transform=%22rotate(45 28 28)%22/%3E%3C/g%3E%3Cg transform=%22translate(28 28)%22%3E%3Cg fill=%22%239f3f63%22%3E%3Cpath d=%22M0 0C-5.0 -3.6 -3.4 -8 0 -8.6C3.4 -8 5.0 -3.6 0 0Z%22 transform=%22rotate(0)%22/%3E%3Cpath d=%22M0 0C-5.0 -3.6 -3.4 -8 0 -8.6C3.4 -8 5.0 -3.6 0 0Z%22 transform=%22rotate(45)%22/%3E%3Cpath d=%22M0 0C-5.0 -3.6 -3.4 -8 0 -8.6C3.4 -8 5.0 -3.6 0 0Z%22 transform=%22rotate(90)%22/%3E%3Cpath d=%22M0 0C-5.0 -3.6 -3.4 -8 0 -8.6C3.4 -8 5.0 -3.6 0 0Z%22 transform=%22rotate(135)%22/%3E%3Cpath d=%22M0 0C-5.0 -3.6 -3.4 -8 0 -8.6C3.4 -8 5.0 -3.6 0 0Z%22 transform=%22rotate(180)%22/%3E%3Cpath d=%22M0 0C-5.0 -3.6 -3.4 -8 0 -8.6C3.4 -8 5.0 -3.6 0 0Z%22 transform=%22rotate(225)%22/%3E%3Cpath d=%22M0 0C-5.0 -3.6 -3.4 -8 0 -8.6C3.4 -8 5.0 -3.6 0 0Z%22 transform=%22rotate(270)%22/%3E%3Cpath d=%22M0 0C-5.0 -3.6 -3.4 -8 0 -8.6C3.4 -8 5.0 -3.6 0 0Z%22 transform=%22rotate(315)%22/%3E%3C/g%3E%3Ccircle r=%221.4%22 fill=%22%23e8bf62%22/%3E%3C/g%3E%3Cpath d=%22M28 0v9M28 47v9M0 28h9M47 28h9%22 stroke=%22%23e4c999%22 stroke-width=%222.5%22/%3E%3C/svg%3E") center / 40px 40px repeat-x;
+}
+
+.home-goodbye {
+  box-sizing: border-box;
+  margin-top: 3rem;
+  padding: 3.2rem 1.25rem clamp(170px, 22vw, 330px);
+  --stage-min: 900px;
+  background: #3b2c52;
+  color: #fff;
+  text-align: center;
+}
+.home-goodbye-text { position: relative; z-index: 2; }
+.home-goodbye h2 { margin: 0 0 .3rem; font-size: clamp(1.9rem, 4vw, 2.7rem); line-height: 1.35; color: #fff; }
+.home-goodbye p { margin: 0 0 .35rem; color: #f7e6f0; }
+.home-goodbye .home-booking-button { margin-top: 1rem; border-color: #f7bcd4; background: #f7bcd4; color: #4a2036; }
+
+.home-sticker {
+  display: block;
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+/* The hero styles every button as a pill, so its stickers reset that. */
+html .home-page .hero .home-sticker {
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 1rem;
+  background: none;
+  box-shadow: none;
+}
+.home-sticker img { display: block; width: 100%; height: auto; filter: drop-shadow(0 3px 5px #4a2c3d2e); }
+.home-sticker:focus-visible { outline: 3px solid #a9567e; outline-offset: 2px; border-radius: 1rem; }
+
+.home-welcome { max-width: 36rem; margin: 0 0 .8rem; }
+.home-welcome-row { display: flex; align-items: center; gap: .6rem; }
+.home-welcome .home-sticker { width: 84px; }
+.home-welcome .home-sticker-door { width: 112px; }
+.home-welcome-row > div { flex: 1; text-align: left; }
+.home-welcome p { margin: 0 !important; line-height: 1.35 !important; }
+.home-welcome .home-welcome-hello { font-size: 1.3rem !important; font-weight: 700; color: #9f3f63 !important; }
+.home-welcome .home-sticker-line { min-height: 1.6em; margin-top: .3rem !important; font-size: .95rem !important; text-align: left; }
+.home-sticker-line b { font-weight: 600; color: #9f3f63; }
+
+.home-video { position: relative; }
+.home-video .home-sticker-jasmine { position: absolute; z-index: 3; top: -56px; left: -32px; width: 78px; }
+
+.home-words {
+  box-sizing: border-box;
+  width: min(70rem, calc(100% - 2.5rem));
+  margin: 3rem auto 0;
+  text-align: center;
+}
+.home-words h2 { margin: 0 0 .4rem; font-size: clamp(1.55rem, 3vw, 2rem); line-height: 1.2; }
+.home-words > p { margin: 0 0 1.2rem; }
+.home-words ul {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.home-words .home-sticker { width: min(100%, 168px); margin: 0 auto .3rem; }
+.home-word { display: block; min-height: 4.9rem; opacity: 0; transition: opacity .18s ease; }
+.home-word b { display: block; font-size: 1.35rem; font-weight: 600; line-height: 1.5; color: #9f3f63; }
+.home-word small { display: block; font-size: .9rem; line-height: 1.45; }
+.home-words li.is-open .home-word { opacity: 1; }
+
+.home-booking {
+  --booking-bg: #fdf0f5;
+  --booking-line: #f3d3e0;
+  --booking-card: #fff;
+  --booking-ink: #3f3240;
+  --booking-accent: #9f3f63;
+  --booking-accent-ink: #fff;
+  --booking-first-line: #d982a6;
+  --booking-tiles: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2256%22 height=%2256%22 viewBox=%220 0 56 56%22%3E%3Crect width=%2256%22 height=%2256%22 fill=%22%23fffaf7%22/%3E%3Ccircle cx=%220%22 cy=%220%22 r=%2217%22 fill=%22%23cfe5de%22/%3E%3Ccircle cx=%220%22 cy=%220%22 r=%2210%22 fill=%22%23fffaf7%22/%3E%3Ccircle cx=%220%22 cy=%220%22 r=%225%22 fill=%22%235f9c8f%22/%3E%3Ccircle cx=%220%22 cy=%2256%22 r=%2217%22 fill=%22%23cfe5de%22/%3E%3Ccircle cx=%220%22 cy=%2256%22 r=%2210%22 fill=%22%23fffaf7%22/%3E%3Ccircle cx=%220%22 cy=%2256%22 r=%225%22 fill=%22%235f9c8f%22/%3E%3Ccircle cx=%2256%22 cy=%220%22 r=%2217%22 fill=%22%23cfe5de%22/%3E%3Ccircle cx=%2256%22 cy=%220%22 r=%2210%22 fill=%22%23fffaf7%22/%3E%3Ccircle cx=%2256%22 cy=%220%22 r=%225%22 fill=%22%235f9c8f%22/%3E%3Ccircle cx=%2256%22 cy=%2256%22 r=%2217%22 fill=%22%23cfe5de%22/%3E%3Ccircle cx=%2256%22 cy=%2256%22 r=%2210%22 fill=%22%23fffaf7%22/%3E%3Ccircle cx=%2256%22 cy=%2256%22 r=%225%22 fill=%22%235f9c8f%22/%3E%3Cg fill=%22%23e9a6c3%22%3E%3Crect x=%2215.5%22 y=%2215.5%22 width=%2225.0%22 height=%2225.0%22/%3E%3Crect x=%2215.5%22 y=%2215.5%22 width=%2225.0%22 height=%2225.0%22 transform=%22rotate(45 28 28)%22/%3E%3C/g%3E%3Cg fill=%22%23fffaf7%22%3E%3Crect x=%2219.5%22 y=%2219.5%22 width=%2217.0%22 height=%2217.0%22/%3E%3Crect x=%2219.5%22 y=%2219.5%22 width=%2217.0%22 height=%2217.0%22 transform=%22rotate(45 28 28)%22/%3E%3C/g%3E%3Cg transform=%22translate(28 28)%22%3E%3Cg fill=%22%239f3f63%22%3E%3Cpath d=%22M0 0C-5.0 -3.6 -3.4 -8 0 -8.6C3.4 -8 5.0 -3.6 0 0Z%22 transform=%22rotate(0)%22/%3E%3Cpath d=%22M0 0C-5.0 -3.6 -3.4 -8 0 -8.6C3.4 -8 5.0 -3.6 0 0Z%22 transform=%22rotate(45)%22/%3E%3Cpath d=%22M0 0C-5.0 -3.6 -3.4 -8 0 -8.6C3.4 -8 5.0 -3.6 0 0Z%22 transform=%22rotate(90)%22/%3E%3Cpath d=%22M0 0C-5.0 -3.6 -3.4 -8 0 -8.6C3.4 -8 5.0 -3.6 0 0Z%22 transform=%22rotate(135)%22/%3E%3Cpath d=%22M0 0C-5.0 -3.6 -3.4 -8 0 -8.6C3.4 -8 5.0 -3.6 0 0Z%22 transform=%22rotate(180)%22/%3E%3Cpath d=%22M0 0C-5.0 -3.6 -3.4 -8 0 -8.6C3.4 -8 5.0 -3.6 0 0Z%22 transform=%22rotate(225)%22/%3E%3Cpath d=%22M0 0C-5.0 -3.6 -3.4 -8 0 -8.6C3.4 -8 5.0 -3.6 0 0Z%22 transform=%22rotate(270)%22/%3E%3Cpath d=%22M0 0C-5.0 -3.6 -3.4 -8 0 -8.6C3.4 -8 5.0 -3.6 0 0Z%22 transform=%22rotate(315)%22/%3E%3C/g%3E%3Ccircle r=%221.4%22 fill=%22%23e8bf62%22/%3E%3C/g%3E%3Cpath d=%22M28 0v9M28 47v9M0 28h9M47 28h9%22 stroke=%22%23e4c999%22 stroke-width=%222.5%22/%3E%3C/svg%3E");
+  position: relative;
+  box-sizing: border-box;
+  width: min(70rem, calc(100% - 2.5rem));
+  margin: 2.5rem auto 0;
+  padding: clamp(1.4rem, 3vw, 2.25rem) clamp(1.1rem, 3vw, 2.25rem);
+  border: 1px solid var(--booking-line);
+  border-radius: 1.6rem;
+  background: var(--booking-bg);
+  color: var(--booking-ink);
+  scroll-margin-top: 6rem;
+}
+.home-booking h2 { margin: 0 0 .4rem; font-size: clamp(1.55rem, 3vw, 2rem); line-height: 1.2; }
+.home-booking > p { margin: 0 0 1.25rem; }
+.home-booking-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 1.25rem; }
+.home-booking article {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .55rem;
+  padding: clamp(1.1rem, 2.5vw, 1.6rem);
+  position: relative;
+  overflow: hidden;
+  padding-top: calc(clamp(1.1rem, 2.5vw, 1.6rem) + 18px);
+  border: 1px solid var(--booking-line);
+  border-radius: 1.25rem;
+  background: var(--booking-card);
+}
+.home-booking article::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 18px;
+  background: var(--booking-tiles) center / 30px 30px repeat-x;
+}
+.home-booking .home-booking-first { border: 2px solid var(--booking-first-line); }
+.home-booking article h3 { margin: 0; font-size: 1.2rem; }
+.home-booking article p { margin: 0; }
+.home-booking-tag {
+  padding: .25rem .8rem;
+  border-radius: 99px;
+  background: #d8ebe5;
+  color: #2c5b50;
+  font-size: .82rem;
+  font-weight: 600;
+}
+.home-booking-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 48px;
+  margin-top: auto;
+  padding: .7rem 1.5rem;
+  border: 1.5px solid var(--booking-accent);
+  border-radius: 99px;
+  background: var(--booking-accent);
+  color: var(--booking-accent-ink);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  transition: transform .18s ease;
+}
+.home-booking article p + .home-booking-button { margin-top: auto; }
+.home-booking-button-light { background: transparent; color: var(--booking-accent); }
+.home-booking-button:focus-visible { outline: 3px solid var(--booking-first-line); outline-offset: 3px; }
+
+.benefit-card .benefit-icon { display: block; line-height: 0; }
+.benefit-icon svg { display: block; width: 72px; height: 72px; margin: 0 auto .5rem; }
+.benefit-card { --icon-tile: #f8dbe6; --icon-line: #9f3f63; }
+.benefit-card:nth-child(2) { --icon-tile: #d8ebe5; --icon-line: #3f7468; }
+.benefit-card:nth-child(3) { --icon-tile: #f3e6cc; --icon-line: #8a6420; }
+
+@media (max-width: 900px) { .home-welcome { margin-inline: auto; } }
+@media (max-width: 760px) {
+  .home-booking-grid { grid-template-columns: 1fr; }
+  .home-booking-button { width: 100%; padding-inline: .75rem; }
+  .home-welcome .home-sticker { width: 84px; }
+  .home-welcome .home-sticker:not(.home-sticker-door) { display: none; }
+  .home-welcome-row { width: max-content; margin: 0 auto; }
+  .home-welcome .home-sticker-line { text-align: center; }
+  .home-seaside { margin-top: -.75rem; --boat-a: 26%; --boat-b: 46%; }
+  .home-goodbye .sc-stage { left: auto; right: -1px; }
+  .home-goodbye h2 span { display: block; }
+  .home-goodbye-dot { display: none !important; }
+  .home-video .home-sticker-jasmine { top: -30px; left: -14px; width: 54px; }
+  .home-words { width: 100%; }
+  .home-words > :is(h2, p) { padding: 0 1.25rem; }
+  .home-words ul {
+    display: flex;
+    gap: .5rem;
+    overflow-x: auto;
+    padding: .5rem 1.25rem;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 1.25rem;
+  }
+  .home-words li { flex: 0 0 41%; scroll-snap-align: start; }
+}
+
+html[data-theme="dark"] .home-tile-band {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2256%22 height=%2256%22 viewBox=%220 0 56 56%22%3E%3Crect width=%2256%22 height=%2256%22 fill=%22%232a2431%22/%3E%3Ccircle cx=%220%22 cy=%220%22 r=%2217%22 fill=%22%23365e51%22/%3E%3Ccircle cx=%220%22 cy=%220%22 r=%2210%22 fill=%22%232a2431%22/%3E%3Ccircle cx=%220%22 cy=%220%22 r=%225%22 fill=%22%2393d4c5%22/%3E%3Ccircle cx=%220%22 cy=%2256%22 r=%2217%22 fill=%22%23365e51%22/%3E%3Ccircle cx=%220%22 cy=%2256%22 r=%2210%22 fill=%22%232a2431%22/%3E%3Ccircle cx=%220%22 cy=%2256%22 r=%225%22 fill=%22%2393d4c5%22/%3E%3Ccircle cx=%2256%22 cy=%220%22 r=%2217%22 fill=%22%23365e51%22/%3E%3Ccircle cx=%2256%22 cy=%220%22 r=%2210%22 fill=%22%232a2431%22/%3E%3Ccircle cx=%2256%22 cy=%220%22 r=%225%22 fill=%22%2393d4c5%22/%3E%3Ccircle cx=%2256%22 cy=%2256%22 r=%2217%22 fill=%22%23365e51%22/%3E%3Ccircle cx=%2256%22 cy=%2256%22 r=%2210%22 fill=%22%232a2431%22/%3E%3Ccircle cx=%2256%22 cy=%2256%22 r=%225%22 fill=%22%2393d4c5%22/%3E%3Cg fill=%22%238d5272%22%3E%3Crect x=%2215.5%22 y=%2215.5%22 width=%2225.0%22 height=%2225.0%22/%3E%3Crect x=%2215.5%22 y=%2215.5%22 width=%2225.0%22 height=%2225.0%22 transform=%22rotate(45 28 28)%22/%3E%3C/g%3E%3Cg fill=%22%232a2431%22%3E%3Crect x=%2219.5%22 y=%2219.5%22 width=%2217.0%22 height=%2217.0%22/%3E%3Crect x=%2219.5%22 y=%2219.5%22 width=%2217.0%22 height=%2217.0%22 transform=%22rotate(45 28 28)%22/%3E%3C/g%3E%3Cg transform=%22translate(28 28)%22%3E%3Cg fill=%22%23efaccb%22%3E%3Cpath d=%22M0 0C-5.0 -3.6 -3.4 -8 0 -8.6C3.4 -8 5.0 -3.6 0 0Z%22 transform=%22rotate(0)%22/%3E%3Cpath d=%22M0 0C-5.0 -3.6 -3.4 -8 0 -8.6C3.4 -8 5.0 -3.6 0 0Z%22 transform=%22rotate(45)%22/%3E%3Cpath d=%22M0 0C-5.0 -3.6 -3.4 -8 0 -8.6C3.4 -8 5.0 -3.6 0 0Z%22 transform=%22rotate(90)%22/%3E%3Cpath d=%22M0 0C-5.0 -3.6 -3.4 -8 0 -8.6C3.4 -8 5.0 -3.6 0 0Z%22 transform=%22rotate(135)%22/%3E%3Cpath d=%22M0 0C-5.0 -3.6 -3.4 -8 0 -8.6C3.4 -8 5.0 -3.6 0 0Z%22 transform=%22rotate(180)%22/%3E%3Cpath d=%22M0 0C-5.0 -3.6 -3.4 -8 0 -8.6C3.4 -8 5.0 -3.6 0 0Z%22 transform=%22rotate(225)%22/%3E%3Cpath d=%22M0 0C-5.0 -3.6 -3.4 -8 0 -8.6C3.4 -8 5.0 -3.6 0 0Z%22 transform=%22rotate(270)%22/%3E%3Cpath d=%22M0 0C-5.0 -3.6 -3.4 -8 0 -8.6C3.4 -8 5.0 -3.6 0 0Z%22 transform=%22rotate(315)%22/%3E%3C/g%3E%3Ccircle r=%221.4%22 fill=%22%23e8bf62%22/%3E%3C/g%3E%3Cpath d=%22M28 0v9M28 47v9M0 28h9M47 28h9%22 stroke=%22%237d6746%22 stroke-width=%222.5%22/%3E%3C/svg%3E");
+}
+html[data-theme="dark"] .home-booking {
+  --booking-bg: #2b2029;
+  --booking-line: #604b5b;
+  --booking-card: #241e29;
+  --booking-ink: #f3e8ef;
+  --booking-accent: #efaccb;
+  --booking-accent-ink: #38202d;
+  --booking-first-line: #b56a8b;
+  --booking-tiles: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2256%22 height=%2256%22 viewBox=%220 0 56 56%22%3E%3Crect width=%2256%22 height=%2256%22 fill=%22%232a2431%22/%3E%3Ccircle cx=%220%22 cy=%220%22 r=%2217%22 fill=%22%23365e51%22/%3E%3Ccircle cx=%220%22 cy=%220%22 r=%2210%22 fill=%22%232a2431%22/%3E%3Ccircle cx=%220%22 cy=%220%22 r=%225%22 fill=%22%2393d4c5%22/%3E%3Ccircle cx=%220%22 cy=%2256%22 r=%2217%22 fill=%22%23365e51%22/%3E%3Ccircle cx=%220%22 cy=%2256%22 r=%2210%22 fill=%22%232a2431%22/%3E%3Ccircle cx=%220%22 cy=%2256%22 r=%225%22 fill=%22%2393d4c5%22/%3E%3Ccircle cx=%2256%22 cy=%220%22 r=%2217%22 fill=%22%23365e51%22/%3E%3Ccircle cx=%2256%22 cy=%220%22 r=%2210%22 fill=%22%232a2431%22/%3E%3Ccircle cx=%2256%22 cy=%220%22 r=%225%22 fill=%22%2393d4c5%22/%3E%3Ccircle cx=%2256%22 cy=%2256%22 r=%2217%22 fill=%22%23365e51%22/%3E%3Ccircle cx=%2256%22 cy=%2256%22 r=%2210%22 fill=%22%232a2431%22/%3E%3Ccircle cx=%2256%22 cy=%2256%22 r=%225%22 fill=%22%2393d4c5%22/%3E%3Cg fill=%22%238d5272%22%3E%3Crect x=%2215.5%22 y=%2215.5%22 width=%2225.0%22 height=%2225.0%22/%3E%3Crect x=%2215.5%22 y=%2215.5%22 width=%2225.0%22 height=%2225.0%22 transform=%22rotate(45 28 28)%22/%3E%3C/g%3E%3Cg fill=%22%232a2431%22%3E%3Crect x=%2219.5%22 y=%2219.5%22 width=%2217.0%22 height=%2217.0%22/%3E%3Crect x=%2219.5%22 y=%2219.5%22 width=%2217.0%22 height=%2217.0%22 transform=%22rotate(45 28 28)%22/%3E%3C/g%3E%3Cg transform=%22translate(28 28)%22%3E%3Cg fill=%22%23efaccb%22%3E%3Cpath d=%22M0 0C-5.0 -3.6 -3.4 -8 0 -8.6C3.4 -8 5.0 -3.6 0 0Z%22 transform=%22rotate(0)%22/%3E%3Cpath d=%22M0 0C-5.0 -3.6 -3.4 -8 0 -8.6C3.4 -8 5.0 -3.6 0 0Z%22 transform=%22rotate(45)%22/%3E%3Cpath d=%22M0 0C-5.0 -3.6 -3.4 -8 0 -8.6C3.4 -8 5.0 -3.6 0 0Z%22 transform=%22rotate(90)%22/%3E%3Cpath d=%22M0 0C-5.0 -3.6 -3.4 -8 0 -8.6C3.4 -8 5.0 -3.6 0 0Z%22 transform=%22rotate(135)%22/%3E%3Cpath d=%22M0 0C-5.0 -3.6 -3.4 -8 0 -8.6C3.4 -8 5.0 -3.6 0 0Z%22 transform=%22rotate(180)%22/%3E%3Cpath d=%22M0 0C-5.0 -3.6 -3.4 -8 0 -8.6C3.4 -8 5.0 -3.6 0 0Z%22 transform=%22rotate(225)%22/%3E%3Cpath d=%22M0 0C-5.0 -3.6 -3.4 -8 0 -8.6C3.4 -8 5.0 -3.6 0 0Z%22 transform=%22rotate(270)%22/%3E%3Cpath d=%22M0 0C-5.0 -3.6 -3.4 -8 0 -8.6C3.4 -8 5.0 -3.6 0 0Z%22 transform=%22rotate(315)%22/%3E%3C/g%3E%3Ccircle r=%221.4%22 fill=%22%23e8bf62%22/%3E%3C/g%3E%3Cpath d=%22M28 0v9M28 47v9M0 28h9M47 28h9%22 stroke=%22%237d6746%22 stroke-width=%222.5%22/%3E%3C/svg%3E");
+}
+html[data-theme="dark"] .home-booking-tag { background: #2c4a41; color: #c4e8db; }
+html[data-theme="dark"] .benefit-card { --icon-tile: #4a2c3d; --icon-line: #efaccb; }
+html[data-theme="dark"] .benefit-card:nth-child(2) { --icon-tile: #29443b; --icon-line: #a8d6c5; }
+html[data-theme="dark"] .benefit-card:nth-child(3) { --icon-tile: #463a28; --icon-line: #e4c999; }
+
+html[data-theme="dark"] :is(.home-welcome .home-welcome-hello, .home-sticker-line b, .home-word b) { color: #efaccb !important; }
+
+
+/* Living seaside scenes. Each part is its own layer, so only small pieces move. */
+.home-scene {
+  --s-wall: #fff; --s-shade: #ece6f1; --s-cap: #fff; --s-blue: #5ea9d9; --s-sand: #f3dcae; --s-win: #5ea9d9;
+  --s-leaf: #86bd9f; --s-trunk: #c49a7a; --s-b1: #ee7fae; --s-b2: #d9558f;
+  --s-sky: linear-gradient(#fdeef400, #fde3ea); --s-sea: linear-gradient(#cdeaf5, #93cde8); --s-wave: #7fc3e3; --s-glint: #f1fbff;
+  --s-mount: #c9cfe8; --s-star: none;
+  position: relative;
+  overflow: hidden;
+}
+.home-scene.scene-dusk {
+  --s-wall: #e9d5e6; --s-shade: #cbb2d2; --s-cap: #f4e4f0; --s-blue: #4a7fb8; --s-sand: #e8c48c; --s-win: #ffd987;
+  --s-leaf: #4f8270; --s-trunk: #7d5b63; --s-b1: #e0659b; --s-b2: #b83f7c;
+  --s-sky: linear-gradient(#3b2c52, #e58fae); --s-sea: linear-gradient(#a9709c, #4f4577); --s-wave: #5d4a80; --s-glint: #f6c3cf;
+  --s-mount: #7f6499; --s-star: block;
+}
+html[data-theme="dark"] .home-scene.scene-day {
+  --s-wall: #b7a3c2; --s-shade: #947fa5; --s-cap: #c6b4d0; --s-blue: #3a6796; --s-sand: #e8c48c; --s-win: #ffd987;
+  --s-leaf: #4f8270; --s-trunk: #7d5b63; --s-b1: #e0659b; --s-b2: #b83f7c;
+  --s-sky: linear-gradient(#17151d00, #4b3558); --s-sea: linear-gradient(#54456f, #2d2946); --s-wave: #3a3359; --s-glint: #8d74a0;
+  --s-mount: #4a3d63; --s-star: block;
+}
+.home-seaside { height: max(150px, 20.14vw); margin-top: -2rem; }
+.sc-stage { position: absolute; bottom: -2px; left: -1px; width: calc(max(100%, var(--stage-min, 745px)) + 3px); aspect-ratio: 1440 / 290; }
+.sc-stage > * { position: absolute; }
+.sc-layer { inset: 0; width: 100%; height: 100%; }
+.sc-sky { inset: 0 0 38%; background: var(--s-sky); }
+.sc-dawn { inset: 0 0 38%; background: radial-gradient(60% 120% at 60.5% 100%, #ffb27a, #ff9fb866 55%, #ff9fb800); opacity: 0; }
+.sc-sun { left: 56.4%; top: 18%; width: 8.33%; fill: #fbd98c; }
+.sc-moon { left: 58.2%; top: 13%; width: 4.17%; fill: #fff0c9; }
+.sc-stars { fill: #fff6dc; }
+.sc-stars, .sc-moon { display: var(--s-star); }
+html[data-theme="dark"] :is(.sc-sun, .sc-dawn) { display: none; }
+.sc-mount { fill: var(--s-mount); }
+.sc-sea { inset: 57.9% 0 0; overflow: hidden; background: var(--s-sea); }
+.sc-sea-front { background: none; }
+.sc-sea > * { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.sc-glint { fill: none; stroke: var(--s-glint); stroke-width: 3; stroke-linecap: round; }
+.sc-sea .sc-wave { fill: var(--s-wave); opacity: .24; }
+.sc-sea .sc-wave:nth-of-type(3) { top: 16%; width: 108.333%; }
+.sc-sea .sc-wave:nth-of-type(4) { top: 36%; width: 111.111%; }
+.sc-sea-front .sc-wave:nth-of-type(1) { top: 58%; width: 110%; }
+.sc-sea-front .sc-wave:nth-of-type(2) { top: 78%; width: 112.5%; }
+.sc-boat { left: 0; bottom: 21%; width: 100%; transform: translateX(var(--boat-a, 46%)); }
+.sc-boat img { display: block; width: 6%; height: auto; transform-origin: 50% 90%; }
+.sc-palm1 { transform-origin: 25.8% 100%; }
+.sc-palm2 { transform-origin: 72.6% 100%; }
+
+@media (max-width: 760px) {
+  .scene-day .sc-sun { left: 35%; top: 5%; }
+  .scene-day .sc-dawn { background: radial-gradient(60% 120% at 39% 100%, #ffb27a, #ff9fb866 55%, #ff9fb800); }
+  .scene-dusk .sc-moon { left: 61%; }
+}
+
+.home-scene-pause {
+  position: absolute;
+  z-index: 3;
+  top: .6rem;
+  right: .6rem;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #ffffffb8;
+  color: #6b3350;
+  cursor: pointer;
+}
+.home-scene-pause svg { width: 18px; height: 18px; fill: currentColor; }
+.home-scene-pause .sc-play, .home-still .home-scene-pause .sc-bars { display: none; }
+.home-still .home-scene-pause .sc-play { display: block; }
+.home-scene-pause:focus-visible { outline: 3px solid #a9567e; outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) { .home-scene-pause { display: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .sc-sun { animation: sc-sunrise 28s ease-in-out infinite; }
+  .sc-glow { animation: sc-glow 4s ease-in-out infinite; transform-origin: 0 0; }
+  .sc-dawn { animation: sc-dawn 28s ease-in-out infinite; }
+  .sc-moon { animation: sc-moon 6s ease-in-out infinite; }
+  .sc-stars0 { animation: sc-twinkle 2.6s ease-in-out infinite; }
+  .sc-stars1 { animation: sc-twinkle 3.4s ease-in-out -1.2s infinite; }
+  .sc-stars2 { animation: sc-twinkle 4.3s ease-in-out -2.5s infinite; }
+  .sc-glint { animation: sc-shimmer 5s ease-in-out infinite; }
+  .sc-glint + .sc-glint { animation-delay: -2.5s; }
+  .sc-sea .sc-wave:nth-of-type(3) { animation: sc-wave3 9s linear infinite, sc-swell 5s ease-in-out infinite; }
+  .sc-sea .sc-wave:nth-of-type(4) { animation: sc-wave4 11s linear infinite reverse, sc-swell 6s ease-in-out -2s infinite; }
+  .sc-sea-front .sc-wave:nth-of-type(1) { animation: sc-wave1 8s linear infinite, sc-swell 5.5s ease-in-out -1s infinite; }
+  .sc-sea-front .sc-wave:nth-of-type(2) { animation: sc-wave2 10s linear infinite reverse, sc-swell 7s ease-in-out -3s infinite; }
+  .sc-boat { animation: sc-sail 32s ease-in-out infinite alternate; }
+  .sc-boat img { animation: sc-rock 4.2s ease-in-out infinite; }
+  .sc-palm1 { animation: sc-breeze 6s ease-in-out infinite; }
+  .sc-palm2 { animation: sc-breeze 7s ease-in-out -3s infinite; }
+  .home-scene.is-away *, .home-still * { animation-play-state: paused !important; }
+}
+@keyframes sc-sunrise { 0%, 100% { transform: translateY(105%); animation-timing-function: ease-out; } 25% { transform: translateY(0); } 50% { transform: translateY(-7%); } 72% { transform: translateY(0); } }
+@keyframes sc-dawn { 0%, 100% { opacity: .7; } 8% { opacity: .9; } 32%, 68% { opacity: 0; } 88% { opacity: .8; } }
+@keyframes sc-glow { 0%, 100% { transform: scale(.92); } 50% { transform: scale(1.12); } }
+@keyframes sc-moon { 0%, 100% { transform: translateY(16%) rotate(-4deg); } 50% { transform: translateY(-16%) rotate(5deg); } }
+@keyframes sc-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .15; } }
+@keyframes sc-shimmer { 0%, 100% { opacity: 1; transform: translateX(-.6%); } 50% { opacity: .35; transform: translateX(.9%); } }
+@keyframes sc-wave1 { to { transform: translateX(-9.0909%); } }
+@keyframes sc-wave2 { to { transform: translateX(-11.1111%); } }
+@keyframes sc-wave3 { to { transform: translateX(-7.6923%); } }
+@keyframes sc-wave4 { to { transform: translateX(-10%); } }
+@keyframes sc-swell { 0%, 100% { translate: 0 -3%; } 50% { translate: 0 4%; } }
+@keyframes sc-sail { from { transform: translateX(var(--boat-a, 31%)); } to { transform: translateX(var(--boat-b, 63%)); } }
+@keyframes sc-rock { 0%, 100% { transform: rotate(-5deg); } 50% { transform: translateY(-7%) rotate(5deg); } }
+@keyframes sc-breeze { 0%, 100% { transform: rotate(-1.4deg); } 50% { transform: rotate(1.8deg); } }
+
+/* Movement: short arrivals and a few slow loops that stop by themselves.
+   Pop uses scale, floating uses translate and the tilt uses transform, so they combine.
+   Everything is off for visitors who prefer less movement. */
+@media (prefers-reduced-motion: no-preference) {
+  .home-sticker { transition: transform .3s cubic-bezier(.2, .9, .3, 1.4); }
+  .home-sticker.is-open, .home-words li.is-open .home-sticker { transform: rotate(-7deg) scale(1.05); }
+
+  .home-welcome .home-sticker { animation: home-pop .6s cubic-bezier(.2, .9, .3, 1.3) both; }
+  .home-welcome .home-sticker-door { animation-delay: .1s; }
+  .home-welcome-row > div { animation: home-rise .6s ease-out .3s both; }
+  .home-welcome .home-sticker:nth-of-type(2) { animation-delay: .45s; }
+  .home-welcome .home-sticker:nth-of-type(3) { animation-delay: .6s; }
+  .home-sticker-jasmine img { transform-origin: 8% 88%; animation: home-sway 5s ease-in-out .8s 6; }
+
+  .home-goodbye .home-goodbye-text.home-seen { animation: home-rise .7s ease-out both; }
+  .home-wait { opacity: 0; }
+  .home-tile-band.home-seen { animation: home-tiles 1.1s cubic-bezier(.3, .7, .2, 1) both; }
+  .home-booking article.home-seen { animation: home-rise .55s ease-out both; }
+  .home-booking article + article.home-seen { animation-delay: .12s; }
+  .benefit-icon.home-seen { animation: home-pop .55s cubic-bezier(.2, .9, .3, 1.3) both; }
+  .home-words li.home-seen { animation: home-pop .6s cubic-bezier(.2, .9, .3, 1.3) both; }
+  .home-words li.home-seen img { animation: home-float 4s ease-in-out 1s 7; }
+  :is(.home-words li, .benefit-card):nth-child(2) :is(img, .benefit-icon), .home-words li:nth-child(2) { animation-delay: .12s !important; }
+  :is(.home-words li, .benefit-card):nth-child(3) :is(img, .benefit-icon), .home-words li:nth-child(3) { animation-delay: .24s !important; }
+  .home-words li:nth-child(4), .home-words li:nth-child(4) img { animation-delay: .36s !important; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .home-booking article { transition: transform .22s ease, box-shadow .22s ease; }
+  .home-booking article:hover { transform: translateY(-3px); box-shadow: 0 12px 26px #9f3f631c; }
+  .home-booking-button:hover { transform: translateY(-2px); }
+}
+@keyframes home-pop { from { opacity: 0; scale: .6; } to { opacity: 1; scale: 1; } }
+@keyframes home-rise { from { opacity: 0; translate: 0 16px; } to { opacity: 1; translate: 0 0; } }
+@keyframes home-sway { 0%, 100% { rotate: 0deg; } 25% { rotate: 6deg; } 75% { rotate: -5deg; } }
+@keyframes home-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
+@keyframes home-tiles { from { opacity: 1; clip-path: inset(0 50%); } to { opacity: 1; clip-path: inset(0); } }
