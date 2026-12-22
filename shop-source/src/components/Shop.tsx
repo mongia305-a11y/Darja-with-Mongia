@@ -29,11 +29,14 @@ import {
   openProduct,
   openAudio,
   closeView,
+  stallTag,
+  stallRank,
 } from "../lib/shop";
 import { ProductDetail } from "./ProductDetail";
 import { AudioLibrary } from "./AudioLibrary";
 import { Modal } from "./Modal";
 import { ShopFooter } from "./ShopSiteChrome";
+import { SoukScene } from "./SoukScene";
 export default function Shop() {
   const [items, setItems] = useState<Product[]>([]),
     [loading, setLoading] = useState(true),
@@ -161,6 +164,9 @@ export default function Shop() {
             .toLowerCase()
             .includes(query.trim().toLowerCase())),
     );
+    if (sort === "featured") arr.sort((a, b) =>
+      stallRank(a) - stallRank(b) || a.position - b.position,
+    );
     if (sort === "price-low" || sort === "price-high") arr.sort((a, b) =>
       Number(!!a.coming_soon) - Number(!!b.coming_soon) ||
       (sort === "price-low" ? a.price - b.price : b.price - a.price),
@@ -265,12 +271,6 @@ export default function Shop() {
       </a>
       <main>
         <section className="hero">
-          <div className="hero-pattern" aria-hidden="true" />
-          <div
-            className="hero-art"
-            role="img"
-            aria-label="Watercolor of a blue Tunisian door, bougainvillea, and the Mediterranean Sea"
-          />
           <div className="shell hero-inner">
             <div className="hero-copy">
               <span className="eyebrow hero-eyebrow">
@@ -302,7 +302,7 @@ export default function Shop() {
               </div>
             </div>
           </div>
-          <div className="tile-trim" />
+          <SoukScene />
         </section>
         <section ref={catalogRef} id="collection" className="shop-layout shell">
           <aside className="sidebar">{filterContent}</aside>
@@ -387,8 +387,10 @@ export default function Shop() {
               <div className="product-grid">
                 {results.map((p) => {
                   const I = icons[p.category];
+                  const tag = stallTag(p);
                   return (
                     <article className="product-card" key={p.id}>
+                      <div className="stall-awning" aria-hidden="true"><i /></div>
                       <div className="card-art">
                         <a
                           href={"#/product/" + p.id}
@@ -409,6 +411,7 @@ export default function Shop() {
                           <I size={12} />
                           {singular[p.category]}
                         </span>
+                        {tag && <span className={"stall-tag " + tag.look}>{tag.label}</span>}
                         <button
                           className={
                             "save-btn " +
