@@ -8,7 +8,7 @@
   const signupPage = !!document.querySelector('[data-darja-newsletter-page]');
   const promotions = window.darjaPromotions;
   // Local markup remains visible even if Kit's scripts are blocked by a browser.
-  const formHTML = "<form class=\"darja-signup\" data-darja-signup data-sv-form=\"9978820\" data-uid=\"bcbed786bc\" data-format=\"inline\" data-version=\"5\" data-options='{\"settings\":{\"after_subscribe\":{\"action\":\"message\",\"success_message\":\"Success! Now check your email to confirm your subscription.\"},\"recaptcha\":{\"enabled\":false},\"return_visitor\":{\"action\":\"show\"}}}' action=\"https://app.kit.com/forms/9978820/subscriptions\" method=\"post\">\n  <div class=\"darja-signup-layout\">\n    <div class=\"darja-signup-picture\" aria-hidden=\"true\"></div>\n    <div class=\"darja-signup-content\">\n      <h2>Get new Tunisian Arabic lessons by email</h2>\n      <ul class=\"darja-signup-errors\" data-element=\"errors\" role=\"alert\"></ul>\n      <div class=\"darja-signup-fields\" data-element=\"fields\">\n        <label>Email Address\n          <input name=\"email_address\" type=\"email\" autocomplete=\"email\" inputmode=\"email\" placeholder=\"Email Address\" required>\n        </label>\n        <button type=\"submit\" data-element=\"submit\"><span>Send me new lessons</span></button>\n      </div>\n      <p>Be the first to hear when I publish a free Darja lesson or practice activity.</p>\n      <p>We respect your privacy. Unsubscribe at any time.</p>\n      <a class=\"darja-signup-provider\" href=\"https://kit.com/\" target=\"_blank\" rel=\"noopener\">Built with Kit</a>\n    </div>\n  </div>\n</form>";
+  const formHTML = "<form class=\"darja-signup darja-flipbook-offer\" data-darja-signup data-darja-flipbook-offer data-sv-form=\"9978820\" data-uid=\"bcbed786bc\" data-format=\"inline\" data-version=\"5\" data-options='{\"settings\":{\"after_subscribe\":{\"action\":\"message\",\"success_message\":\"Thank you! Please check your inbox and confirm your email to open your free flipbook. If you cannot find the email, check your spam or promotions folder.\"},\"recaptcha\":{\"enabled\":false},\"return_visitor\":{\"action\":\"show\"}}}' action=\"https://app.kit.com/forms/9978820/subscriptions\" method=\"post\"><div class=\"darja-signup-layout\"><div class=\"darja-fb-visual\"><figure class=\"darja-fb-book\"><img src=\"/images/performance/darja-in-60-phrases-cover-99715a4ee7-320.webp\" srcset=\"/images/performance/darja-in-60-phrases-cover-99715a4ee7-200.webp 200w, /images/performance/darja-in-60-phrases-cover-99715a4ee7-320.webp 320w, /images/performance/darja-in-60-phrases-cover-99715a4ee7-480.webp 480w, /images/performance/darja-in-60-phrases-cover-99715a4ee7-640.webp 640w\" sizes=\"(max-width: 600px) 118px, (max-width: 860px) 156px, 220px\" width=\"1400\" height=\"1984\" loading=\"lazy\" decoding=\"async\" alt=\"Cover of the free interactive flipbook “Darja in 60 Phrases” by Darja with Mongia: Everyday Tunisian Arabic, little by little.\"></figure><ul class=\"darja-fb-benefits\" aria-label=\"What the flipbook includes\"><li><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 5.5c2.6-1.5 5.6-1.5 9 .6 3.4-2.1 6.4-2.1 9-.6v13.6c-2.6-1.5-5.6-1.5-9 .6-3.4-2.1-6.4-2.1-9-.6z\"/><path d=\"M12 6.1v13.6\"/></svg><span>60 useful phrases</span></li><li><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m3 18 4-11 4 11M4.4 14.2h5.2\"/><path d=\"M14 8h7m-2.4-2.4L21 8l-2.4 2.4M21 16h-7m2.4 2.4L14 16l2.4-2.4\"/></svg><span>Arabic + Latin transliteration</span></li><li><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3.5 4.5h10v7.5H8l-4.5 3.5z\"/><path d=\"M13.5 9h7v7.5l-3-2.5h-6.5v-2\"/><path d=\"M6.5 8.2h4\"/></svg><span>English translations</span></li><li><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 15v-3a8 8 0 0 1 16 0v3\"/><rect x=\"3\" y=\"14\" width=\"4.5\" height=\"6.5\" rx=\"1.6\"/><rect x=\"16.5\" y=\"14\" width=\"4.5\" height=\"6.5\" rx=\"1.6\"/></svg><span>Audio included</span></li></ul></div><div class=\"darja-signup-content\"><p class=\"darja-fb-label\">Free interactive flipbook</p><h2 class=\"darja-fb-title\">Start speaking Tunisian Arabic today</h2><svg class=\"darja-fb-ornament\" viewBox=\"0 0 112 14\" aria-hidden=\"true\"><path d=\"M2 7h42M68 7h42\"/><rect x=\"51\" y=\"2\" width=\"10\" height=\"10\"/><rect x=\"51\" y=\"2\" width=\"10\" height=\"10\" transform=\"rotate(45 56 7)\"/></svg><p class=\"darja-fb-desc\">Get 60 everyday Tunisian Arabic phrases with audio, transliteration and English translations — completely free.</p><ul class=\"darja-signup-errors\" data-element=\"errors\" role=\"alert\"></ul><div class=\"darja-signup-fields\" data-element=\"fields\"><label><span>First name <span class=\"darja-fb-optional\">(optional)</span></span><input name=\"fields[first_name]\" type=\"text\" autocomplete=\"given-name\" autocapitalize=\"words\" placeholder=\"e.g. Sara\"></label><label><span>Email address</span><input name=\"email_address\" type=\"email\" autocomplete=\"email\" inputmode=\"email\" placeholder=\"e.g. sara@example.com\" required></label><button type=\"submit\" data-element=\"submit\"><span>Send me the free flipbook</span></button></div><p class=\"darja-fb-privacy\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"5\" y=\"11\" width=\"14\" height=\"9.5\" rx=\"2\"/><path d=\"M8 11V8a4 4 0 0 1 8 0v3\"/></svg><span>Free access. Unsubscribe anytime.</span></p><p class=\"darja-fb-note\">After signing up, check your inbox and confirm your email to receive the flipbook.</p><a class=\"darja-signup-provider\" href=\"https://kit.com/\" target=\"_blank\" rel=\"noopener\">Built with Kit</a></div></div></form>";
   let clientLoading = false;
   let timer, retry, dialog, slot, fallback, form, origin, nextSibling, previousFocus;
   let shown = false;
@@ -42,7 +42,7 @@
     try {
       const saved = JSON.parse(localStorage.getItem(key)) || {};
       if (!saved.subscribed) {
-        saved.dismissedUntil = Date.now() + 14 * 24 * 60 * 60 * 1000;
+        saved.dismissedUntil = Date.now() + 7 * 24 * 60 * 60 * 1000;
         localStorage.setItem(key, JSON.stringify(saved));
       }
     } catch (_) { /* The current visit is still limited by session state. */ }
@@ -73,7 +73,7 @@
     if (document.visibilityState === 'hidden') return true;
     if (document.querySelector('dialog[open]')) return true;
     if (document.activeElement && document.activeElement.matches('input, textarea, select, [contenteditable="true"]')) return true;
-    return Array.from(document.querySelectorAll('audio, video')).some(media => !media.paused && !media.ended);
+    return Array.from(document.querySelectorAll('audio, video')).some(media => !media.paused && !media.ended && !media.muted);
   }
 
   function closePopup() {
@@ -84,12 +84,25 @@
     if (previousFocus && previousFocus.isConnected) previousFocus.focus({ preventScroll: true });
   }
 
+  // A blue Tunisian door covers the book and opens when the window appears.
+  function addDoor(target) {
+    const book = target.querySelector('.darja-fb-book');
+    if (!book || book.querySelector('.darja-fb-door')) return;
+    const door = document.createElement('span');
+    door.className = 'darja-fb-door';
+    door.setAttribute('aria-hidden', 'true');
+    door.innerHTML = '<i></i><i></i>';
+    book.append(door);
+    const cover = book.querySelector('img');
+    if (cover) cover.loading = 'eager';
+  }
+
   function createDialog() {
     dialog = document.createElement('dialog');
     dialog.id = 'darjaNewsletterDialog';
     dialog.className = 'darja-newsletter-dialog';
-    dialog.setAttribute('aria-label', 'Get new Tunisian Arabic lessons by email');
-    dialog.innerHTML = '<div class="darja-newsletter-bar"><img src="/images/full-logo.png" width="150" height="63" alt="Darja with Mongia"><button type="button" class="darja-newsletter-close" aria-label="Close newsletter signup" autofocus><span aria-hidden="true">×</span></button></div><div class="darja-newsletter-slot"></div><div class="darja-newsletter-fallback"><h2>Get new Tunisian Arabic lessons by email</h2><p>Be the first to hear when I publish a free Darja lesson or practice activity.</p></div><p class="darja-newsletter-help"><a href="/newsletter.html" target="_blank" rel="noopener">Open the signup form in a new tab</a></p>';
+    dialog.setAttribute('aria-label', 'Get the free flipbook Darja in 60 Phrases');
+    dialog.innerHTML = '<div class="darja-newsletter-bar"><img src="/images/full-logo.png" width="150" height="63" alt="Darja with Mongia"><button type="button" class="darja-newsletter-close" aria-label="Close newsletter signup" autofocus><span aria-hidden="true">×</span></button></div><div class="darja-newsletter-slot"></div><div class="darja-newsletter-fallback"><h2>Get the free flipbook</h2><p>60 everyday Tunisian Arabic phrases with audio, sent to your email.</p></div><p class="darja-newsletter-help"><a href="/newsletter.html" target="_blank" rel="noopener">Open the signup form in a new tab</a></p>';
     slot = dialog.querySelector('.darja-newsletter-slot');
     fallback = dialog.querySelector('.darja-newsletter-fallback');
     // Kit may finish initializing or replace its markup after the dialog opens.
@@ -196,7 +209,10 @@
     origin = form && form.parentNode;
     nextSibling = form && form.nextSibling;
     previousFocus = document.activeElement;
-    if (form) slot.appendChild(form);
+    if (form) {
+      slot.appendChild(form);
+      addDoor(form);
+    }
     dialog.showModal();
     shown = true;
     promotions?.markShown('newsletter');
@@ -222,7 +238,7 @@
     clearTimeout(retry);
     elapsed = false;
     promotions?.setNewsletterPending?.(true);
-    timer = setTimeout(() => { elapsed = true; attemptOpen(); }, 15000);
+    timer = setTimeout(() => { elapsed = true; attemptOpen(); }, 5000);
   }
 
   function init() {
