@@ -12,19 +12,19 @@ pages = (
     "conversation-03-restaurant.html", "conversation-lesson-02.html",
     "culture-lesson-01-traditional-clothing.html", "farm-animals.html",
     "furniture-of-the-house.html", "grammar-lesson-01-subject-pronouns.html",
-    "rooms-of-the-house.html",
+    "rooms-of-the-house.html", "privacy-policy.html",
 )
 shared_assets = (
-    '<link rel="stylesheet" href="/site-navigation.css?v=phase2">\n'
-    '  <script defer src="/site-navigation.js?v=phase2"></script>\n'
+    '<link rel="stylesheet" href="/site-navigation.css?v=nav3">\n'
+    '  <script defer src="/site-navigation.js?v=nav3"></script>\n'
 )
 for name in pages:
     path = root / name
     html = path.read_text()
-    if "<!-- shared-header:start -->" in html and '/theme.js?v=phase2' in html and '/site-navigation.js?v=phase2' in html:
+    html = re.sub(r'(/site-navigation\.(?:css|js)\?v=)[\w.-]+', r'\g<1>nav3', html)
+    if "<!-- shared-header:start -->" in html and '/theme.js?v=phase2' in html and '/site-navigation.js?v=nav3' in html:
         updated = re.sub(r'<!-- shared-header:start -->.*?<!-- shared-header:end -->', lambda _: header, html, count=1, flags=re.S)
-        if updated != html:
-            path.write_text(updated)
+        path.write_text(updated)
         continue
     html = re.sub(r'<script\b[^>]*>\s*try\s*\{\s*document\.documentElement\.dataset\.theme\s*=\s*localStorage\.getItem\(["\']darja-color-theme["\']\)\s*===\s*["\']dark["\']\s*\?\s*["\']dark["\']\s*:\s*["\']light["\']\s*;?\s*\}\s*catch\s*(?:\([^)]*\))?\s*\{\s*document\.documentElement\.dataset\.theme\s*=\s*["\']light["\']\s*;?\s*\}\s*</script>', '', html)
     html = re.sub(r'<script\b[^>]*src=["\']/?(?:theme|site-navigation)\.js(?:\?[^"\']*)?["\'][^>]*>\s*</script>', '', html)
