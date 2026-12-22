@@ -159,3 +159,6 @@ html[data-theme="dark"] :is(.tp-diploma) { border-color: #6b5836; outline-color:
 @keyframes tp-steam { 0% { opacity: 0; transform: translateY(8px); } 35% { opacity: .85; } 100% { opacity: 0; transform: translateY(-20px); } }
 @keyframes tp-fly { from { transform: translate(-620px, 12px); } 50% { transform: translate(40px, -14px); } to { transform: translate(760px, 6px); } }
 @keyframes tp-petal { 0% { opacity: 0; transform: none; } 10% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; transform: translate(-46px, 215px) rotate(320deg); } }
+
+/* The postcard glides in from the side; keep that from widening the page on phones. */
+.tp-page-about main { overflow-x: clip; }
