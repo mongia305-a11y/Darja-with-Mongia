@@ -10,10 +10,10 @@
 
   const header = document.querySelector('[data-shared-header]');
   if (!header) return;
-  const compact = matchMedia('(max-width: 999px)');
+  const compact = matchMedia('(max-width: 1139px)');
   const nav = header.querySelector('nav');
   const menu = header.querySelector('[data-shared-menu]');
-  const theme = header.querySelector('[data-shared-theme]');
+  const themes = header.querySelectorAll('[data-shared-theme]');
   const topics = header.querySelector('.darja-topic-dropdown');
   const more = header.querySelector('.darja-more-dropdown');
   const disclosures = [topics, more];
@@ -28,8 +28,15 @@
 
   function refreshTheme() {
     const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-    theme.title = `Switch to ${next} mode`;
-    theme.setAttribute('aria-label', theme.title);
+    for (const theme of themes) {
+      const label = theme.querySelector('[data-theme-label]');
+      if (label) {
+        label.textContent = next === 'dark' ? 'Dark mode' : 'Light mode';
+      } else {
+        theme.title = `Switch to ${next} mode`;
+        theme.setAttribute('aria-label', theme.title);
+      }
+    }
   }
 
   const path = location.pathname.replace(/\/index\.html$/, '/').replace(/\/$/, '') || '/';
@@ -44,7 +51,6 @@
 
   header.dataset.ready = '';
   menu.hidden = false;
-  theme.hidden = false;
   setMenu(false);
   refreshTheme();
   menu.addEventListener('click', () => {
@@ -52,7 +58,10 @@
     setMenu(open);
     if (open) nav.querySelector('a').focus();
   });
-  theme.addEventListener('click', () => window.darjaTheme.set(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
+  for (const theme of themes) {
+    theme.hidden = false;
+    theme.addEventListener('click', () => window.darjaTheme.set(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
+  }
   window.addEventListener('darja:theme-applied', refreshTheme);
   window.addEventListener('pageshow', () => setMenu(false));
   compact.addEventListener('change', () => setMenu(false));
@@ -89,8 +98,8 @@
     nav.setAttribute('aria-label', 'More from Darja with Mongia');
     for (const [label, href] of [
       ['Free Lessons', '/free-lessons.html'],
-      ['Live Lessons', '/live-lessons/'],
-      ['Level Test', '/placement-test.html'],
+      ['Private Lessons', '/live-lessons/'],
+      ['Find Your Level', '/placement-test.html'],
       ['Podcast', '/podcast.html'],
       ['Shop', '/shop/'],
       ['About', '/meet-your-teacher/'],

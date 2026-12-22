@@ -6,6 +6,14 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: Darja Navigation;
+  src: url("/fonts/privacy/font-f4e80d9dfd374d02.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
 html { scroll-padding-top: 85px; }
 .darja-header {
   --header-surface: #fffafd;
@@ -14,14 +22,24 @@ html { scroll-padding-top: 85px; }
   --header-line: #ecd8e4;
   --header-fill: #f0cddd;
   --header-fill-hover: #e9bfd3;
+  --header-hover: #f0cddd52;
+  --header-current: #e2f0f8;
+  --header-current-ink: #1c5f87;
   position: sticky;
   inset-block-start: 0;
   z-index: 36;
   background: var(--header-surface);
   color: var(--header-ink);
-  border-bottom: 1px solid var(--header-line);
   box-sizing: border-box;
 }
+/* A thin line of Tunisian tiles closes the bar. */
+.darja-header::after {
+  content: "";
+  display: block;
+  height: 8px;
+  background: url("/images/tunisia-stickers/tile-line.svg") center / 16px 8px repeat-x;
+}
+html[data-theme="dark"] .darja-header::after { opacity: .72; }
 
 html[data-theme="dark"] .darja-header {
   --header-surface: #241e29;
@@ -30,15 +48,18 @@ html[data-theme="dark"] .darja-header {
   --header-line: #5e4759;
   --header-fill: #f0cddd;
   --header-fill-hover: #f7deeb;
+  --header-hover: #f0cddd1f;
+  --header-current: #2b4256;
+  --header-current-ink: #cfe9f8;
 }
-.darja-header *, .darja-header *::before, .darja-header *::after { box-sizing: border-box; }
+.darja-header *, .darja-header *::before, .darja-header *::after { box-sizing: border-box; margin: 0; font-family: inherit; }
 .darja-header [hidden] { display: none !important; }
 .darja-header-row {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: clamp(.85rem, 2vw, 2rem);
-  min-height: 79px;
+  min-height: 72px;
   max-width: 88rem;
   margin: 0 auto;
   padding: 0 clamp(1rem, 3vw, 2.5rem);
@@ -55,16 +76,15 @@ html[data-theme="dark"] .darja-header-logo img { background: #fff5fa; border-rad
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(.6rem, 1.35vw, 1.5rem);
+  gap: clamp(0rem, .5vw, .5rem);
 }
 .darja-header-links > li { position: relative; margin: 0; padding: 0; }
 .darja-header a, .darja-header summary, .darja-header button { color: inherit; font: inherit; text-decoration: none; }
-.darja-header-nav a, .darja-header summary { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
-.darja-header-nav a:hover, .darja-header summary:hover,
-.darja-header-nav [aria-current], .darja-more-dropdown[data-current] > summary {
-  color: var(--header-accent);
-  text-decoration: underline;
-  text-underline-offset: .35em;
+.darja-header-nav a, .darja-header summary { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .8rem; border-radius: 999px; white-space: nowrap; }
+.darja-header-links > li > a:hover, .darja-header summary:hover, .darja-header-dropdown > ul a:hover { color: var(--header-accent); background: var(--header-hover); }
+.darja-header-nav a[aria-current], .darja-more-dropdown[data-current] > summary {
+  color: var(--header-current-ink);
+  background: var(--header-current);
 }
 .darja-header :is(a, summary, button):focus-visible {
   outline: 2px solid var(--header-accent);
@@ -86,10 +106,10 @@ html[data-theme="dark"] .darja-header-logo img { background: #fff5fa; border-rad
 .darja-header summary svg { width: 16px; height: 16px; }
 .darja-header-dropdown[open] > summary svg { transform: rotate(180deg); }
 .darja-free-nav { display: flex; align-items: center; }
-.darja-topic-dropdown summary { justify-content: center; width: 44px; }
+.darja-topic-dropdown summary { justify-content: center; width: 30px; padding: 0; }
 .darja-header-dropdown > ul {
   position: absolute;
-  top: 100%;
+  top: calc(100% + 1.3rem);
   inset-inline-start: 0;
   z-index: 1;
   min-width: 12.5rem;
@@ -99,7 +119,8 @@ html[data-theme="dark"] .darja-header-logo img { background: #fff5fa; border-rad
   border-radius: .75rem;
   box-shadow: 0 8px 18px #24151f19;
 }
-.darja-header-dropdown > ul a { display: flex; padding: 0 .45rem; }
+.darja-header-dropdown > ul a { display: flex; padding: 0 .7rem; border-radius: .6rem; }
+.darja-more-dropdown > ul { inset-inline: auto 0; }
 .darja-header-actions { display: flex; align-items: center; justify-self: end; gap: .45rem; }
 .darja-header .darja-header-book {
   display: inline-flex;
@@ -127,6 +148,7 @@ html[data-theme="dark"] .darja-header-logo img { background: #fff5fa; border-rad
   cursor: pointer;
 }
 .darja-header-icon:hover { background: var(--header-line); }
+.darja-theme-item { display: none; }
 .darja-header .darja-header-menu,
 .darja-header [data-theme-sun],
 html[data-theme="dark"] .darja-header [data-theme-moon],
@@ -150,9 +172,15 @@ html[data-theme="dark"] .darja-header [data-theme-sun] { display: block; }
   text-underline-offset: .18em;
 }
 
-@media (max-width: 999px) {
+@media (max-width: 1299px) {
+  .darja-header-row { gap: 1rem; padding-inline: 1.5rem; }
+  .darja-header-links { gap: 0; font-size: .92rem; }
+  .darja-header-nav a, .darja-header summary { padding-inline: .62rem; }
+  .darja-topic-dropdown summary { padding: 0; }
+}
+@media (max-width: 1139px) {
   html { scroll-padding-top: 74px; }
-  .darja-header-row { min-height: 67px; grid-template-columns: minmax(0, 1fr) auto; gap: .35rem; padding-inline: .65rem; }
+  .darja-header-row { min-height: 60px; grid-template-columns: minmax(0, 1fr) auto; gap: .35rem; padding-inline: .65rem; }
   .darja-header .darja-header-menu { display: inline-grid; }
   .darja-header-logo { grid-column: 1; grid-row: 1; width: min(100%, 135px); }
   .darja-header-actions { grid-column: 2; grid-row: 1; gap: .3rem; }
@@ -171,10 +199,24 @@ html[data-theme="dark"] .darja-header [data-theme-sun] { display: block; }
     border-bottom: 1px solid var(--header-line);
     box-shadow: 0 8px 18px #24151f19;
   }
-  .darja-header-links { display: block; padding: .35rem .8rem !important; }
-  .darja-header-links a { display: flex; padding: 0 .4rem; }
-  .darja-header .darja-topic-dropdown,
-  .darja-more-dropdown > summary { display: none; }
+  .darja-header .darja-header-theme, .darja-more-dropdown > summary { display: none !important; }
+  .darja-header-links { display: block; padding: .5rem .8rem .8rem !important; font-size: 1.05rem; }
+  .darja-header-links :is(a, .darja-theme-row) { display: flex; align-items: center; width: 100%; min-height: 48px; padding: 0 .9rem; border-radius: .75rem; }
+  .darja-free-nav { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+  .darja-free-nav > .darja-topic-dropdown { display: contents; }
+  .darja-topic-dropdown > summary { grid-column: 2; grid-row: 1; width: 48px; min-height: 48px; }
+  .darja-topic-dropdown > ul {
+    position: static;
+    grid-column: 1 / -1;
+    margin-inline-start: 1.1rem;
+    padding: 0 0 0 .4rem;
+    border: 0;
+    border-inline-start: 2px solid var(--header-line);
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .darja-theme-item { display: block; border-top: 1px solid var(--header-line); margin-top: .5rem !important; padding-top: .5rem !important; }
+  .darja-header .darja-theme-row { justify-content: space-between; border: 0; background: transparent; cursor: pointer; }
   .darja-more-dropdown > ul {
     display: block;
     position: static;
@@ -196,8 +238,25 @@ html[data-theme="dark"] .darja-header [data-theme-sun] { display: block; }
   .darja-header * { transition: none !important; scroll-behavior: auto !important; }
 }
 
-/* Older lesson styles include broad nav and button selectors. Scope the header geometry. */
-body header.darja-header > .darja-header-row { min-height: 79px; }
+/* The bar keeps one shape on every page, whatever that page's own styles say. */
+html:has(> body > .darja-header) { margin: 0 !important; }
+html body:has(> .darja-header) { margin: 0 !important; padding-top: 0 !important; }
+html body > header.darja-header {
+  display: block;
+  position: sticky;
+  top: 0;
+  width: auto;
+  max-width: none;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: 0 6px 18px #7a3f6312;
+  background: var(--header-surface);
+  backdrop-filter: none;
+  zoom: 1;
+}
 body .darja-header .darja-header-nav:not([hidden]) { display: block; margin: 0; width: auto; }
 body .darja-header .darja-header-links { flex-wrap: nowrap; }
 body .darja-header .darja-header-links > li { flex: 0 0 auto; align-self: center; }
@@ -207,13 +266,63 @@ body .darja-header .darja-header-actions > .darja-header-icon:not([hidden]) {
   min-height: 44px;
   margin: 0;
 }
-@media (max-width: 999px) {
-  body header.darja-header > .darja-header-row { min-height: 67px; }
+
+/* The small lesson menu under the bar looks the same on every lesson. */
+html body .lessonbar.lessonbar {
+  position: sticky;
+  top: 80px;
+  z-index: 35;
+  margin: 0;
+  padding: 0;
+  background: #faf6fc;
+  border: 0;
+  border-bottom: 1px solid #ecd8e4;
+  backdrop-filter: none;
+}
+html body .lessonbar.lessonbar > .lesson-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: min(1180px, calc(100% - 44px));
+  max-width: none;
+  min-height: 56px;
+  margin: 0 auto;
+  padding: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+html body .lessonbar.lessonbar > .lesson-nav a {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  min-height: 40px;
+  padding: 0 15px;
+  border-radius: 999px;
+  color: #5f5461;
+  background: transparent;
+  box-shadow: none;
+  font: 500 14px/1.35 "Darja Navigation", Poppins, system-ui, sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+}
+html body .lessonbar.lessonbar > .lesson-nav a:hover { color: #883b63; background: #f0cddd52; }
+html body .lessonbar.lessonbar > .lesson-nav a:is(.active, .is-current):not(.lesson-quiz) { box-shadow: none; color: #1c5f87; background: #e2f0f8; font-weight: 600; }
+html body .lessonbar.lessonbar > .lesson-nav a.lesson-quiz { display: inline-flex; padding: 0 18px; margin-inline-start: auto; color: #592e47; background: #f0cddd; font-weight: 600; }
+html body .lessonbar.lessonbar > .lesson-nav a.lesson-quiz:hover { background: #e9bfd3; }
+html[data-theme="dark"] body .lessonbar.lessonbar { background: #1f1a24; border-color: #5e4759; }
+html[data-theme="dark"] body .lessonbar.lessonbar > .lesson-nav a:not(.lesson-quiz) { color: #e6d6e2; }
+html[data-theme="dark"] body .lessonbar.lessonbar > .lesson-nav a:is(.active, .is-current):not(.lesson-quiz) { color: #cfe9f8; background: #2b4256; }
+html:has(> body > .lessonbar) { scroll-padding-top: 146px; }
+
+@media (max-width: 1139px) {
   body .darja-header[data-ready] .darja-header-nav { display: none !important; }
   body .darja-header[data-menu-open] .darja-header-nav { display: block !important; }
   body .darja-header .darja-header-actions > .darja-header-menu:not([hidden]) { display: inline-grid !important; }
+  html body .lessonbar.lessonbar { position: static; }
+  html body .lessonbar.lessonbar > .lesson-nav { width: calc(100% - 20px); min-height: 52px; gap: 2px; }
+  html body .lessonbar.lessonbar > .lesson-nav a { padding: 0 12px; }
+  html:has(> body > .lessonbar) { scroll-padding-top: 80px; }
 }
 .darja-booking-contact .break-all { color: #873e63; }
 html[data-theme="dark"] .darja-booking-contact .break-all { color: #fac1db; }
-/* Align the podcast header to the same CSS-pixel size as every other route. */
 body.podcast-page { zoom: 1 !important; }
