@@ -1,0 +1,161 @@
+/* Live Lessons and About Mongia: Tunisian terrace, street, postcard and tile details.
+   Loaded after the shared page styles; the words, links and booking buttons are unchanged. */
+.tp-page .tp-hero { border-bottom: 0; overflow: visible; }
+.tp-page-about .tp-hero .tp-day { margin-top: -1.5rem; }
+.tp-page-live .tp-hero > div:first-of-type { padding-bottom: 1rem; }
+.tp-band { margin: 0; }
+.tp-title::after, .tp-title-c::after { content: ""; display: block; width: 92px; height: 12px; margin-top: .7rem; background: radial-gradient(circle at 6px 6px, #e79ab9 3.5px, #0000 4px) 0 0 / 20px 12px, linear-gradient(#0000 5px, #8cc7e8 5px 7px, #0000 7px); border-radius: 6px; }
+.tp-title-c::after { margin-inline: auto; }
+.tp-sticker { width: clamp(58px, 7vw, 84px); height: auto; }
+.tp-corner { position: absolute; z-index: 2; top: -26px; right: -8px; filter: drop-shadow(0 5px 7px #40294326); }
+
+/* Lesson cards: a tiled edge and a sand-coloured frame, like a doorway */
+.tp-lesson, .tp-ticket, .tp-letter, .tp-script { position: relative; }
+.tp-lesson { border-width: 2px; border-color: #bfe0f1; padding-top: 2.4rem; }
+.tp-lesson#private-lesson { border-color: #f3bfd3; }
+.tp-lesson::before { content: ""; position: absolute; inset: 0 0 auto; height: 15px; border-radius: 1.6rem 1.6rem 0 0; background: repeating-linear-gradient(90deg, #5ea9d9 0 14px, #fff 14px 20px, #f3a6c3 20px 34px, #fff 34px 40px); opacity: .85; }
+.tp-lesson > img:not(.tp-corner) { border-radius: 2.2rem; border: 7px solid #f3dcae; box-shadow: 0 0 0 3px #fff, 0 12px 26px #5b3a5220; background: #fff; }
+.tp-lesson { transition: transform .3s ease, box-shadow .3s ease; }
+
+/* Launch offer as a ticket */
+.tp-ticket { border: 2px dashed #d58aaa; border-radius: 1.4rem; -webkit-mask: radial-gradient(circle 15px at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle 15px at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat; mask: radial-gradient(circle 15px at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle 15px at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat; }
+.tp-ticket .tp-corner { top: 14px; right: 22px; filter: none; }
+.tp-ticket h2 { padding-right: 5rem; }
+
+/* Your schedule: a calm sea panel */
+.tp-sea-panel { position: relative; overflow: hidden; padding-bottom: 7.2rem !important; border-color: #cfe8f6; background: linear-gradient(#fbf8ff, #eef8fd 60%, #d5eef9); }
+.tp-sea-panel::before, .tp-sea-panel::after { content: ""; position: absolute; left: -160px; right: -160px; bottom: 0; height: 62px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='62'%3E%3Cpath d='M0 12q40-16 80 0t80 0V62H0Z' fill='%238fcbe7'/%3E%3C/svg%3E") repeat-x; }
+.tp-sea-panel::before { bottom: 14px; opacity: .45; }
+.tp-sea-boat { position: absolute; z-index: 1; bottom: 40px; right: 14%; width: 74px; height: auto; transform-origin: 50% 90%; }
+
+/* Steps joined by a stitched path, each on its own star tile */
+.tp-steps ol { counter-reset: tp; }
+.tp-step { position: relative; border-top: 5px solid #f3a6c3; }
+.tp-step:nth-child(even) { border-top-color: #8cc7e8; }
+.tp-step > svg, .tp-stat > div:first-child, .tp-reason > div:first-child { box-sizing: border-box; width: 58px; height: 58px; padding: 16px; border: 0; border-radius: 0; color: #8f3f66; background: #f9d3e1; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cpath d='M30 1l8.5 9.5L51 9l-1.500 12.500L59 30l-9.500 8.500L51 51l-12.500-1.500L30 59l-8.500-9.500L9 51l1.500-12.500L1 30l9.500-8.500L9 9l12.500 1.500Z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cpath d='M30 1l8.5 9.5L51 9l-1.500 12.500L59 30l-9.500 8.500L51 51l-12.500-1.500L30 59l-8.500-9.500L9 51l1.500-12.500L1 30l9.500-8.500L9 9l12.500 1.500Z'/%3E%3C/svg%3E") center / contain no-repeat; }
+:is(.tp-step, .tp-stat, .tp-reason):nth-child(3n+2) > :first-child { color: #22628c; background: #cfe8f6; }
+:is(.tp-step, .tp-stat, .tp-reason):nth-child(3n) > :first-child { color: #7b571d; background: #f9e6bd; }
+.tp-note { border-left: 7px solid #8cc7e8; }
+.tp-note + .tp-note { border-left-color: #f3a6c3; }
+.tp-faq details { transition: border-color .25s ease; }
+.tp-faq details[open] { border-color: #8cc7e8; }
+
+/* About: portrait as a postcard */
+.tp-postcard { position: relative; padding: 14px; border: 0; border-radius: 10px; background: #fffdf8; box-shadow: 0 2px 0 #eadcc6, 0 22px 46px #40294326; rotate: 2.2deg; overflow: visible; }
+.tp-postcard > div:first-child { border-radius: 4px; background: linear-gradient(#d9f0fa, #fdeef4) !important; }
+.tp-postcard img[alt^="Mongia"] { background: none !important; mix-blend-mode: multiply; object-position: center bottom !important; }
+.tp-stamp { position: absolute; z-index: 2; top: -20px; right: -18px; padding: 9px; background: radial-gradient(circle, #0000 3.4px, #fff 3.8px) -5.5px -5.5px / 11px 11px, linear-gradient(#fff, #fff) center / calc(100% - 10px) calc(100% - 10px) no-repeat; filter: drop-shadow(0 4px 6px #40294330); rotate: 5deg; }
+.tp-stamp img { display: block; width: 66px; height: 66px; background: #dff1fa; }
+.tp-postmark { position: absolute; z-index: 3; top: 26px; right: 34px; width: 128px; color: #7a4a66; opacity: .5; rotate: -9deg; pointer-events: none; }
+
+.tp-stat-grid { grid-template-columns: repeat(12, 1fr) !important; }
+.tp-stat { grid-column: span 3; border-bottom: 5px solid #f3a6c3; }
+.tp-stat:nth-child(n+5) { grid-column: span 4; }
+.tp-stat:nth-child(even) { border-bottom-color: #8cc7e8; }
+
+/* About: Mongia's story as a letter */
+.tp-letter { padding: clamp(1.5rem, 4vw, 3rem); border-radius: 12px; background: #fffdf8; box-shadow: 0 18px 40px #4029431c; }
+.tp-letter::before { content: ""; position: absolute; inset: 0; padding: 10px; border-radius: 12px; background: repeating-linear-gradient(135deg, #f3a6c3 0 16px, #fffdf8 16px 30px, #8cc7e8 30px 46px, #fffdf8 46px 60px); -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); pointer-events: none; }
+.tp-diploma { position: relative; border: 2px solid #f3dcae; outline: 2px solid #f3dcae; outline-offset: 5px; margin: 7px; }
+.tp-method { border-block: 0; background: linear-gradient(#fdf1f6, #f1f8fc); }
+.tp-script .tp-corner { top: -30px; }
+
+/* Closing pictures */
+.tp-end { --stage-min: 960px; padding-bottom: max(280px, 31vw); }
+.tp-end .home-goodbye-text { max-width: 760px; margin-inline: auto; }
+.tp-end .home-goodbye-text h2 { font-family: var(--font-editorial, Georgia, serif); font-weight: 600; color: #fff; }
+.tp-end .home-goodbye-text p { color: #f3e6f1; }
+.tp-end .home-goodbye-text .tp-ar { margin: 0 0 .4rem; color: #ffd9e7; font-size: 1.5rem; }
+.tp-end .home-goodbye-text > div { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; }
+.home-goodbye.tp-end .sc-stage { right: auto; bottom: -2px; left: 50%; }
+.tp-page .tp-footer { margin-top: 0; }
+.tp-day .home-scene-pause { top: auto; bottom: .7rem; }
+
+html[data-theme="dark"] :is(.tp-letter, .tp-postcard) { background: #2a2431; box-shadow: 0 18px 40px #0006; }
+html[data-theme="dark"] .tp-letter::before { background: repeating-linear-gradient(135deg, #8d5272 0 16px, #2a2431 16px 30px, #3a6796 30px 46px, #2a2431 46px 60px); }
+html[data-theme="dark"] .tp-postcard > div:first-child { background: #f3e8f3 !important; }
+html[data-theme="dark"] .tp-method { background: linear-gradient(#211b2b, #1b2230); }
+html[data-theme="dark"] .tp-sea-panel { border-color: #3d4b68; background: linear-gradient(#24212b, #242b3e); }
+html[data-theme="dark"] :is(.tp-sea-panel::before, .tp-sea-panel::after) { filter: brightness(.45); }
+html[data-theme="dark"] .tp-lesson { border-color: #3d5a78; }
+html[data-theme="dark"] .tp-lesson#private-lesson { border-color: #8d5272; }
+html[data-theme="dark"] .tp-lesson > img:not(.tp-corner) { box-shadow: 0 0 0 3px #24212b; }
+html[data-theme="dark"] :is(.tp-diploma) { border-color: #6b5836; outline-color: #6b5836; }
+
+@media (max-width: 1023px) {
+  .tp-stat, .tp-stat:nth-child(n+5) { grid-column: span 6; }
+  .tp-stat:last-child { grid-column: span 12; }
+}
+@media (max-width: 760px) {
+  .tp-end h2 i { display: none; }
+  .tp-end h2 span { display: block; }
+  .tp-corner { top: -22px; right: 4px; }
+  .tp-postcard { rotate: 1.2deg; max-width: 340px; margin-inline: auto; }
+  .tp-stamp { right: -6px; }
+  .tp-stat { padding: 1rem; }
+  .tp-letter { padding: 1.8rem 1.4rem; margin-inline: -.3rem; }
+  .tp-day .home-scene-pause { bottom: .6rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tp-sea-panel::before { animation: tp-drift 9s linear infinite; }
+  .tp-sea-panel::after { animation: tp-drift 13s linear infinite reverse; }
+  .tp-sea-boat { animation: sc-rock 4.2s ease-in-out infinite; }
+  .tp-postcard { animation: tp-postcard .9s cubic-bezier(.2, .8, .3, 1) both; }
+  .tp-stamp { animation: tp-stick .5s cubic-bezier(.2, .9, .3, 1.3) .75s both; }
+  .tp-postmark { animation: tp-press .35s ease-out 1.25s both; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .tp-lesson:hover { transform: translateY(-4px); box-shadow: 0 20px 40px #4029431f; } }
+@keyframes tp-drift { from { transform: translateX(0); } to { transform: translateX(160px); } }
+@keyframes tp-postcard { from { opacity: 0; translate: 40px 24px; rotate: 9deg; } }
+@keyframes tp-stick { from { opacity: 0; scale: 1.5; } }
+@keyframes tp-press { from { opacity: 0; scale: 1.25; } }
+
+/* Mint tea terrace and blue-door street. They reuse the seaside colours and waves from Home. */
+.tp-scene {
+  --t-wood: #b98a63; --t-brass: #d2a24a; --t-deep: #3f86b8; --t-floor1: #fdf6ea; --t-floor2: #d3e8f2; --t-glow: #ffd27a00;
+  --s-win: #dcf0fa;
+  --stage-min: 960px;
+}
+.tp-scene.scene-dusk, html[data-theme="dark"] .tp-scene.scene-day {
+  --t-wood: #7b5a55; --t-brass: #dcae58; --t-deep: #2c5684; --t-floor1: #bfa6c4; --t-floor2: #8c79ac; --t-glow: #ffd27a55;
+  --s-win: #ffd987;
+}
+.tp-day { height: max(250px, 29.17vw); }
+.tp-stage { aspect-ratio: 1440 / 420; left: 50%; transform: translateX(-50%); }
+.tp-stage .sc-sky, .tp-stage .sc-dawn { inset: 0 0 50%; }
+.tp-stage .sc-sun { top: 20%; left: 50%; width: 7.6%; }
+.tp-stage .sc-dawn { background: radial-gradient(50% 120% at 54% 100%, #ffb27a, #ff9fb866 55%, #ff9fb800); }
+.tp-stage .sc-moon { top: 13%; left: 47%; width: 4%; }
+.tp-street .sc-sun { top: 30%; left: 49%; width: 5.8%; }
+.tp-street .sc-moon { top: 5%; left: 44%; }
+.tp-stage .sc-sea { inset: 49.4% 0 14%; }
+.tp-stage .sc-boat { bottom: 32%; --boat-a: 41%; --boat-b: 55%; }
+.tp-stage .sc-boat img { width: 4.6%; }
+.tp-glow { transform-box: fill-box; transform-origin: center; }
+.tp-steam { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .tp-swing { animation: tp-swing 5.5s ease-in-out infinite; }
+  .tp-swing1 { animation-duration: 6.8s; animation-delay: -2s; }
+  .tp-swing2 { animation-duration: 4.9s; animation-delay: -3.4s; }
+  .tp-glow { animation: tp-glow 3.4s ease-in-out infinite; }
+  .tp-tail { animation: tp-tail 4.6s ease-in-out infinite; }
+  .tp-steam { transform-box: fill-box; animation: tp-steam 4.2s ease-out infinite; }
+  .tp-steam1 { animation-delay: -1.4s; }
+  .tp-steam2 { animation-delay: -2.8s; }
+  .tp-bird { animation: tp-fly 26s linear infinite; }
+  .tp-bird1 { animation-duration: 31s; animation-delay: -9s; }
+  .tp-bird2 { animation-duration: 36s; animation-delay: -20s; }
+  .tp-petal { transform-box: fill-box; transform-origin: center; animation: tp-petal 11s linear infinite; }
+  .tp-petal1 { animation-duration: 13s; animation-delay: -4s; }
+  .tp-petal2 { animation-duration: 12s; animation-delay: -7s; }
+  .tp-petal3 { animation-duration: 14s; animation-delay: -2s; }
+  .tp-petal4 { animation-duration: 12.5s; animation-delay: -9s; }
+  .tp-petal5 { animation-duration: 15s; animation-delay: -11s; }
+}
+@keyframes tp-swing { 0%, 100% { transform: rotate(-2.4deg); } 50% { transform: rotate(2.4deg); } }
+@keyframes tp-glow { 0%, 100% { transform: scale(.9); opacity: .75; } 50% { transform: scale(1.12); opacity: 1; } }
+@keyframes tp-tail { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(12deg); } }
+@keyframes tp-steam { 0% { opacity: 0; transform: translateY(8px); } 35% { opacity: .85; } 100% { opacity: 0; transform: translateY(-20px); } }
+@keyframes tp-fly { from { transform: translate(-620px, 12px); } 50% { transform: translate(40px, -14px); } to { transform: translate(760px, 6px); } }
+@keyframes tp-petal { 0% { opacity: 0; transform: none; } 10% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; transform: translate(-46px, 215px) rotate(320deg); } }
