@@ -96,6 +96,7 @@
       ['About', '/meet-your-teacher/'],
       ['Contact', 'mailto:contact@darjawithmongia.com'],
       ['Booking policy', '/live-lessons/#booking-policy'],
+      ['Privacy policy', '/privacy-policy.html'],
     ]) {
       const target = new URL(href, location.origin);
       const existing = Array.from(footer.querySelectorAll('a[href]')).some(anchor => {
