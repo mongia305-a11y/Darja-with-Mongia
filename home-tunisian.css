@@ -385,3 +385,32 @@ html[data-theme="dark"] :is(.sc-sun, .sc-dawn) { display: none; }
 @keyframes home-sway { 0%, 100% { rotate: 0deg; } 25% { rotate: 6deg; } 75% { rotate: -5deg; } }
 @keyframes home-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
 @keyframes home-tiles { from { opacity: 1; clip-path: inset(0 50%); } to { opacity: 1; clip-path: inset(0); } }
+
+/* Learn a little every day: three hand-painted tiles for YouTube, Instagram and TikTok */
+.home-social { max-width: 760px; margin: 0 auto; padding: 1.2rem 1.25rem 3rem; text-align: center; }
+.home-social h2 { margin: 0 0 .4rem; font-size: clamp(1.55rem, 3vw, 2rem); line-height: 1.2; }
+.home-social > p { margin: 0 0 1.4rem; }
+.home-social ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.8rem, 4vw, 2.4rem); margin: 0; padding: 0; list-style: none; }
+.home-social-tile { display: block; color: inherit; text-decoration: none; }
+.home-social-tile :is(b, small) { display: block; }
+.home-social-tile b { margin-top: .8rem; font-size: 1.1rem; font-weight: 600; }
+.home-social-tile small { font-size: .92rem; line-height: 1.45; }
+.social-tile-art { display: block; width: min(100%, 176px); height: auto; margin: 0 auto; border-radius: 16px; box-shadow: 0 0 0 4px #fff, 0 10px 22px #4029432e; }
+.social-star { transform-box: fill-box; transform-origin: center; }
+.social-youtube { --t1: #ee86ae; --t2: #fbd9e6; --t3: #c23a78; --t4: #c2293f; }
+.social-instagram { --t1: #f2bb55; --t2: #fdeac4; --t3: #d9558f; --t4: #a8327a; }
+.social-tiktok { --t1: #5ea9d9; --t2: #d3ebf7; --t3: #2f7fb5; --t4: #23323f; }
+.home-social-tile:hover b { text-decoration: underline; text-underline-offset: .25em; }
+.home-social-tile:focus-visible { outline: 3px solid #a9567e; outline-offset: 6px; border-radius: 16px; }
+.social-new-tab { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+html[data-theme="dark"] .social-tile-art { box-shadow: 0 0 0 4px #4a3b52, 0 10px 22px #0007; filter: brightness(.9); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .social-tile-art { transition: transform .35s ease; }
+  .social-star { transition: transform .8s cubic-bezier(.3, .8, .3, 1); }
+  .home-social-tile:hover .social-tile-art { transform: translateY(-5px) rotate(-2deg); }
+  .home-social-tile:hover .social-star { transform: rotate(45deg); }
+}
+@media (max-width: 379px) {
+  .home-social-tile b { font-size: .84rem; }
+  .home-social-tile small { font-size: .78rem; }
+}

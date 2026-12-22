@@ -39,7 +39,7 @@
   }));
 
   // Items below the first screen arrive softly when the visitor reaches them.
-  const items = document.querySelectorAll('.home-tile-band, .home-booking article, .home-words li, .benefit-icon, .home-goodbye-text');
+  const items = document.querySelectorAll('.home-tile-band, .home-booking article, .home-words li, .home-social li, .benefit-icon, .home-goodbye-text');
   const glides = document.querySelectorAll([
     '.home-booking > :is(h2, p)', '.home-words > :is(h2, p)', '.darja-learning-path > :is(h2, p)', '.darja-path-grid > *',
     '.about-box > *', '.beginner-path-heading', '.beginner-steps > *', '.benefits > h2', '.benefit-grid > *',

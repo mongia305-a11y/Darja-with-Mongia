@@ -326,3 +326,62 @@ html:has(> body > .lessonbar) { scroll-padding-top: 146px; }
 .darja-booking-contact .break-all { color: #873e63; }
 html[data-theme="dark"] .darja-booking-contact .break-all { color: #fac1db; }
 body.podcast-page { zoom: 1 !important; }
+
+/* Links to YouTube, Instagram and TikTok, as small Tunisian tiles */
+body .darja-channels { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 12px 0; padding: 0; list-style: none; }
+body .darja-channels li { margin: 0; padding: 0; background: none; border: 0; }
+body footer > .darja-channels { flex: 0 0 100%; grid-column: 1 / -1; box-sizing: border-box; }
+body :is(.footer-contact, .shop-footer-contact) .darja-channels { justify-content: flex-start; }
+body .darja-channels a {
+  --social-play: var(--channel);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 3px solid #fff;
+  border-radius: 11px;
+  outline-offset: 3px;
+  background: var(--channel);
+  box-shadow: 0 0 0 1.5px var(--channel), 0 3px 8px #40294326;
+  color: #fff !important;
+  font: 600 15px/1.2 "Darja Navigation", Poppins, system-ui, sans-serif;
+  text-decoration: none;
+}
+.darja-channel-youtube { --channel: #b9336d; }
+.darja-channel-instagram { --channel: #9a6206; }
+.darja-channel-tiktok { --channel: #2a6d9c; }
+.darja-channels svg { display: block; width: 24px; height: 24px; }
+body .darja-channels-named a { padding: 0 16px 0 12px; }
+body .darja-channels a:hover { filter: brightness(1.12); }
+body .darja-channels a:focus-visible { outline: 3px solid #a9567e; }
+html[data-theme="dark"] body .darja-channels a { border-color: #2a2431; }
+body .darja-follow {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+  box-sizing: border-box;
+  margin: 24px 0;
+  padding: 26px 24px 18px;
+  overflow: hidden;
+  border: 1px solid #ecd8e4;
+  border-radius: 18px;
+  background: #fffafd;
+  color: #3d3039;
+  font: 500 17px/1.5 "Darja Navigation", Poppins, system-ui, sans-serif;
+}
+body .darja-follow::before { content: ""; position: absolute; inset: 0 0 auto; height: 8px; background: url("/images/tunisia-stickers/tile-line.svg") center / 16px 8px repeat-x; }
+body .darja-follow p { margin: 0; color: inherit; font: inherit; }
+html[data-theme="dark"] body .darja-follow { border-color: #5e4759; background: #241e29; color: #fff1f7; }
+@media (max-width: 640px) {
+  body .darja-follow { justify-content: center; text-align: center; padding-inline: 14px; }
+  body .darja-follow .darja-channels { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; max-width: 330px; margin-block: 6px; }
+  body .darja-channels-named a { flex-direction: column; gap: 4px; width: 100%; padding: 9px 2px; font-size: 14px; }
+}
