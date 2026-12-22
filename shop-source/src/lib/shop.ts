@@ -86,3 +86,18 @@ export const openAudio = () => {
 export const closeView = () => {
   location.hash = "/shop";
 };
+// The label hanging on each stall of the souk.
+const newest = "everyday-darja";
+export const stallTag = (p: Product) =>
+  p.coming_soon
+    ? { label: "Coming soon", look: "soon" }
+    : p.price === 0
+      ? { label: "Free", look: "free" }
+      : p.id === newest
+        ? { label: "New", look: "new" }
+        : p.details.preview_pdf
+          ? { label: "Free preview", look: "free" }
+          : null;
+// Free resources come first, then paid ones, then what is still being made.
+export const stallRank = (p: Product) =>
+  p.coming_soon ? 2 : p.price === 0 ? 0 : 1;
