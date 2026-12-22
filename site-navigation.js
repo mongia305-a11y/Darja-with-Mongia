@@ -40,7 +40,7 @@
   }
 
   const path = location.pathname.replace(/\/index\.html$/, '/').replace(/\/$/, '') || '/';
-  const lesson = /^\/(colors|conversation-|culture-lesson-|farm-animals|furniture-of-the-house|grammar-lesson-|rooms-of-the-house)/.test(path);
+  const lesson = /^\/(colors|conversation-|culture-lesson-|farm-animals|furniture-of-the-house|grammar-lesson-|rooms-of-the-house|thank-you-in-)/.test(path);
   const section = lesson ? '/free-lessons.html' : path === '/shop.html' || path === '/survival-guide-audio.html' ? '/shop' : path;
   for (const item of nav.querySelectorAll('.darja-header-links > li > a, .darja-more-dropdown a')) {
     if (item.pathname.replace(/\/$/, '') === (section === '/' ? '' : section) && item.protocol !== 'mailto:') {

@@ -1,0 +1,69 @@
+/* "How do you say ... in Tunisian Arabic?" pages: one question, a short answer, phrases and an example. */
+:root { --p-page: #f9f7ff; --p-card: #fff; --p-ink: #3f4c4a; --p-text: #4c5560; --p-soft: #68717d; --p-line: #eadfe7; --p-rose: #8f3f66; --p-pink: #fbe3ec; --p-blue: #e0f0f9; --p-sand: #fbeed0; }
+html[data-theme="dark"] { --p-page: #17151d; --p-card: #24212b; --p-ink: #f2ebf4; --p-text: #e4dce8; --p-soft: #beb2c7; --p-line: #4a3d50; --p-rose: #f3b3cd; --p-pink: #47293a; --p-blue: #20394a; --p-sand: #453820; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--p-page); color: var(--p-text); font: 400 17px/1.7 Poppins, system-ui, sans-serif; }
+.phrase-wrap { width: min(1000px, calc(100% - 40px)); margin-inline: auto; }
+.phrase-page h1, .phrase-page h2 { margin: 0; color: var(--p-ink); font-family: Georgia, 'Times New Roman', serif; font-weight: 600; line-height: 1.2; text-wrap: balance; }
+.phrase-page h2 { font-size: clamp(1.6rem, 3.4vw, 2.1rem); }
+.phrase-page p { margin: 0; }
+.phrase-page [lang="ar"] { font-family: 'Noto Naskh Arabic', Georgia, serif; font-weight: 700; line-height: 1.6; }
+.phrase-page section { margin-top: 3.4rem; }
+.phrase-page section > h2 + p { margin-top: .5rem; color: var(--p-soft); }
+.phrase-page a { color: var(--p-rose); text-underline-offset: .2em; }
+.phrase-page :focus-visible { outline: 3px solid #a9567e; outline-offset: 4px; }
+
+.phrase-trail { padding: 1.5rem 0 0; font-size: .92rem; }
+.phrase-page .phrase-hero { display: grid; grid-template-columns: minmax(0, 1fr) 210px; align-items: center; gap: 1.6rem 3rem; margin-top: 1.4rem; }
+.phrase-page h1 { font-size: clamp(2rem, 5vw, 3.1rem); }
+.phrase-hero > img { width: 100%; height: auto; }
+
+/* The short answer, framed like a painted tile */
+.phrase-answer { position: relative; grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.2rem 2rem; overflow: hidden; padding: 2.2rem 2rem 1.8rem; border: 1px solid var(--p-line); border-radius: 22px; background: var(--p-card); box-shadow: 0 14px 34px #4029431a; }
+.phrase-answer::before, .phrase-examples li::before { content: ""; position: absolute; inset: 0 0 auto; height: 12px; background: url("/images/tunisia-stickers/tile-line.svg") center / 24px 12px repeat-x; }
+.phrase-answer > div { flex: 1 1 320px; }
+.phrase-answer p { font-size: 1.12rem; }
+.phrase-answer .phrase-big { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 1.2rem; color: var(--p-rose); font-size: clamp(2.1rem, 6vw, 2.9rem); line-height: 1.5; }
+.phrase-big b { font-weight: 600; }
+
+.phrase-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+.phrase-cards li { display: flex; flex-direction: column; align-items: flex-start; padding: 1.5rem; border-radius: 22px; background: var(--p-pink); }
+.phrase-cards li:nth-child(2) { background: var(--p-blue); }
+.phrase-cards li:nth-child(3) { background: var(--p-sand); }
+.phrase-cards [lang="ar"] { align-self: stretch; color: var(--p-ink); font-size: 2rem; text-align: left; }
+.phrase-cards h3 { margin: 0 0 .5rem; color: var(--p-ink); font-size: 1.2rem; font-weight: 600; }
+.phrase-cards strong { color: var(--p-ink); font-weight: 600; }
+.phrase-cards p + p { margin: .3rem 0 1.2rem; }
+.phrase-cards .phrase-play { margin-top: auto; }
+
+.phrase-play { display: inline-flex; align-items: center; gap: .6rem; min-height: 46px; padding: .5rem 1.2rem; border: 2px solid #c2577f; border-radius: 999px; background: var(--p-card); color: var(--p-rose); font: 600 1rem/1.3 Poppins, system-ui, sans-serif; }
+.phrase-play { cursor: pointer; }
+.phrase-play:hover, .phrase-play[data-playing] { background: #a63f6b; border-color: #a63f6b; color: #fff; }
+.phrase-play svg { width: 18px; height: 18px; flex: none; }
+
+.phrase-examples { display: grid; gap: 1.1rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+.phrase-examples li { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; overflow: hidden; padding: 2rem 1.6rem 1.4rem; border: 1px solid var(--p-line); border-radius: 22px; background: var(--p-card); }
+.phrase-examples li > div { flex: 1 1 300px; }
+.phrase-examples [lang="ar"] { color: var(--p-ink); font-size: 1.7rem; text-align: left; }
+.phrase-examples b { color: var(--p-ink); font-weight: 600; font-size: 1.1rem; }
+
+.phrase-letters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; margin: 1.3rem 0 0; }
+.phrase-letters div { padding-left: 1rem; border-left: 5px solid #f3a6c3; }
+.phrase-letters div:nth-child(2) { border-color: #8cc7e8; }
+.phrase-letters div:nth-child(3) { border-color: #efc063; }
+.phrase-letters dt { color: var(--p-ink); font-size: 1.35rem; font-weight: 600; }
+.phrase-letters dd { margin: 0; }
+
+.phrase-page .phrase-lesson { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 1rem 2rem; margin-bottom: 3rem; padding: 2.2rem 2rem; border-radius: 22px; background: #3b2c52; }
+.phrase-page .phrase-lesson h2, .phrase-page .phrase-lesson p { color: #fff; }
+.phrase-page .phrase-book { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: .7rem 1.6rem; border-radius: 999px; background: #f7bcd4; color: #4a2036; font-weight: 600; text-decoration: none; }
+.phrase-page .phrase-book:hover { background: #ffd3e4; }
+.phrase-page + .darja-follow { width: min(1000px, calc(100% - 40px)); margin-inline: auto; }
+.phrase-footer { padding: 28px 20px; border-top: 1px solid var(--p-line); background: var(--p-card); color: var(--p-soft); font-size: 14px; text-align: center; }
+
+@media (max-width: 760px) {
+  .phrase-page .phrase-hero { grid-template-columns: minmax(0, 1fr) 96px; gap: 1.4rem 1rem; }
+  .phrase-answer, .phrase-page .phrase-lesson { padding-inline: 1.3rem; }
+  .phrase-cards, .phrase-letters, .phrase-page .phrase-lesson { grid-template-columns: 1fr; }
+  .phrase-page section { margin-top: 2.8rem; }
+}
