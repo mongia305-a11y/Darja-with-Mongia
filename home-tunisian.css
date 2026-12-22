@@ -277,28 +277,42 @@ html[data-theme="dark"] :is(.sc-sun, .sc-dawn) { display: none; }
 .home-scene-pause svg { width: 18px; height: 18px; fill: currentColor; }
 .home-scene-pause .sc-play, .home-still .home-scene-pause .sc-bars { display: none; }
 .home-still .home-scene-pause .sc-play { display: block; }
+@media (max-width: 760px) { .scene-day .home-scene-pause { top: auto; bottom: .6rem; } }
 .home-scene-pause:focus-visible { outline: 3px solid #a9567e; outline-offset: 2px; }
 
-@media (prefers-reduced-motion: reduce) { .home-scene-pause { display: none; } }
-@media (prefers-reduced-motion: no-preference) {
-  .sc-sun { animation: sc-sunrise 28s ease-in-out infinite; }
-  .sc-glow { animation: sc-glow 4s ease-in-out infinite; transform-origin: 0 0; }
-  .sc-dawn { animation: sc-dawn 28s ease-in-out infinite; }
-  .sc-moon { animation: sc-moon 6s ease-in-out infinite; }
-  .sc-stars0 { animation: sc-twinkle 2.6s ease-in-out infinite; }
-  .sc-stars1 { animation: sc-twinkle 3.4s ease-in-out -1.2s infinite; }
-  .sc-stars2 { animation: sc-twinkle 4.3s ease-in-out -2.5s infinite; }
-  .sc-glint { animation: sc-shimmer 5s ease-in-out infinite; }
-  .sc-glint + .sc-glint { animation-delay: -2.5s; }
-  .sc-sea .sc-wave:nth-of-type(3) { animation: sc-wave3 9s linear infinite, sc-swell 5s ease-in-out infinite; }
-  .sc-sea .sc-wave:nth-of-type(4) { animation: sc-wave4 11s linear infinite reverse, sc-swell 6s ease-in-out -2s infinite; }
-  .sc-sea-front .sc-wave:nth-of-type(1) { animation: sc-wave1 8s linear infinite, sc-swell 5.5s ease-in-out -1s infinite; }
-  .sc-sea-front .sc-wave:nth-of-type(2) { animation: sc-wave2 10s linear infinite reverse, sc-swell 7s ease-in-out -3s infinite; }
-  .sc-boat { animation: sc-sail 32s ease-in-out infinite alternate; }
-  .sc-boat img { animation: sc-rock 4.2s ease-in-out infinite; }
-  .sc-palm1 { animation: sc-breeze 6s ease-in-out infinite; }
-  .sc-palm2 { animation: sc-breeze 7s ease-in-out -3s infinite; }
-  .home-scene.is-away *, .home-still * { animation-play-state: paused !important; }
+.home-still .home-scene-pause { display: flex; align-items: center; justify-content: center; gap: .4rem; width: auto; padding: 0 1rem; border-radius: 22px; background: #fff; font: 600 .95rem/1 Poppins, sans-serif; }
+.home-scene-pause span { display: none; }
+.home-still .home-scene-pause span { display: inline; }
+
+/* --time and --wait repeat the timings, so the Play button can bring them back below. */
+.sc-sun { animation: sc-sunrise 28s ease-in-out infinite; --time: 28s; --wait: 0s; }
+.sc-glow { animation: sc-glow 4s ease-in-out infinite; --time: 4s; --wait: 0s; transform-origin: 0 0; }
+.sc-dawn { animation: sc-dawn 28s ease-in-out infinite; --time: 28s; --wait: 0s; }
+.sc-moon { animation: sc-moon 6s ease-in-out infinite; --time: 6s; --wait: 0s; }
+.sc-stars0 { animation: sc-twinkle 2.6s ease-in-out infinite; --time: 2.6s; --wait: 0s; }
+.sc-stars1 { animation: sc-twinkle 3.4s ease-in-out -1.2s infinite; --time: 3.4s; --wait: -1.2s; }
+.sc-stars2 { animation: sc-twinkle 4.3s ease-in-out -2.5s infinite; --time: 4.3s; --wait: -2.5s; }
+.sc-glint { animation: sc-shimmer 5s ease-in-out infinite; --time: 5s; --wait: 0s; }
+.sc-glint + .sc-glint { animation-delay: -2.5s; --wait: -2.5s; }
+.sc-sea .sc-wave:nth-of-type(3) { animation: sc-wave3 9s linear infinite, sc-swell 5s ease-in-out infinite; --time: 9s, 5s; --wait: 0s; }
+.sc-sea .sc-wave:nth-of-type(4) { animation: sc-wave4 11s linear infinite reverse, sc-swell 6s ease-in-out -2s infinite; --time: 11s, 6s; --wait: 0s, -2s; }
+.sc-sea-front .sc-wave:nth-of-type(1) { animation: sc-wave1 8s linear infinite, sc-swell 5.5s ease-in-out -1s infinite; --time: 8s, 5.5s; --wait: 0s, -1s; }
+.sc-sea-front .sc-wave:nth-of-type(2) { animation: sc-wave2 10s linear infinite reverse, sc-swell 7s ease-in-out -3s infinite; --time: 10s, 7s; --wait: 0s, -3s; }
+.sc-boat { animation: sc-sail 32s ease-in-out infinite alternate; --time: 32s; --wait: 0s; }
+.sc-boat img { animation: sc-rock 4.2s ease-in-out infinite; --time: 4.2s; --wait: 0s; }
+.sc-palm1 { animation: sc-breeze 6s ease-in-out infinite; --time: 6s; --wait: 0s; }
+.sc-palm2 { animation: sc-breeze 7s ease-in-out -3s infinite; --time: 7s; --wait: -3s; }
+.home-scene.is-away *, .home-still * { animation-play-state: paused !important; }
+
+/* Devices set to reduce motion start with a still picture and a Play button. */
+@media (prefers-reduced-motion: reduce) {
+  .home-scene:not(.home-moves) * { animation: none !important; }
+  .home-scene:not(.home-still, .home-moves) .home-scene-pause { display: none; }
+  .home-scene.home-moves .sc-stage * {
+    animation-duration: var(--time) !important;
+    animation-delay: var(--wait) !important;
+    animation-iteration-count: infinite !important;
+  }
 }
 @keyframes sc-sunrise { 0%, 100% { transform: translateY(105%); animation-timing-function: ease-out; } 25% { transform: translateY(0); } 50% { transform: translateY(-7%); } 72% { transform: translateY(0); } }
 @keyframes sc-dawn { 0%, 100% { opacity: .7; } 8% { opacity: .9; } 32%, 68% { opacity: 0; } 88% { opacity: .8; } }
@@ -317,7 +331,7 @@ html[data-theme="dark"] :is(.sc-sun, .sc-dawn) { display: none; }
 
 /* Movement: short arrivals and a few slow loops that stop by themselves.
    Pop uses scale, floating uses translate and the tilt uses transform, so they combine.
-   Everything is off for visitors who prefer less movement. */
+   These are off for visitors who prefer less movement. */
 @media (prefers-reduced-motion: no-preference) {
   .home-sticker { transition: transform .3s cubic-bezier(.2, .9, .3, 1.4); }
   .home-sticker.is-open, .home-words li.is-open .home-sticker { transform: rotate(-7deg) scale(1.05); }

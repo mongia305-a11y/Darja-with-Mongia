@@ -31,16 +31,26 @@
     }));
     scenes.forEach(scene => watch.observe(scene));
   }
+  // Devices set to reduce motion start still; pressing Play is the visitor's choice to see it move.
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const pauseButtons = document.querySelectorAll('.home-scene-pause');
+  let still = reduceMotion;
+  function showScenes() {
+    scenes.forEach(scene => {
+      scene.classList.toggle('home-still', still);
+      if (!still) scene.classList.add('home-moves');
+    });
+    pauseButtons.forEach(button => button.setAttribute('aria-label', still ? 'Play the moving picture' : 'Pause the moving picture'));
+  }
+  showScenes();
   pauseButtons.forEach(button => button.addEventListener('click', () => {
-    const still = button.getAttribute('aria-pressed') !== 'true';
-    scenes.forEach(scene => scene.classList.toggle('home-still', still));
-    pauseButtons.forEach(other => other.setAttribute('aria-pressed', String(still)));
+    still = !still;
+    showScenes();
   }));
 
   // Items below the first screen arrive softly when the visitor reaches them.
   const items = document.querySelectorAll('.home-tile-band, .home-booking article, .home-words li, .benefit-icon, .home-goodbye-text');
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  if (reduceMotion || !('IntersectionObserver' in window)) return;
   const arrive = item => {
     item.classList.remove('home-wait');
     item.classList.add('home-seen');
