@@ -385,3 +385,13 @@ html[data-theme="dark"] body .darja-follow { border-color: #5e4759; background: 
   body .darja-follow .darja-channels { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; max-width: 330px; margin-block: 6px; }
   body .darja-channels-named a { flex-direction: column; gap: 4px; width: 100%; padding: 9px 2px; font-size: 14px; }
 }
+
+/* The menu starts closed on phones, before site-navigation.js runs, so the page does not jump while it loads.
+   Browsers without JavaScript still get the open list. */
+@media (max-width: 1139px) and (scripting: enabled) {
+  body .darja-header:not([data-menu-open]) .darja-header-nav { display: none !important; }
+  body .darja-header .darja-header-actions > .darja-header-menu[hidden] { display: inline-grid !important; flex: 0 0 44px; min-width: 44px; min-height: 44px; margin: 0; }
+}
+@media (min-width: 1140px) and (scripting: enabled) {
+  body .darja-header .darja-header-actions > .darja-header-theme[hidden] { display: inline-grid !important; flex: 0 0 44px; min-width: 44px; min-height: 44px; margin: 0; }
+}
