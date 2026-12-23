@@ -28,7 +28,7 @@ privacy_link = (
 for name in pages:
     path = root / name
     text = path.read_text()
-    page_footer = footer if "cookie-consent" in text else footer.replace("</footer>", privacy_link)
+    page_footer = footer if re.search(r"cookie-consent[^\"]*\.js", text) else footer.replace("</footer>", privacy_link)
     path.write_text(re.sub(
         r"(<!-- shared-footer:start -->\n).*?(\n<!-- shared-footer:end -->)",
         lambda m: m[1] + page_footer + m[2], text, count=1, flags=re.S))
