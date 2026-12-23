@@ -14,59 +14,6 @@
 <link rel="canonical" href="https://darjawithmongia.com/podcast.html">
 <link rel="stylesheet" href="style.css?v=dark1">
 <link href="/fonts/privacy/google-fonts-477771e63d73.css" rel="stylesheet">
-  <style>
-    /* Page-specific styles: the existing logo and shared stylesheet are retained. */
-    body.podcast-page { margin: 0; font-family: 'Poppins', sans-serif; color: var(--darja-fg-297, #352d3c); }
-    body.podcast-page > .navbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
-    body.podcast-page > .navbar > .podcast-nav { margin-left: auto; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 24px; }
-    body.podcast-page .podcast-nav a { text-decoration: none; color: var(--darja-fg-297, #352d3c); }
-    body.podcast-page .podcast-nav a[aria-current="page"] { color: var(--darja-fg-298, #9b3565); text-decoration: underline; text-underline-offset: 7px; }
-    body.podcast-page .transcript-page { background: var(--darja-bg-299, #f3ebf5); padding: 44px 24px 56px; }
-    body.podcast-page .transcript-page *, body.podcast-page .transcript-page *::before, body.podcast-page .transcript-page *::after { box-sizing: border-box; }
-    body.podcast-page .transcript-hero { max-width: 760px; margin: 0 auto 32px; text-align: center; }
-    body.podcast-page .transcript-label { display: inline-block; background: var(--darja-bg-8, #fff); border-radius: 30px; padding: 6px 13px; font-size: 11px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--darja-fg-300, #86536e); }
-    body.podcast-page .transcript-hero h1 { font-size: clamp(26px, 4vw, 38px); line-height: 1.25; margin: 14px 0; color: var(--darja-fg-297, #352d3c); }
-    body.podcast-page .transcript-hero h1 em { color: var(--darja-fg-298, #9b3565); }
-    body.podcast-page .transcript-hero p { max-width: 600px; margin: 0 auto 22px; font-size: 14px; line-height: 1.8; color: var(--darja-fg-301, #746779); }
-    body.podcast-page .transcript-library { max-width: 960px; margin: auto; }
-    body.podcast-page .transcript-library-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 20px; border-top: 1px solid var(--darja-line-302, #e2d5e6); padding-top: 24px; }
-    body.podcast-page .transcript-library-heading h2 { font-size: 23px; margin: 0; color: var(--darja-fg-297, #352d3c); }
-    body.podcast-page .transcript-library-heading p { font-size: 12px; color: var(--darja-fg-301, #746779); margin: 0; }
-    body.podcast-page .transcript-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-    body.podcast-page .transcript-card { background: var(--darja-bg-8, #fff); border: 1px solid var(--darja-line-303, #eadfe9); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 16px; min-width: 0; box-shadow: 0 5px 16px var(--darja-shadow-304, #39213906); }
-    body.podcast-page .transcript-card-heading { display: flex; align-items: center; gap: 16px; }
-    body.podcast-page .transcript-cover { width: 58px; height: 76px; flex-shrink: 0; border-left: 4px solid var(--darja-line-305, #a03b6a); border-radius: 4px 9px 9px 4px; background: var(--darja-bg-306, #f6eaf2); color: var(--darja-fg-307, #99325f); display: flex; flex-direction: column; justify-content: space-between; padding: 10px; }
-    body.podcast-page .transcript-cover span { font-size: 10px; letter-spacing: 1px; }
-    body.podcast-page .transcript-cover strong { font-size: 24px; font-weight: 500; }
-    body.podcast-page .transcript-kicker { font-size: 11px; color: var(--darja-fg-308, #8a5572); }
-    body.podcast-page .transcript-card h3 { font-size: 18px; line-height: 1.45; margin: 5px 0 0; color: var(--darja-fg-297, #352d3c); }
-    body.podcast-page .transcript-description { color: var(--darja-fg-301, #746779); font-size: 13px; line-height: 1.8; margin: 0; }
-    body.podcast-page .transcript-included { font-size: 12px; color: var(--darja-fg-308, #8a5572); }
-    body.podcast-page .transcript-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; }
-    body.podcast-page .transcript-actions a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 16px; border-radius: 8px; text-decoration: none; font-size: 13px; font-weight: 500; }
-    body.podcast-page .transcript-view { color: var(--darja-fg-10, #fff); background: var(--darja-bg-309, #9b3565); border: 1px solid var(--darja-line-310, #9b3565); }
-    body.podcast-page .transcript-download { color: var(--darja-fg-311, #873459); background: var(--darja-bg-8, #fff); border: 1px solid var(--darja-line-312, #dfc8d6); }
-    body.podcast-page .transcript-actions a:hover { filter: brightness(.95); }
-    body.podcast-page .transcript-listen { border-top: 1px solid var(--darja-line-313, #eee4ed); padding-top: 12px; }
-    body.podcast-page .transcript-listen a { display: inline-block; padding: 5px 0; font-size: 12px; color: var(--darja-fg-314, #91345f); text-decoration: none; }
-    body.podcast-page .transcript-listen a:hover { text-decoration: underline; }
-    body.podcast-page a:focus-visible { outline: 3px solid var(--darja-line-315, #724589); outline-offset: 4px; }
-    /* Fallback only. Unlayered rules in your existing style.css?v=dark1 retain the original platform colors. */
-    @layer podcast-platform-fallback {
-      .podcast-page .podcast-platforms { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; }
-      .podcast-page .podcast-platforms a { display: inline-block; border-radius: 28px; padding: 12px 18px; color: var(--darja-fg-10, #fff); font-size: 12px; font-weight: 600; text-decoration: none; box-shadow: 0 4px 10px var(--darja-shadow-316, #0001); }
-      .podcast-page .podcast-platforms a:nth-child(1) { background: var(--darja-bg-155, #1db954); }
-      .podcast-page .podcast-platforms a:nth-child(2) { background: var(--darja-bg-317, #8726c7); }
-      .podcast-page .podcast-platforms a:nth-child(3) { background: var(--darja-bg-318, #00a8d5); }
-    }
-    @media (max-width: 640px) {
-      body.podcast-page .transcript-page { padding: 28px 16px 36px; }
-      body.podcast-page .transcript-grid { grid-template-columns: minmax(0, 1fr); }
-      body.podcast-page .transcript-card { padding: 20px; }
-      body.podcast-page > .navbar > .podcast-nav { gap: 16px; font-size: 13px; }
-      body.podcast-page .transcript-library-heading { align-items: flex-start; flex-direction: column; }
-    }
-  </style>
   <link rel="stylesheet" href="newsletter-popup.css?v=portrait2">
   <link rel="stylesheet" href="/flipbook-offer.css?v=2">
   <link rel="stylesheet" href="book-offer.css?v=1">
@@ -80,6 +27,8 @@
 <script src="business-events.js?v=2" defer></script>
   <link rel="stylesheet" href="/site-navigation.css?v=nav7">
   <link rel="stylesheet" href="/motion.css?v=review1">
+  <link rel="stylesheet" href="/radio-darja.css?v=1">
+  <script defer src="/radio-darja.js?v=1"></script>
   <script defer src="/site-navigation.js?v=nav7"></script>
   <script defer src="/motion.js?v=review1"></script>
 </head>
@@ -143,102 +92,131 @@
   </div>
 </header>
 <!-- shared-header:end -->
-  <main class="transcript-page">
-    <section class="transcript-hero" aria-labelledby="podcast-title">
-      <span class="transcript-label">A7ki Tounsi</span>
+  <main class="radio-page">
+    <section class="radio-hero" aria-labelledby="podcast-title">
+      <div class="radio-hero-inner">
+      <div class="radio-intro">
+      <span class="radio-label">A7ki Tounsi</span>
       <h1 id="podcast-title">Speak Tunisian Arabic <em>Podcast</em></h1>
       <p>Listen on your favourite podcast platform. Read along with the free episode transcripts and practise with short exercises.</p>
-<div class="podcast-platforms">
+<div class="radio-platforms">
   <a href="https://open.spotify.com/show/4dMV2mNPZem28TFqm37qv8" target="_blank" rel="noopener">Listen on Spotify</a>
 
   <a href="https://podcasts.apple.com/us/podcast/speak-tunisian-arabic-%D8%A3%D8%AD-%D9%83-%D9%8A-%D8%AA-%D9%88%D9%86-%D8%B3-%D9%8A/id6806558997" target="_blank" rel="noopener">Listen on Apple Podcasts</a>
 
   <a href="https://music.amazon.com/es-us/podcasts/5fe6acfb-1e4b-41e1-8868-54cf8701b0f0/speak-tunisian-arabic--%D8%A3%D8%AD%D9%92%D9%83%D9%90%D9%8A-%D8%AA%D9%8F%D9%88%D9%86%D9%92%D8%B3%D9%90%D9%8A" target="_blank" rel="noopener">Listen on Amazon Music</a>
       </div>
+      </div>
+      <svg class="radio-scene" viewBox="-40 14 720 450" aria-hidden="true" focusable="false"><g class="radio-window" transform="translate(66 -14)"><path d="M360 372V150a86 86 0 0 1 172 0v222Z" fill="#fff"/><clipPath id="rw"><path d="M372 366V152a74 74 0 0 1 148 0v214Z"/></clipPath><g clip-path="url(#rw)"><rect class="radio-sky" x="366" y="70" width="160" height="190" fill="#cfe8f6"/><circle class="radio-sun" cx="486" cy="142" r="19" fill="#f8d27c"/><path d="M366 262c30-34 52-40 74-24s44 8 86-14v50H366Z" fill="#a9b8dc"/><rect class="radio-sea" x="366" y="258" width="160" height="60" fill="#5d9fcb"/><path d="M392 278h26M462 296h34M430 300h20" stroke="#d8eefa" stroke-width="3" stroke-linecap="round"/><path d="M484 270v-30l19 26Z" fill="#fff"/><path d="M472 273h34l-6 10h-22Z" fill="#c9587f"/><path d="M366 318h160v60H366Z" fill="#fff6ee"/><path d="M384 330a24 24 0 0 1 48 0v48h-48Z" fill="#fff"/><path d="M384 330a24 24 0 0 1 48 0Z" fill="#4a83b8"/></g><path d="M446 78v288M372 236h148" stroke="#3f78ae" stroke-width="6"/><path d="M372 366V152a74 74 0 0 1 148 0v214" fill="none" stroke="#3f78ae" stroke-width="10"/><g transform="translate(534 172)"><path d="M0 0l60-16v218L0 194Z" fill="#4a83b8"/><path d="M7 7l46-12v198L7 186Z" fill="#6ba3d2"/><g fill="none" stroke="#3f78ae" stroke-width="4" transform="translate(0 -6)"><path d="M8 40l22-20 22 20-22 20Z" /><path d="M8 80l22-20 22 20-22 20Z" /><path d="M8 120l22-20 22 20-22 20Z" /><path d="M8 160l22-20 22 20-22 20Z" /></g><circle cx="10" cy="104" r="4" fill="#f0c46c"/></g><g transform="translate(358 172) scale(-1 1)"><path d="M0 0l60-16v218L0 194Z" fill="#4a83b8"/><path d="M7 7l46-12v198L7 186Z" fill="#6ba3d2"/><g fill="none" stroke="#3f78ae" stroke-width="4" transform="translate(0 -6)"><path d="M8 40l22-20 22 20-22 20Z" /><path d="M8 80l22-20 22 20-22 20Z" /><path d="M8 120l22-20 22 20-22 20Z" /><path d="M8 160l22-20 22 20-22 20Z" /></g><circle cx="10" cy="104" r="4" fill="#f0c46c"/></g><path d="M344 372h204v14H344Z" fill="#fff"/><path d="M344 386h204v5H344Z" fill="#dcc3d3"/></g><g class="radio-vine" transform="translate(66 -14)"><g><path d="M340 196c-10-46 0-104 52-128 40-18 84-14 116 8 40 28 54 70 48 150" fill="none" stroke="#6b9c73" stroke-width="5" stroke-linecap="round"/><path d="M0 0C6-9 18-9 25 0 18 9 6 9 0 0Z" transform="translate(340 192) rotate(143.91907581333933) scale(1.2)" fill="#7fbf9f"/><path d="M0 0C6-9 18-9 25 0 18 9 6 9 0 0Z" transform="translate(336 160) rotate(-129.74488129694222) scale(1)" fill="#5aa87c"/><path d="M0 0C6-9 18-9 25 0 18 9 6 9 0 0Z" transform="translate(341 128) rotate(-184.43916073262847) scale(1)" fill="#7fbf9f"/><path d="M0 0C6-9 18-9 25 0 18 9 6 9 0 0Z" transform="translate(354 100) rotate(-100.62959860841028) scale(1.2)" fill="#5aa87c"/><path d="M0 0C6-9 18-9 25 0 18 9 6 9 0 0Z" transform="translate(376 78) rotate(-157.00538320808352) scale(1)" fill="#7fbf9f"/><path d="M0 0C6-9 18-9 25 0 18 9 6 9 0 0Z" transform="translate(402 64) rotate(-74.24952587268173) scale(1)" fill="#5aa87c"/><path d="M0 0C6-9 18-9 25 0 18 9 6 9 0 0Z" transform="translate(432 58) rotate(-131.05419189411484) scale(1.2)" fill="#7fbf9f"/><path d="M0 0C6-9 18-9 25 0 18 9 6 9 0 0Z" transform="translate(462 60) rotate(-47.9834982552771) scale(1)" fill="#5aa87c"/><path d="M0 0C6-9 18-9 25 0 18 9 6 9 0 0Z" transform="translate(490 68) rotate(-105.16787014978162) scale(1)" fill="#7fbf9f"/><path d="M0 0C6-9 18-9 25 0 18 9 6 9 0 0Z" transform="translate(516 82) rotate(-22.050784883409555) scale(1.2)" fill="#5aa87c"/><path d="M0 0C6-9 18-9 25 0 18 9 6 9 0 0Z" transform="translate(536 104) rotate(-78.69804732742112) scale(1)" fill="#7fbf9f"/><path d="M0 0C6-9 18-9 25 0 18 9 6 9 0 0Z" transform="translate(549 130) rotate(4.77816173293736) scale(1)" fill="#5aa87c"/><path d="M0 0C6-9 18-9 25 0 18 9 6 9 0 0Z" transform="translate(556 160) rotate(-50.255118703057775) scale(1.2)" fill="#7fbf9f"/><path d="M0 0C6-9 18-9 25 0 18 9 6 9 0 0Z" transform="translate(557 192) rotate(36.03224469156573) scale(1)" fill="#5aa87c"/><path d="M0 0C6-9 18-9 25 0 18 9 6 9 0 0Z" transform="translate(555 222) rotate(-18.638922544653695) scale(1)" fill="#7fbf9f"/><g transform="translate(334 185) rotate(0) scale(1.15)"><g fill="#fff" stroke="#e8cfdc" stroke-width=".8"><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(0)"/><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(72)"/><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(144)"/><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(216)"/><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(288)"/></g><circle r="3.2" fill="#f0b84f"/></g><g transform="translate(345 168) rotate(23) scale(0.85)"><g fill="#fff" stroke="#e8cfdc" stroke-width=".8"><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(0)"/><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(72)"/><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(144)"/><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(216)"/><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(288)"/></g><circle r="3.2" fill="#f0b84f"/></g><g transform="translate(335 136) rotate(46) scale(1.05)"><g fill="#fff" stroke="#e8cfdc" stroke-width=".8"><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(0)"/><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(72)"/><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(144)"/><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(216)"/><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(288)"/></g><circle r="3.2" fill="#f0b84f"/></g><g transform="translate(370 86) rotate(92) scale(0.85)"><g fill="#fff" stroke="#e8cfdc" stroke-width=".8"><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(0)"/><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(72)"/><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(144)"/><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(216)"/><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(288)"/></g><circle r="3.2" fill="#f0b84f"/></g><g transform="translate(411 72) rotate(115) scale(1.05)"><g fill="#fff" stroke="#e8cfdc" stroke-width=".8"><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(0)"/><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(72)"/><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(144)"/><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(216)"/><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(288)"/></g><circle r="3.2" fill="#f0b84f"/></g><g transform="translate(426 51) rotate(138) scale(1.15)"><g fill="#fff" stroke="#e8cfdc" stroke-width=".8"><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(0)"/><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(72)"/><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(144)"/><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(216)"/><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(288)"/></g><circle r="3.2" fill="#f0b84f"/></g><g transform="translate(471 68) rotate(161) scale(0.85)"><g fill="#fff" stroke="#e8cfdc" stroke-width=".8"><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(0)"/><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(72)"/><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(144)"/><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(216)"/><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(288)"/></g><circle r="3.2" fill="#f0b84f"/></g><g transform="translate(525 75) rotate(207) scale(1.15)"><g fill="#fff" stroke="#e8cfdc" stroke-width=".8"><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(0)"/><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(72)"/><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(144)"/><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(216)"/><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(288)"/></g><circle r="3.2" fill="#f0b84f"/></g><g transform="translate(530 112) rotate(230) scale(0.85)"><g fill="#fff" stroke="#e8cfdc" stroke-width=".8"><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(0)"/><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(72)"/><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(144)"/><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(216)"/><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(288)"/></g><circle r="3.2" fill="#f0b84f"/></g><g transform="translate(558 138) rotate(253) scale(1.05)"><g fill="#fff" stroke="#e8cfdc" stroke-width=".8"><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(0)"/><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(72)"/><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(144)"/><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(216)"/><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(288)"/></g><circle r="3.2" fill="#f0b84f"/></g><g transform="translate(550 153) rotate(276) scale(1.15)"><g fill="#fff" stroke="#e8cfdc" stroke-width=".8"><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(0)"/><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(72)"/><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(144)"/><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(216)"/><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(288)"/></g><circle r="3.2" fill="#f0b84f"/></g><g transform="translate(549 230) rotate(322) scale(1.05)"><g fill="#fff" stroke="#e8cfdc" stroke-width=".8"><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(0)"/><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(72)"/><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(144)"/><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(216)"/><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(288)"/></g><circle r="3.2" fill="#f0b84f"/></g></g></g><g class="radio-waves" fill="none" stroke-linecap="round" stroke-width="7"><path class="w0" d="M34 270q-26 60 0 120" stroke="#c65b86"/><path class="w1" d="M14 252q-35 78 0 156" stroke="#e08fb0"/><path class="w2" d="M-6 234q-44 96 0 192" stroke="#4a83b8"/></g><g class="radio-set"><ellipse cx="236" cy="452" rx="212" ry="12" fill="#5a2440" opacity=".18"/><path d="M322 226 392 92" stroke="#b98a3a" stroke-width="5" stroke-linecap="round"/><circle cx="393" cy="90" r="7" fill="#f0c46c"/>
+<path d="M142 226c0-32 22-40 94-40s94 8 94 40" fill="none" stroke="#7f2f55" stroke-width="13" stroke-linecap="round"/>
+<path d="M66 440h34l-5 14H72ZM372 440h34l-6 14h-23Z" fill="#5a2440"/>
+<rect x="40" y="222" width="392" height="222" rx="40" fill="#7f2f55"/><rect x="40" y="218" width="392" height="216" rx="38" fill="#c65b86"/><path d="M78 230h316" stroke="#e79abb" stroke-width="7" stroke-linecap="round"/>
+<rect x="58" y="244" width="356" height="172" rx="24" fill="#fff4ea"/>
+<circle cx="150" cy="330" r="78" fill="#f0cddd"/><g transform="translate(0 -8)"><circle cx="150" cy="338" r="58" fill="#fffafd"/><g fill="#4a83b8"><path d="M150 322l9 -16 -9 -24 -9 24Z" transform="rotate(0 150 338)"/><path d="M150 322l9 -16 -9 -24 -9 24Z" transform="rotate(45 150 338)"/><path d="M150 322l9 -16 -9 -24 -9 24Z" transform="rotate(90 150 338)"/><path d="M150 322l9 -16 -9 -24 -9 24Z" transform="rotate(135 150 338)"/><path d="M150 322l9 -16 -9 -24 -9 24Z" transform="rotate(180 150 338)"/><path d="M150 322l9 -16 -9 -24 -9 24Z" transform="rotate(225 150 338)"/><path d="M150 322l9 -16 -9 -24 -9 24Z" transform="rotate(270 150 338)"/><path d="M150 322l9 -16 -9 -24 -9 24Z" transform="rotate(315 150 338)"/></g><circle cx="150" cy="338" r="12" fill="#f0b84f"/><g fill="#c65b86"><circle cx="216.0" cy="338.0" r="3.4"/><circle cx="213.8" cy="355.1" r="3.4"/><circle cx="207.2" cy="371.0" r="3.4"/><circle cx="196.7" cy="384.7" r="3.4"/><circle cx="183.0" cy="395.2" r="3.4"/><circle cx="167.1" cy="401.8" r="3.4"/><circle cx="150.0" cy="404.0" r="3.4"/><circle cx="132.9" cy="401.8" r="3.4"/><circle cx="117.0" cy="395.2" r="3.4"/><circle cx="103.3" cy="384.7" r="3.4"/><circle cx="92.8" cy="371.0" r="3.4"/><circle cx="86.2" cy="355.1" r="3.4"/><circle cx="84.0" cy="338.0" r="3.4"/><circle cx="86.2" cy="320.9" r="3.4"/><circle cx="92.8" cy="305.0" r="3.4"/><circle cx="103.3" cy="291.3" r="3.4"/><circle cx="117.0" cy="280.8" r="3.4"/><circle cx="132.9" cy="274.2" r="3.4"/><circle cx="150.0" cy="272.0" r="3.4"/><circle cx="167.1" cy="274.2" r="3.4"/><circle cx="183.0" cy="280.8" r="3.4"/><circle cx="196.7" cy="291.3" r="3.4"/><circle cx="207.2" cy="305.0" r="3.4"/><circle cx="213.8" cy="320.9" r="3.4"/></g></g>
+<rect x="238" y="262" width="156" height="62" rx="12" fill="#8c5a1c"/><rect class="radio-glow" x="243" y="267" width="146" height="52" rx="8" fill="#ffe2a0"/><g stroke="#8c5a1c" stroke-width="2.4" stroke-linecap="round"><path d="M246.0 294v14"/><path d="M254.1 300v8"/><path d="M262.2 300v8"/><path d="M270.3 300v8"/><path d="M278.4 294v14"/><path d="M286.5 300v8"/><path d="M294.6 300v8"/><path d="M302.7 300v8"/><path d="M310.8 294v14"/><path d="M318.9 300v8"/><path d="M327.0 300v8"/><path d="M335.1 300v8"/><path d="M343.2 294v14"/><path d="M351.3 300v8"/><path d="M359.4 300v8"/><path d="M367.5 300v8"/><path d="M375.6 294v14"/></g><path d="M250 282h132" stroke="#c98f35" stroke-width="2" stroke-dasharray="14 8"/><path class="radio-needle" d="M270 271v44" stroke="#c2255c" stroke-width="4" stroke-linecap="round"/>
+<g fill="#4a83b8"><circle cx="268" cy="368" r="25"/><circle cx="364" cy="368" r="25"/></g><g fill="#6ba3d2"><circle cx="268" cy="366" r="18"/><circle cx="364" cy="366" r="18"/></g><path d="M268 366l9-13M364 366l-3-16" stroke="#fff" stroke-width="4" stroke-linecap="round"/><g fill="#c65b86"><rect x="304" y="350" width="24" height="9" rx="4.500"/><rect x="304" y="364" width="24" height="9" rx="4.500"/><rect x="304" y="378" width="24" height="9" rx="4.500" fill="#f0b84f"/></g></g><g class="radio-tea" transform="translate(74 0)"><ellipse cx="520" cy="449" rx="62" ry="10" fill="#fff"/><ellipse cx="520" cy="447" rx="42" ry="5" fill="#cfe5de"/><path d="M0 0C6-9 18-9 25 0 18 9 6 9 0 0Z" transform="translate(515 386) rotate(-112) scale(1)" fill="#5aa87c"/><path d="M0 0C6-9 18-9 25 0 18 9 6 9 0 0Z" transform="translate(526 386) rotate(-60) scale(1)" fill="#7fbf9f"/><path d="M490 360h60c0 18-8 24-8 40 0 14 6 20 4 38-1 7-5 9-11 9h-30c-6 0-10-2-11-9-2-18 4-24 4-38 0-16-8-22-8-40Z" fill="#fff" opacity=".78"/><path d="M496 382h48c-2 7-5 11-5 18 0 14 6 20 4 36-1 5-3 7-8 7h-30c-5 0-7-2-8-7-2-16 4-22 4-36 0-7-3-11-5-18Z" fill="#c9702c"/><ellipse cx="520" cy="382" rx="24" ry="4.500" fill="#e79a4b"/><path d="M490 360h60" stroke="#e0a83e" stroke-width="5" stroke-linecap="round"/><path d="M498 404h44" stroke="#f6cf7a" stroke-width="4"/><g fill="#f6cf7a"><circle cx="507" cy="418" r="3"/><circle cx="520" cy="418" r="3"/><circle cx="533" cy="418" r="3"/></g><path d="M502 370c0 14 5 18 5 30" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".7"/><g class="radio-steam" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".9"><path d="M496 344c-9-12 9-18 0-32"/><path d="M546 346c-9-12 9-18 0-32"/></g></g><g class="radio-notes"><g class="n0"><g transform="translate(70 190) rotate(0) scale(1.5)"><g fill="#fff" stroke="#e8cfdc" stroke-width=".8"><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(0)"/><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(72)"/><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(144)"/><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(216)"/><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(288)"/></g><circle r="3.2" fill="#f0b84f"/></g></g><g class="n1"><g transform="translate(26 130) rotate(30) scale(1.15)"><g fill="#fff" stroke="#e8cfdc" stroke-width=".8"><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(0)"/><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(72)"/><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(144)"/><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(216)"/><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(288)"/></g><circle r="3.2" fill="#f0b84f"/></g></g><g class="n2"><g transform="translate(128 120) rotate(12) scale(1.3)"><g fill="#fff" stroke="#e8cfdc" stroke-width=".8"><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(0)"/><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(72)"/><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(144)"/><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(216)"/><ellipse cx="0" cy="-8" rx="4.6" ry="8" transform="rotate(288)"/></g><circle r="3.2" fill="#f0b84f"/></g></g></g></svg>
+      </div>
+      <button class="radio-pause" type="button" aria-pressed="false" aria-label="Pause the movement" title="Pause the movement" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="radio-pause-on" d="M8 5v14M16 5v14"/><path class="radio-pause-off" d="M8 5l11 7-11 7Z"/></svg></button>
     </section>
-    <section class="transcript-library" aria-labelledby="transcripts-title">
-      <div class="transcript-library-heading"><h2 id="transcripts-title">Transcripts &amp; practice</h2><p>Free PDFs · Short exercises included</p></div>
-      <div class="transcript-grid">
-      <article class="transcript-card" aria-labelledby="episode-1-title">
-        <div class="transcript-card-heading">
-          <div class="transcript-cover" aria-hidden="true"><span>PDF</span><strong>01</strong></div>
-          <div><span class="transcript-kicker">Episode 01 · Free transcript</span><h3 id="episode-1-title">Why Tunisian Arabic?</h3></div>
+    <section class="radio-library" aria-labelledby="transcripts-title">
+      <div class="radio-heading"><h2 id="transcripts-title">Transcripts &amp; practice</h2><p>Free PDFs · Short exercises included</p></div>
+      <nav class="radio-dial" aria-label="Episodes">
+        <ol>
+          <li><a href="#episode-1" aria-label="Episode 1: Why Tunisian Arabic?">01</a></li>
+          <li><a href="#episode-2" aria-label="Episode 2: Greetings in Tunisian Arabic">02</a></li>
+          <li><a href="#episode-3" aria-label="Episode 3: Introducing Yourself — The Basics">03</a></li>
+          <li><a href="#episode-4" aria-label="Episode 4: Numbers 1 to 10">04</a></li>
+          <li><a href="#episode-5" aria-label="Episode 5: Numbers 11 to 20">05</a></li>
+          <li><a href="#episode-6" aria-label="Episode 6: Talking About the Weather">06</a></li>
+        </ol>
+      </nav>
+      <div class="radio-grid">
+      <article class="radio-station" id="episode-1" aria-labelledby="episode-1-title">
+        <div class="radio-station-picture"><img src="/images/podcast/station-1.svg" width="160" height="160" alt="" loading="lazy"><span aria-hidden="true">01</span></div>
+        <div class="radio-station-text">
+          <span class="radio-kicker">Episode 01 · Free transcript</span>
+          <h3 id="episode-1-title">Why Tunisian Arabic?</h3>
+          <p>Discover why learning Tunisian Arabic is a wonderful way to connect with Tunisians and communicate naturally.</p>
+          <span class="radio-included">Transcript</span>
         </div>
-        <p class="transcript-description">Discover why learning Tunisian Arabic is a wonderful way to connect with Tunisians and communicate naturally.</p>
-        <span class="transcript-included">Transcript</span>
-        <div class="transcript-actions">
-          <a class="transcript-view" href="resources/podcast/episode-1-why-tunisian-arabic.pdf" target="_blank" rel="noopener" aria-label="View PDF: Why Tunisian Arabic? (opens in a new tab)">View PDF ↗</a>
-          <a class="transcript-download" href="resources/podcast/episode-1-why-tunisian-arabic.pdf" download aria-label="Download PDF: Why Tunisian Arabic?">Download PDF ↓</a>
+        <div class="radio-actions">
+          <a class="radio-play" href="https://open.spotify.com/episode/1iL7ZnNOyxeLbAdFVcvH8d" target="_blank" rel="noopener" aria-label="Listen to episode 1 on Spotify (opens in a new tab)"><span class="radio-play-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7Z"/></svg></span><span>Listen to episode on Spotify ↗</span></a>
+          <a class="radio-pdf" href="resources/podcast/episode-1-why-tunisian-arabic.pdf" target="_blank" rel="noopener" aria-label="View PDF: Why Tunisian Arabic? (opens in a new tab)">View PDF ↗</a>
+          <a class="radio-pdf" href="resources/podcast/episode-1-why-tunisian-arabic.pdf" download aria-label="Download PDF: Why Tunisian Arabic?">Download PDF ↓</a>
         </div>
-        <div class="transcript-listen"><a href="https://open.spotify.com/episode/1iL7ZnNOyxeLbAdFVcvH8d" target="_blank" rel="noopener" aria-label="Listen to episode 1 on Spotify (opens in a new tab)">Listen to episode on Spotify ↗</a></div>
-        <p class="transcript-related"><a href="free-lessons.html#start-here">Start with the free beginner lessons →</a></p>
+        <p class="radio-related"><a href="free-lessons.html#start-here">Start with the free beginner lessons →</a></p>
       </article>
-      <article class="transcript-card" aria-labelledby="episode-2-title">
-        <div class="transcript-card-heading">
-          <div class="transcript-cover" aria-hidden="true"><span>PDF</span><strong>02</strong></div>
-          <div><span class="transcript-kicker">Episode 02 · Free transcript</span><h3 id="episode-2-title">Greetings in Tunisian Arabic</h3></div>
+      <article class="radio-station" id="episode-2" aria-labelledby="episode-2-title">
+        <div class="radio-station-picture"><img src="/images/podcast/station-2.svg" width="160" height="160" alt="" loading="lazy"><span aria-hidden="true">02</span></div>
+        <div class="radio-station-text">
+          <span class="radio-kicker">Episode 02 · Free transcript</span>
+          <h3 id="episode-2-title">Greetings in Tunisian Arabic</h3>
+          <p>Learn common Tunisian greetings, how to ask “how are you?” and how to reply politely and naturally.</p>
+          <span class="radio-included">Transcript</span>
         </div>
-        <p class="transcript-description">Learn common Tunisian greetings, how to ask “how are you?” and how to reply politely and naturally.</p>
-        <span class="transcript-included">Transcript</span>
-        <div class="transcript-actions">
-          <a class="transcript-view" href="resources/podcast/episode-2-greetings-in-tunisian-arabic.pdf" target="_blank" rel="noopener" aria-label="View PDF: Greetings in Tunisian Arabic (opens in a new tab)">View PDF ↗</a>
-          <a class="transcript-download" href="resources/podcast/episode-2-greetings-in-tunisian-arabic.pdf" download aria-label="Download PDF: Greetings in Tunisian Arabic">Download PDF ↓</a>
+        <div class="radio-actions">
+          <a class="radio-play" href="https://open.spotify.com/episode/13p6pJhpot9F5yDNYGXFrf" target="_blank" rel="noopener" aria-label="Listen to episode 2 on Spotify (opens in a new tab)"><span class="radio-play-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7Z"/></svg></span><span>Listen to episode on Spotify ↗</span></a>
+          <a class="radio-pdf" href="resources/podcast/episode-2-greetings-in-tunisian-arabic.pdf" target="_blank" rel="noopener" aria-label="View PDF: Greetings in Tunisian Arabic (opens in a new tab)">View PDF ↗</a>
+          <a class="radio-pdf" href="resources/podcast/episode-2-greetings-in-tunisian-arabic.pdf" download aria-label="Download PDF: Greetings in Tunisian Arabic">Download PDF ↓</a>
         </div>
-        <div class="transcript-listen"><a href="https://open.spotify.com/episode/13p6pJhpot9F5yDNYGXFrf" target="_blank" rel="noopener" aria-label="Listen to episode 2 on Spotify (opens in a new tab)">Listen to episode on Spotify ↗</a></div>
-        <p class="transcript-related"><a href="conversation-01-meeting-someone.html">Practise greetings in a free conversation lesson →</a></p>
+        <p class="radio-related"><a href="conversation-01-meeting-someone.html">Practise greetings in a free conversation lesson →</a></p>
       </article>
-      <article class="transcript-card" aria-labelledby="episode-3-title">
-        <div class="transcript-card-heading">
-          <div class="transcript-cover" aria-hidden="true"><span>PDF</span><strong>03</strong></div>
-          <div><span class="transcript-kicker">Episode 03 · Free transcript</span><h3 id="episode-3-title">Introducing Yourself — The Basics</h3></div>
+      <article class="radio-station" id="episode-3" aria-labelledby="episode-3-title">
+        <div class="radio-station-picture"><img src="/images/podcast/station-3.svg" width="160" height="160" alt="" loading="lazy"><span aria-hidden="true">03</span></div>
+        <div class="radio-station-text">
+          <span class="radio-kicker">Episode 03 · Free transcript</span>
+          <h3 id="episode-3-title">Introducing Yourself — The Basics</h3>
+          <p>Download the episode transcription and practise introducing yourself in Tunisian Arabic.</p>
+          <span class="radio-included">Transcript</span>
         </div>
-        <p class="transcript-description">Download the episode transcription and practise introducing yourself in Tunisian Arabic.</p>
-        <span class="transcript-included">Transcript</span>
-        <div class="transcript-actions">
-          <a class="transcript-view" href="resources/podcast/episode-3-introducing-yourself.pdf" target="_blank" rel="noopener" aria-label="View PDF: Introducing Yourself — The Basics (opens in a new tab)">View PDF ↗</a>
-          <a class="transcript-download" href="resources/podcast/episode-3-introducing-yourself.pdf" download aria-label="Download PDF: Introducing Yourself — The Basics">Download PDF ↓</a>
+        <div class="radio-actions">
+          <a class="radio-play" href="https://open.spotify.com/episode/4dVN5DDuA1r8RdNwgkc1Us" target="_blank" rel="noopener" aria-label="Listen to episode 3 on Spotify (opens in a new tab)"><span class="radio-play-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7Z"/></svg></span><span>Listen to episode on Spotify ↗</span></a>
+          <a class="radio-pdf" href="resources/podcast/episode-3-introducing-yourself.pdf" target="_blank" rel="noopener" aria-label="View PDF: Introducing Yourself — The Basics (opens in a new tab)">View PDF ↗</a>
+          <a class="radio-pdf" href="resources/podcast/episode-3-introducing-yourself.pdf" download aria-label="Download PDF: Introducing Yourself — The Basics">Download PDF ↓</a>
         </div>
-        <div class="transcript-listen"><a href="https://open.spotify.com/episode/4dVN5DDuA1r8RdNwgkc1Us" target="_blank" rel="noopener" aria-label="Listen to episode 3 on Spotify (opens in a new tab)">Listen to episode on Spotify ↗</a></div>
-        <p class="transcript-related"><a href="conversation-01-meeting-someone.html">Practise introducing yourself in a free lesson →</a></p>
+        <p class="radio-related"><a href="conversation-01-meeting-someone.html">Practise introducing yourself in a free lesson →</a></p>
       </article>
-      <article class="transcript-card" aria-labelledby="episode-4-title">
-        <div class="transcript-card-heading">
-          <div class="transcript-cover" aria-hidden="true"><span>PDF</span><strong>04</strong></div>
-          <div><span class="transcript-kicker">Episode 04 · Free transcript</span><h3 id="episode-4-title">Numbers 1 to 10</h3></div>
+      <article class="radio-station" id="episode-4" aria-labelledby="episode-4-title">
+        <div class="radio-station-picture"><img src="/images/podcast/station-4.svg" width="160" height="160" alt="" loading="lazy"><span aria-hidden="true">04</span></div>
+        <div class="radio-station-text">
+          <span class="radio-kicker">Episode 04 · Free transcript</span>
+          <h3 id="episode-4-title">Numbers 1 to 10</h3>
+          <p>Download the episode transcription and practise counting in Tunisian Arabic.</p>
+          <span class="radio-included">Transcript + short exercises</span>
         </div>
-        <p class="transcript-description">Download the episode transcription and practise counting in Tunisian Arabic.</p>
-        <span class="transcript-included">Transcript + short exercises</span>
-        <div class="transcript-actions">
-          <a class="transcript-view" href="resources/podcast/Episode_4_Numbers_1_to_10.pdf" target="_blank" rel="noopener" aria-label="View PDF: Numbers 1 to 10 (opens in a new tab)">View PDF ↗</a>
-          <a class="transcript-download" href="resources/podcast/Episode_4_Numbers_1_to_10.pdf" download aria-label="Download PDF: Numbers 1 to 10">Download PDF ↓</a>
+        <div class="radio-actions">
+          <a class="radio-play" href="https://open.spotify.com/episode/7aQ69DT1amgH6hyhndpyIs" target="_blank" rel="noopener" aria-label="Listen to episode 4 on Spotify (opens in a new tab)"><span class="radio-play-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7Z"/></svg></span><span>Listen to episode on Spotify ↗</span></a>
+          <a class="radio-pdf" href="resources/podcast/Episode_4_Numbers_1_to_10.pdf" target="_blank" rel="noopener" aria-label="View PDF: Numbers 1 to 10 (opens in a new tab)">View PDF ↗</a>
+          <a class="radio-pdf" href="resources/podcast/Episode_4_Numbers_1_to_10.pdf" download aria-label="Download PDF: Numbers 1 to 10">Download PDF ↓</a>
         </div>
-        <div class="transcript-listen"><a href="https://open.spotify.com/episode/7aQ69DT1amgH6hyhndpyIs" target="_blank" rel="noopener" aria-label="Listen to episode 4 on Spotify (opens in a new tab)">Listen to episode on Spotify ↗</a></div>
       </article>
-      <article class="transcript-card" id="episode-5" aria-labelledby="episode-5-title">
-        <div class="transcript-card-heading">
-          <div class="transcript-cover" aria-hidden="true"><span>PDF</span><strong>05</strong></div>
-          <div><span class="transcript-kicker">Episode 05 · Free practice PDF</span><h3 id="episode-5-title">Numbers 11 to 20</h3></div>
+      <article class="radio-station" id="episode-5" aria-labelledby="episode-5-title">
+        <div class="radio-station-picture"><img src="/images/podcast/station-5.svg" width="160" height="160" alt="" loading="lazy"><span aria-hidden="true">05</span></div>
+        <div class="radio-station-text">
+          <span class="radio-kicker">Episode 05 · Free practice PDF</span>
+          <h3 id="episode-5-title">Numbers 11 to 20</h3>
+          <p>Practise counting from 11 to 20 in Tunisian Arabic, with pronunciation, short exercises and an answer key.</p>
+          <span class="radio-included">Number guide + exercises + answer key</span>
         </div>
-        <p class="transcript-description">Practise counting from 11 to 20 in Tunisian Arabic, with pronunciation, short exercises and an answer key.</p>
-        <span class="transcript-included">Number guide + exercises + answer key</span>
-        <div class="transcript-actions">
-          <a class="transcript-view" href="resources/podcast/A7ki_Tounsi_Episode_05_Numbers_11_to_20_Practice.pdf" target="_blank" rel="noopener" aria-label="View PDF: Numbers 11 to 20 (opens in a new tab)">View PDF ↗</a>
-          <a class="transcript-download" href="resources/podcast/A7ki_Tounsi_Episode_05_Numbers_11_to_20_Practice.pdf" download aria-label="Download PDF: Numbers 11 to 20">Download PDF ↓</a>
+        <div class="radio-actions">
+          <a class="radio-play" href="https://creators.spotify.com/pod/profile/mongia/episodes/Learn-to-Count-from-11-to-20-in-Tunisian-Arabic--Episode-5-e3r13au" target="_blank" rel="noopener" aria-label="Listen to episode 5 on Spotify (opens in a new tab)"><span class="radio-play-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7Z"/></svg></span><span>Listen to episode on Spotify ↗</span></a>
+          <a class="radio-pdf" href="resources/podcast/A7ki_Tounsi_Episode_05_Numbers_11_to_20_Practice.pdf" target="_blank" rel="noopener" aria-label="View PDF: Numbers 11 to 20 (opens in a new tab)">View PDF ↗</a>
+          <a class="radio-pdf" href="resources/podcast/A7ki_Tounsi_Episode_05_Numbers_11_to_20_Practice.pdf" download aria-label="Download PDF: Numbers 11 to 20">Download PDF ↓</a>
         </div>
-        <div class="transcript-listen"><a href="https://creators.spotify.com/pod/profile/mongia/episodes/Learn-to-Count-from-11-to-20-in-Tunisian-Arabic--Episode-5-e3r13au" target="_blank" rel="noopener" aria-label="Listen to episode 5 on Spotify (opens in a new tab)">Listen to episode on Spotify ↗</a></div>
       </article>
-      <article class="transcript-card" id="episode-6" aria-labelledby="episode-6-title">
-        <div class="transcript-card-heading">
-          <div class="transcript-cover" aria-hidden="true"><span>PDF</span><strong>06</strong></div>
-          <div><span class="transcript-kicker">Episode 06 · Free practice PDF</span><h3 id="episode-6-title">Talking About the Weather</h3></div>
+      <article class="radio-station" id="episode-6" aria-labelledby="episode-6-title">
+        <div class="radio-station-picture"><img src="/images/podcast/station-6.svg" width="160" height="160" alt="" loading="lazy"><span aria-hidden="true">06</span></div>
+        <div class="radio-station-text">
+          <span class="radio-kicker">Episode 06 · Free practice PDF</span>
+          <h3 id="episode-6-title">Talking About the Weather</h3>
+          <p>Learn to describe hot, cold, cloudy and rainy weather in Tunisian Arabic. Practise with Ahmed and Sarah’s conversation and a beginner-friendly worksheet.</p>
+          <span class="radio-included">Conversation + transliteration + English translation + weather activities + answer key</span>
         </div>
-        <p class="transcript-description">Learn to describe hot, cold, cloudy and rainy weather in Tunisian Arabic. Practise with Ahmed and Sarah’s conversation and a beginner-friendly worksheet.</p>
-        <span class="transcript-included">Conversation + transliteration + English translation + weather activities + answer key</span>
-        <div class="transcript-actions">
-          <a class="transcript-view" href="resources/podcast/A7ki_Tounsi_Episode_06_Weather_Practice_Worksheet.pdf" target="_blank" rel="noopener" aria-label="View PDF: Episode 6 weather practice (opens in a new tab)">View PDF ↗</a>
-          <a class="transcript-download" href="resources/podcast/A7ki_Tounsi_Episode_06_Weather_Practice_Worksheet.pdf" download aria-label="Download PDF: Episode 6 weather practice">Download PDF ↓</a>
+        <div class="radio-actions">
+          <a class="radio-play" href="https://open.spotify.com/episode/1C8mKyi7FOEYsUGXmg1yU5" target="_blank" rel="noopener" aria-label="Listen to episode 6 on Spotify (opens in a new tab)"><span class="radio-play-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7Z"/></svg></span><span>Listen to episode on Spotify ↗</span></a>
+          <a class="radio-pdf" href="resources/podcast/A7ki_Tounsi_Episode_06_Weather_Practice_Worksheet.pdf" target="_blank" rel="noopener" aria-label="View PDF: Episode 6 weather practice (opens in a new tab)">View PDF ↗</a>
+          <a class="radio-pdf" href="resources/podcast/A7ki_Tounsi_Episode_06_Weather_Practice_Worksheet.pdf" download aria-label="Download PDF: Episode 6 weather practice">Download PDF ↓</a>
         </div>
-        <div class="transcript-listen"><a href="https://open.spotify.com/episode/1C8mKyi7FOEYsUGXmg1yU5" target="_blank" rel="noopener" aria-label="Listen to episode 6 on Spotify (opens in a new tab)">Listen to episode on Spotify ↗</a></div>
       </article>
       </div>
     </section>
