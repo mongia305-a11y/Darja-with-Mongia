@@ -1,5 +1,5 @@
 // The finale of the level test: fireworks over the sea, falling jasmine and tiles, and their sounds.
-// Everything is drawn and played by the browser, so there are no extra files to download.
+// Everything is drawn and played by the browser, except Mongia's short recording.
 window.darjaFinale = (() => {
   'use strict';
   const canvas = document.getElementById('lt-sky');
@@ -19,6 +19,11 @@ window.darjaFinale = (() => {
   let width, height, sparks = [], rockets = [], clock = 0, last = 0, next = 0, frame = 0, nextCalm = showEnds + 1;
   let running = false, paused = false, inView = true, rain;
 
+  /* Mongia's own "Mabrouk!" opens the finale */
+  const voice = new Audio();
+  voice.preload = 'auto';
+  function prepare() { if (!voice.src) voice.src = '/audio/mabrouk.mp3'; }
+
   /* Sound */
   let audio, master, noise, muted = false;
   function openSound() {
@@ -33,7 +38,12 @@ window.darjaFinale = (() => {
       const data = noise.getChannelData(0);
       for (let i = 0; i < data.length; i += 1) data[i] = Math.random() * 2 - 1;
     }
-    master.gain.value = muted ? 0 : 0.55;
+    // The fireworks stay soft until Mongia has finished speaking.
+    master.gain.setValueAtTime(muted ? 0 : 0.16, audio.currentTime);
+    if (!muted) {
+      master.gain.setValueAtTime(0.16, audio.currentTime + 1.9);
+      master.gain.linearRampToValueAtTime(0.55, audio.currentTime + 2.5);
+    }
     audio.resume();
   }
   function hiss(when, length, volume, type, from, to) {
@@ -238,6 +248,10 @@ window.darjaFinale = (() => {
     stop();
     fit();
     if (still) { setTimeout(drawStill, 150); return; }
+    prepare();
+    voice.currentTime = 0;
+    voice.muted = muted;
+    voice.play().catch(() => {});
     openSound();
     running = true;
     paused = false;
@@ -251,6 +265,7 @@ window.darjaFinale = (() => {
   }
   function stop() {
     running = false;
+    voice.pause();
     cancelAnimationFrame(frame);
     frame = 0;
     rockets = [];
@@ -261,12 +276,17 @@ window.darjaFinale = (() => {
   }
   function pause(value) {
     paused = value;
+    if (value) voice.pause();
+    else if (running && voice.currentTime > 0 && !voice.ended) voice.play().catch(() => {});
     if (audio) { if (value) audio.suspend(); else audio.resume(); }
     wake();
   }
   function mute(value) {
     muted = value;
-    if (audio) master.gain.value = value ? 0 : 0.55;
+    voice.muted = value;
+    if (!audio) return;
+    master.gain.cancelScheduledValues(audio.currentTime);
+    master.gain.setValueAtTime(value ? 0 : 0.55, audio.currentTime);
   }
 
   if ('IntersectionObserver' in window) {
@@ -275,5 +295,5 @@ window.darjaFinale = (() => {
   document.addEventListener('visibilitychange', () => { if (running) pause(document.hidden || document.documentElement.classList.contains('lt-still')); });
   window.addEventListener('resize', () => { if (running && canvas.clientWidth !== width) fit(); });
 
-  return { start, stop, pause, mute };
+  return { prepare, start, stop, pause, mute };
 })();

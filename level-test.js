@@ -77,6 +77,7 @@
   byId('start-button').addEventListener('click', showPlace);
   byId('next-button').addEventListener('click', () => {
     showPlace();
+    if (currentQuestion > 11) window.darjaFinale.prepare();
     // On a phone the next question can start under the menu bar.
     if (scene.getBoundingClientRect().top < 70) {
       window.scrollTo({ top: 0, behavior: calm.matches ? 'instant' : 'smooth' });
