@@ -16,14 +16,14 @@ pages = (
     "thank-you-in-tunisian-arabic.html",
 )
 shared_assets = (
-    '<link rel="stylesheet" href="/site-navigation.css?v=nav5">\n'
-    '  <script defer src="/site-navigation.js?v=nav5"></script>\n'
+    '<link rel="stylesheet" href="/site-navigation.css?v=nav6">\n'
+    '  <script defer src="/site-navigation.js?v=nav6"></script>\n'
 )
 for name in pages:
     path = root / name
     html = path.read_text()
-    html = re.sub(r'(/site-navigation\.(?:css|js)\?v=)[\w.-]+', r'\g<1>nav5', html)
-    if "<!-- shared-header:start -->" in html and '/theme.js?v=phase2' in html and '/site-navigation.js?v=nav5' in html:
+    html = re.sub(r'(/site-navigation\.(?:css|js)\?v=)[\w.-]+', r'\g<1>nav6', html)
+    if "<!-- shared-header:start -->" in html and '/theme.js?v=phase2' in html and '/site-navigation.js?v=nav6' in html:
         updated = re.sub(r'<!-- shared-header:start -->.*?<!-- shared-header:end -->', lambda _: header, html, count=1, flags=re.S)
         path.write_text(updated)
         continue
