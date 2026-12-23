@@ -28,6 +28,15 @@
     'B2': ['/culture-lesson-01-traditional-clothing.html', 'Traditional Tunisian Clothing']
   };
 
+  // The first words people read after the fireworks, for every level.
+  const cheers = {
+    'Pre-A1': ['Your Tunisian journey starts here!', 'Every speaker began with one first word. Shall we learn yours together?'],
+    'A1': ['Your Tunisian journey has started!', 'Shall we take the next step together?'],
+    'A2': ['You already understand everyday Tunisian!', 'Shall we turn it into real conversations together?'],
+    'B1': ['You can follow Tunisian conversations!', 'Shall we get you joining in with confidence?'],
+    'B2': ['You understand natural Tunisian Arabic!', 'Shall we make your speaking just as natural?']
+  };
+
   let walking;
   function travel(position) {
     const target = String(start + step * position);
@@ -73,7 +82,12 @@
       window.scrollTo({ top: 0, behavior: calm.matches ? 'instant' : 'smooth' });
     }
   });
-  byId('restart-button').addEventListener('click', () => travel(0));
+  byId('restart-button').addEventListener('click', () => {
+    window.darjaFinale.stop();
+    scene.classList.remove('is-night');
+    byId('lt-sound').hidden = true;
+    travel(0);
+  });
 
   /* Result */
   byId('result-button').addEventListener('click', () => {
@@ -91,24 +105,16 @@
     link.href = address;
     link.textContent = `Free lesson: ${title}`;
     byId('lt-share-status').textContent = '';
-    dropPetals();
-  });
 
-  function dropPetals() {
-    if (calm.matches || document.documentElement.classList.contains('lt-still')) return;
-    const petals = document.createElement('div');
-    petals.className = 'lt-petals';
-    petals.setAttribute('aria-hidden', 'true');
-    for (let index = 0; index < 18; index += 1) {
-      const petal = document.createElement('i');
-      petal.style.left = `${(index * 37 + 11) % 100}%`;
-      petal.style.animationDelay = `${(index % 6) * 0.35}s`;
-      petal.style.animationDuration = `${4 + index % 4 * 0.6}s`;
-      petals.append(petal);
-    }
-    document.querySelector('.result-card').append(petals);
-    setTimeout(() => petals.remove(), 8500);
-  }
+    const [begin, invite] = cheers[byId('result-level').textContent];
+    byId('lt-cheer-start').textContent = begin;
+    byId('lt-cheer-next').textContent = invite;
+    byId('result-level').classList.toggle('is-long', byId('result-level').textContent.length > 2);
+    scene.classList.add('is-night');
+    byId('lt-sound').hidden = calm.matches;
+    const still = calm.matches || document.documentElement.classList.contains('lt-still');
+    window.darjaFinale.start(still);
+  });
 
   /* Sharing: only the level is shared, never the answers. */
   const share = byId('lt-share');
@@ -136,5 +142,13 @@
   pause.addEventListener('click', () => {
     const still = document.documentElement.classList.toggle('lt-still');
     pause.setAttribute('aria-pressed', String(still));
+    window.darjaFinale.pause(still);
+  });
+
+  const sound = byId('lt-sound');
+  sound.addEventListener('click', () => {
+    const muted = sound.classList.toggle('is-muted');
+    sound.setAttribute('aria-pressed', String(muted));
+    window.darjaFinale.mute(muted);
   });
 })();
