@@ -90,22 +90,22 @@
     if (!header.contains(event.target)) setMenu(false);
   });
 
-  // Mongia's channels: small tiles in every footer, and a line at the end of each free lesson.
+  // Mongia's channels: a line at the end of each free lesson. The footer tiles are in scripts/partials/site-footer.html.
   const channels = [
     ['YouTube', 'https://www.youtube.com/@darjawithmongia', '<rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="currentColor"/><path d="M10 9v6l5.2-3z" fill="var(--social-play, #fff)"/>'],
     ['Instagram', 'https://www.instagram.com/darja.with.mongia/', '<rect x="4" y="4" width="16" height="16" rx="4.8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.7" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16.6" cy="7.4" r="1.2" fill="currentColor"/>'],
     ['TikTok', 'https://www.tiktok.com/@darja.with.mongia', '<path d="M16.2 3c.3 2.3 1.7 3.8 4 4v3.1c-1.5 0-2.9-.5-4-1.3v6.4a5.9 5.9 0 1 1-5.1-5.8v3.2a2.7 2.7 0 1 0 1.9 2.6V3z" fill="currentColor"/>'],
   ];
-  function channelLinks(withNames) {
+  function channelLinks() {
     const list = document.createElement('ul');
-    list.className = withNames ? 'darja-channels darja-channels-named' : 'darja-channels';
+    list.className = 'darja-channels darja-channels-named';
     for (const [name, href, art] of channels) {
       const anchor = link('', href);
       anchor.className = `darja-channel-${name.toLowerCase()}`;
       anchor.target = '_blank';
       anchor.rel = 'noopener noreferrer';
       anchor.setAttribute('aria-label', `${name} (opens in a new tab)`);
-      anchor.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${art}</svg>${withNames ? `<span>${name}</span>` : ''}`;
+      anchor.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${art}</svg><span>${name}</span>`;
       const item = document.createElement('li');
       item.append(anchor);
       list.append(item);
@@ -113,67 +113,19 @@
     return list;
   }
 
-  function addFooterChannels(footer) {
-    if (footer.querySelector('.darja-channels')) return;
-    const list = channelLinks(false);
-    list.setAttribute('aria-label', 'Follow Darja with Mongia');
-    const contact = footer.querySelector('.footer-contact, .shop-footer-contact');
-    if (contact) contact.append(list);
-    else footer.insertBefore(list, footer.querySelector(':scope > .darja-footer-navigation'));
-  }
-
   function addLessonChannels() {
     const related = document.querySelector('.related-lessons');
-    const footer = document.querySelector('footer[data-darja-footer]');
+    const footer = document.querySelector('[data-lesson-end]') || document.querySelector('footer[data-darja-footer]');
     if (!lesson || !(related || footer) || document.querySelector('.darja-follow')) return;
     const box = document.createElement('section');
     box.className = 'darja-follow';
     box.setAttribute('aria-label', 'More short lessons');
     const text = document.createElement('p');
     text.innerHTML = '<b>Enjoyed this?</b> Watch more short lessons.';
-    box.append(text, channelLinks(true));
+    box.append(text, channelLinks());
     if (related) related.after(box);
     else footer.before(box);
   }
 
-  function buildFooter(footer) {
-    if (footer.dataset.footerReady) return;
-    footer.dataset.footerReady = 'true';
-    const nav = document.createElement('nav');
-    nav.className = 'darja-footer-navigation';
-    nav.setAttribute('aria-label', 'More from Darja with Mongia');
-    for (const [label, href] of [
-      ['Free Lessons', '/free-lessons.html'],
-      ['Private Lessons', '/live-lessons/'],
-      ['Find Your Level', '/placement-test.html'],
-      ['Podcast', '/podcast.html'],
-      ['Shop', '/shop/'],
-      ['About', '/meet-your-teacher/'],
-      ['Contact', 'mailto:contact@darjawithmongia.com'],
-      ['Booking policy', '/live-lessons/#booking-policy'],
-      ['Privacy policy', '/privacy-policy.html'],
-    ]) {
-      const target = new URL(href, location.origin);
-      const existing = Array.from(footer.querySelectorAll('a[href]')).some(anchor => {
-        const current = new URL(anchor.href);
-        return (current.origin === target.origin && current.pathname === target.pathname
-          && current.hash === target.hash) || current.href === target.href;
-      });
-      if (!existing) nav.append(link(label, href));
-    }
-    if (nav.childElementCount) footer.append(nav);
-  }
-
-  function mountFooters() {
-    document.querySelectorAll('[data-darja-footer]').forEach(buildFooter);
-    document.querySelectorAll('footer.site-footer, footer[data-darja-footer]').forEach(addFooterChannels);
-    return document.querySelector('[data-footer-ready]');
-  }
   addLessonChannels();
-  if (!mountFooters() && document.getElementById('root')) {
-    const observer = new MutationObserver(() => {
-      if (mountFooters()) observer.disconnect();
-    });
-    observer.observe(document.getElementById('root'), {childList:true, subtree:true});
-  }
 })();

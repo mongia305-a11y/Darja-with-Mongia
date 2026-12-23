@@ -155,22 +155,6 @@ html[data-theme="dark"] .darja-header [data-theme-moon],
 .darja-header [aria-expanded="false"] [data-menu-close],
 .darja-header [aria-expanded="true"] [data-menu-open] { display: none; }
 html[data-theme="dark"] .darja-header [data-theme-sun] { display: block; }
-.darja-footer-navigation {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: .15rem 1.1rem;
-  padding: .5rem 1rem;
-  font-size: .9rem;
-}
-.darja-footer-navigation a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 42px;
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: .18em;
-}
 
 @media (max-width: 1299px) {
   .darja-header-row { gap: 1rem; padding-inline: 1.5rem; }
@@ -330,8 +314,6 @@ body.podcast-page { zoom: 1 !important; }
 /* Links to YouTube, Instagram and TikTok, as small Tunisian tiles */
 body .darja-channels { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 12px 0; padding: 0; list-style: none; }
 body .darja-channels li { margin: 0; padding: 0; background: none; border: 0; }
-body footer > .darja-channels { flex: 0 0 100%; grid-column: 1 / -1; box-sizing: border-box; }
-body :is(.footer-contact, .shop-footer-contact) .darja-channels { justify-content: flex-start; }
 body .darja-channels a {
   --social-play: var(--channel);
   display: inline-flex;
@@ -395,3 +377,46 @@ html[data-theme="dark"] body .darja-follow { border-color: #5e4759; background: 
 @media (min-width: 1140px) and (scripting: enabled) {
   body .darja-header .darja-header-actions > .darja-header-theme[hidden] { display: inline-grid !important; flex: 0 0 44px; min-width: 44px; min-height: 44px; margin: 0; }
 }
+
+/* One footer for every page: scripts/partials/site-footer.html */
+@font-face { font-family: "Darja Footer"; src: url("/fonts/performance/font-7d93459d86585bfc.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Darja Footer"; src: url("/fonts/performance/font-9338e65fc077355c.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+html body .darja-footer.darja-footer {
+  --foot-paper: #fffdfb; --foot-line: #eadfe7; --foot-ink: #3f4c4a; --foot-text: #77818e; --foot-link: #697382; --foot-small: #89919c; --foot-mail: #c66f96; --foot-heart: #e9a6c3; --foot-cookie: #626673;
+  display: block; clear: both; box-sizing: border-box; width: auto; max-width: none; margin: 0; padding: 44px 7% 25px;
+  border: 0; border-top: 1px solid var(--foot-line); border-radius: 0; background: var(--foot-paper); box-shadow: none;
+  color: var(--foot-text); font: 400 16px/1.7 "Darja Footer", Poppins, sans-serif; letter-spacing: normal; text-align: left;
+}
+html[data-theme="dark"] body .darja-footer.darja-footer {
+  --foot-paper: #31261c; --foot-line: #634159; --foot-ink: #f2ebf4; --foot-text: #c6bbce; --foot-link: #c6bbce; --foot-small: #c6bbce; --foot-mail: #d89cb7; --foot-heart: #e9a6c3; --foot-cookie: #c8becf;
+}
+html body .darja-footer.darja-footer :is(div, p, h3, a, span, img) { box-sizing: border-box; font-family: inherit; }
+html body .darja-footer :where(div, p, h3, a, span, img, li) { margin: 0; }
+html body .darja-footer .darja-footer-main { display: grid; grid-template-columns: 1.4fr .8fr 1fr 1.3fr; gap: 55px; max-width: 1250px; margin: 0 auto; padding: 0 0 45px; }
+html body .darja-footer .darja-footer-brand img { display: block; width: 190px; max-width: 100%; height: auto; margin: 0 0 18px; }
+html[data-theme="dark"] body .darja-footer .darja-footer-brand img { box-sizing: content-box; padding: 8px 12px; border-radius: 12px; background: #fffafd; }
+html body .darja-footer .darja-footer-brand p { max-width: 310px; margin: 0; color: var(--foot-text); font-size: 14px; line-height: 1.8; }
+html body .darja-footer .darja-footer-column { display: flex; flex-direction: column; align-items: flex-start; gap: 13px; margin: 0; padding: 0; }
+html body .darja-footer .darja-footer-column h3 { margin: 6px 0 8px; color: var(--foot-ink); font-size: 13px; font-weight: 700; line-height: 1.7; letter-spacing: 1.4px; text-transform: uppercase; }
+html body .darja-footer .darja-footer-column > a { margin: 0; padding: 0; color: var(--foot-link); font-size: 14px; font-weight: 400; line-height: 1.7; text-decoration: none; transition: .2s ease; }
+html body .darja-footer .darja-footer-column > a:hover { color: var(--foot-mail); transform: translateX(3px); }
+html body .darja-footer .darja-footer-column > p { margin: 0; color: var(--foot-text); font-size: 14px; line-height: 1.7; }
+html body .darja-footer .darja-footer-contact > a { direction: ltr; color: var(--foot-mail); font-size: 13px; overflow-wrap: anywhere; }
+html body .darja-footer .darja-channels { justify-content: flex-start; }
+html body .darja-footer .darja-footer-bottom { display: flex; justify-content: space-between; gap: 25px; max-width: 1250px; margin: 0 auto; padding: 22px 0 0; border-top: 1px solid var(--foot-line); }
+html body .darja-footer .darja-footer-bottom p { margin: 0; color: var(--foot-small); font-size: 13px; line-height: 1.7; }
+html body .darja-footer .darja-footer-bottom span { color: var(--foot-heart); }
+html body .darja-footer .cookie-privacy-bar { display: flex; justify-content: center; box-sizing: border-box; width: 100%; max-width: 1250px; margin: 20px auto 0; padding: 12px 0 0; border: 0; border-top: 1px solid var(--foot-line); background: transparent; }
+html body .darja-footer .cookie-privacy-bar .cookie-settings-button { display: inline-flex; align-items: center; box-sizing: border-box; min-height: 44px; margin: 0; padding: 8px 4px; border: 0; background: transparent; box-shadow: none; color: var(--foot-cookie); font: 600 14px/1 "Darja Navigation", Poppins, sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+html body .darja-footer .cookie-settings-button[hidden] { display: none; }
+body:has(> .darja-footer) { padding-bottom: 0 !important; }
+@media print { .darja-footer { display: none !important; } }
+@media (max-width: 900px) { html body .darja-footer .darja-footer-main { grid-template-columns: repeat(2, 1fr); gap: 40px; } }
+@media (max-width: 600px) {
+  html body .darja-footer.darja-footer { padding: 44px 7% 22px; }
+  html body .darja-footer .darja-footer-main { grid-template-columns: 1fr; gap: 32px; }
+  html body .darja-footer .darja-footer-bottom { flex-direction: column; text-align: center; }
+}
+/* The last line of a lesson, above the footer */
+body .darja-signoff { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 22px; padding: 26px 20px; font-size: 15px; text-align: center; }
+body .darja-signoff p { margin: 0; }

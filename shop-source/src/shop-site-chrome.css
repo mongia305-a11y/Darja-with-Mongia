@@ -84,94 +84,6 @@
   background: #f8dce8;
 }
 
-.shop-site-footer {
-  padding: 44px 7% 25px;
-  border-top: 1px solid #eadfe7;
-  background: #fffdfb;
-  color: #59636f;
-  font: 400 14px/1.7 "Darja Poppins", sans-serif;
-}
-
-.shop-footer-main {
-  display: grid;
-  grid-template-columns: 1.4fr 0.8fr 1fr 1.3fr;
-  gap: 55px;
-  max-width: 1250px;
-  margin: 0 auto;
-  padding-bottom: 45px;
-}
-
-.shop-footer-brand img {
-  display: block;
-  width: 190px;
-  height: auto;
-  margin-bottom: 18px;
-}
-
-.shop-footer-brand p,
-.shop-footer-contact p {
-  color: #77818e;
-}
-
-.shop-footer-brand p {
-  max-width: 310px;
-  line-height: 1.8;
-}
-
-.shop-footer-column {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 13px;
-}
-
-.shop-footer-column h3 {
-  margin: 6px 0 8px;
-  color: #3f4c4a;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 1.4px;
-  text-transform: uppercase;
-}
-
-.shop-footer-column a {
-  color: #697382;
-}
-
-.shop-footer-contact a {
-  color: #aa557c;
-  font-size: 13px;
-  overflow-wrap: anywhere;
-}
-
-.shop-footer-column a:hover {
-  color: #aa557c;
-  text-decoration: underline;
-}
-
-.shop-footer-bottom {
-  display: flex;
-  justify-content: space-between;
-  gap: 25px;
-  max-width: 1250px;
-  margin: 0 auto;
-  padding-top: 22px;
-  border-top: 1px solid #eadfe7;
-  color: #707987;
-  font-size: 13px;
-}
-
-.shop-footer-bottom span {
-  color: #c66f96;
-}
-
-@media (max-width: 900px) {
-  .shop-footer-main {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 40px;
-  }
-}
-
 @media (max-width: 760px) {
   .header .desktop-nav {
     display: none;
@@ -201,21 +113,5 @@
     grid-column: 1 / -1;
     width: auto;
     box-shadow: none;
-  }
-}
-
-@media (max-width: 600px) {
-  .shop-site-footer {
-    padding-bottom: 22px;
-  }
-
-  .shop-footer-main {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
-  }
-
-  .shop-footer-bottom {
-    flex-direction: column;
-    text-align: center;
   }
 }
