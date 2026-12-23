@@ -35,7 +35,6 @@ import {
 import { ProductDetail } from "./ProductDetail";
 import { AudioLibrary } from "./AudioLibrary";
 import { Modal } from "./Modal";
-import { ShopFooter } from "./ShopSiteChrome";
 import { SoukScene } from "./SoukScene";
 export default function Shop() {
   const [items, setItems] = useState<Product[]>([]),
@@ -509,7 +508,6 @@ export default function Shop() {
           </div>
         </section>
       </main>
-      <ShopFooter />
       {filters && (
         <Modal
           close={() => setFilters(false)}

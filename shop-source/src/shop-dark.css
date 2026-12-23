@@ -13,7 +13,7 @@
   --shop-dark-selected: #452e41;
 }
 
-[data-theme="dark"] :is(.header, .shop-site-footer, .shop-lesson-topics) {
+[data-theme="dark"] :is(.header, .shop-lesson-topics) {
   background: var(--paper);
   border-color: var(--line);
 }
@@ -32,24 +32,11 @@
   color: var(--shop-dark-accent);
 }
 
-[data-theme="dark"] :is(.header .brand img, .shop-footer-brand img) {
+[data-theme="dark"] .header .brand img {
   padding: 5px 9px;
   border: 1px solid #d4bbc9;
   border-radius: 12px;
   background: #faf5f8;
-}
-
-[data-theme="dark"] :is(.shop-footer-brand p, .shop-footer-column a, .shop-footer-contact p, .shop-footer-bottom) {
-  color: var(--muted);
-  border-color: var(--line);
-}
-
-[data-theme="dark"] .shop-footer-column h3 {
-  color: inherit;
-}
-
-[data-theme="dark"] :is(.shop-footer-contact a, .shop-footer-column a:hover, .shop-footer-bottom span) {
-  color: var(--shop-dark-accent);
 }
 
 [data-theme="dark"] .hero {

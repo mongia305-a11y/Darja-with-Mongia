@@ -1,4 +1,4 @@
-"""Install the shared header and bootstrap in the website's static entry pages."""
+"""Install the shared header, footer and bootstrap in the website's static entry pages."""
 from pathlib import Path
 import re
 
@@ -16,14 +16,27 @@ pages = (
     "thank-you-in-tunisian-arabic.html",
 )
 shared_assets = (
-    '<link rel="stylesheet" href="/site-navigation.css?v=nav6">\n'
-    '  <script defer src="/site-navigation.js?v=nav6"></script>\n'
+    '<link rel="stylesheet" href="/site-navigation.css?v=nav7">\n'
+    '  <script defer src="/site-navigation.js?v=nav7"></script>\n'
+)
+footer = (root / "scripts/partials/site-footer.html").read_text().strip()
+# Pages without the cookie script get a plain link where its button would be.
+privacy_link = (
+    '  <div class="cookie-privacy-bar"><a class="cookie-settings-button" '
+    'href="/privacy-policy.html">Privacy &amp; cookies</a></div>\n</footer>'
 )
 for name in pages:
     path = root / name
+    text = path.read_text()
+    page_footer = footer if "cookie-consent" in text else footer.replace("</footer>", privacy_link)
+    path.write_text(re.sub(
+        r"(<!-- shared-footer:start -->\n).*?(\n<!-- shared-footer:end -->)",
+        lambda m: m[1] + page_footer + m[2], text, count=1, flags=re.S))
+for name in pages:
+    path = root / name
     html = path.read_text()
-    html = re.sub(r'(/site-navigation\.(?:css|js)\?v=)[\w.-]+', r'\g<1>nav6', html)
-    if "<!-- shared-header:start -->" in html and '/theme.js?v=phase2' in html and '/site-navigation.js?v=nav6' in html:
+    html = re.sub(r'(/site-navigation\.(?:css|js)\?v=)[\w.-]+', r'\g<1>nav7', html)
+    if "<!-- shared-header:start -->" in html and '/theme.js?v=phase2' in html and '/site-navigation.js?v=nav7' in html:
         updated = re.sub(r'<!-- shared-header:start -->.*?<!-- shared-header:end -->', lambda _: header, html, count=1, flags=re.S)
         path.write_text(updated)
         continue
