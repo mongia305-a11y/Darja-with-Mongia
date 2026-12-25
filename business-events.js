@@ -4,19 +4,15 @@
   window.darjaBusinessEventsReady = true;
 
   var measurementId = "G-QS53JJHV3J";
-  var consentKey = "darjaAnalyticsConsent";
+  var consentKey = "darjaPrivacyChoice";
   var disableKey = "ga-disable-" + measurementId;
   var ownsAnalytics = false;
   var hasConsentManager = !!document.querySelector('script[src*="cookie-consent"][defer]');
 
-  if (!hasConsentManager && performance.getEntriesByType("navigation")[0]?.type === "navigate" &&
-      !document.referrer.startsWith(location.origin + "/")) {
-    try { sessionStorage.removeItem(consentKey); } catch (_) { /* Storage may be unavailable. */ }
-  }
-
   function hasConsent() {
     try {
-      return sessionStorage.getItem(consentKey) === "accepted";
+      var saved = JSON.parse(localStorage.getItem(consentKey));
+      return !!saved && saved.choice === "accepted" && Number(saved.expires) > Date.now();
     } catch (_) { return false; }
   }
 
@@ -102,7 +98,7 @@
   }, { passive: true });
 
   window.addEventListener("storage", function (event) {
-    if (event.storageArea !== sessionStorage || (event.key !== consentKey && event.key !== null)) return;
+    if (event.storageArea !== localStorage || (event.key !== consentKey && event.key !== null)) return;
     if (!hasConsent() && ownsAnalytics) {
       window[disableKey] = true;
       if (typeof window.gtag === "function") {

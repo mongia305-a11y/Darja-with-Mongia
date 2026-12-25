@@ -2,16 +2,12 @@
   "use strict";
 
   const measurementId = "G-QS53JJHV3J";
-  const storageKey = "darjaAnalyticsConsent";
+  // business-events.js reads the same saved choice: { choice, expires }.
+  const storageKey = "darjaPrivacyChoice";
+  const rememberFor = 182 * 24 * 60 * 60 * 1000; // About six months.
   let analyticsLoaded = false;
 
   window["ga-disable-" + measurementId] = true;
-  try { localStorage.removeItem(storageKey); } catch (_) { /* Storage may be unavailable. */ }
-
-  if (performance.getEntriesByType("navigation")[0]?.type === "navigate" &&
-      !document.referrer.startsWith(location.origin + "/")) {
-    try { sessionStorage.removeItem(storageKey); } catch (_) { /* Storage may be unavailable. */ }
-  }
 
   function loadAnalytics() {
     window["ga-disable-" + measurementId] = false;
@@ -44,8 +40,9 @@
 
   function readConsent() {
     try {
-      const choice = sessionStorage.getItem(storageKey);
-      return choice === "accepted" || choice === "rejected" ? choice : null;
+      const saved = JSON.parse(localStorage.getItem(storageKey));
+      if (!saved || !(Number(saved.expires) > Date.now())) return null;
+      return saved.choice === "accepted" || saved.choice === "rejected" ? saved.choice : null;
     } catch (error) {
       return null;
     }
@@ -53,7 +50,7 @@
 
   function saveConsent(choice) {
     try {
-      sessionStorage.setItem(storageKey, choice);
+      localStorage.setItem(storageKey, JSON.stringify({ choice: choice, expires: Date.now() + rememberFor }));
     } catch (error) {
       // The choice still applies for the current page if storage is unavailable.
     }
@@ -64,7 +61,6 @@
     banner.className = "cookie-consent";
     banner.id = "cookieConsent";
     banner.setAttribute("role", "dialog");
-    banner.setAttribute("aria-modal", "true");
     banner.setAttribute("aria-labelledby", "cookieConsentTitle");
     banner.hidden = true;
     banner.innerHTML =
@@ -82,7 +78,7 @@
     settingsButton.setAttribute("aria-controls", "cookieConsent");
     settingsButton.hidden = true;
 
-    document.body.appendChild(banner);
+    document.body.prepend(banner); // First, so keyboard users reach it straight away.
     const privacyBar = document.createElement("div");
     privacyBar.className = "cookie-privacy-bar";
     privacyBar.appendChild(settingsButton);
@@ -95,10 +91,14 @@
     }
     footer.appendChild(privacyBar);
 
+    let openedFromSettings = false;
+
+    // The box stays at the bottom and never blocks the page. Setting `open`
+    // instead of calling show() keeps the keyboard focus where it is on arrival.
     function showBanner() {
       banner.hidden = false;
+      banner.setAttribute("open", "");
       settingsButton.hidden = true;
-      if (!banner.open) banner.showModal();
     }
 
     function hideBanner() {
@@ -119,18 +119,28 @@
         disableAnalytics();
       }
       hideBanner();
+      if (openedFromSettings) settingsButton.focus({ preventScroll: true });
+      openedFromSettings = false;
     });
 
-    banner.addEventListener("cancel", function (event) {
-      event.preventDefault();
+    settingsButton.addEventListener("click", function () {
+      openedFromSettings = true;
+      showBanner();
+      banner.querySelector("button").focus({ preventScroll: true });
     });
-    settingsButton.addEventListener("click", showBanner);
+    // A choice made in another tab, or on a later page before going back, counts here too.
+    function applySavedChoice() {
+      const choice = readConsent();
+      if (choice === "accepted") loadAnalytics();
+      else disableAnalytics();
+      if (choice && banner.open) hideBanner();
+    }
     window.addEventListener("storage", function (event) {
-      if (event.storageArea !== sessionStorage || (event.key !== storageKey && event.key !== null)) return;
-      if (readConsent() !== "accepted") disableAnalytics();
+      if (event.storageArea !== localStorage || (event.key !== storageKey && event.key !== null)) return;
+      applySavedChoice();
     });
     window.addEventListener("pageshow", function (event) {
-      if (event.persisted && readConsent() !== "accepted") disableAnalytics();
+      if (event.persisted) applySavedChoice();
     });
 
     const consent = readConsent();

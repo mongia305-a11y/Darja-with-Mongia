@@ -442,15 +442,15 @@ body > :is(.navbar,.site-header) > [data-lesson-menu-nav] { position:static!impo
 /* Original: cookie-consent.css */
 .cookie-consent {
   position: fixed;
-  inset: 0;
+  inset: auto 16px 16px auto;
   box-sizing: border-box;
   width: calc(100% - 32px);
   max-height: calc(100dvh - 32px);
   overflow-y: auto;
   z-index: 10000;
-  max-width: 720px;
-  margin: auto;
-  padding: 20px;
+  max-width: 400px;
+  margin: 0;
+  padding: 16px 18px;
   color: var(--darja-fg-282, #2f2430);
   background: var(--darja-bg-283, #fffaf7);
   border: 1px solid var(--darja-line-284, #ead7ce);
@@ -465,22 +465,23 @@ body > :is(.navbar,.site-header) > [data-lesson-menu-nav] { position:static!impo
 }
 
 .cookie-consent h2 {
-  margin: 0 0 8px;
-  font-size: 1.2rem;
+  margin: 0 0 4px;
+  font-size: 1rem;
+  font-weight: 700;
   line-height: 1.35;
 }
 
 .cookie-consent p {
   margin: 0;
-  font-size: 0.9rem;
-  line-height: 1.55;
+  font-size: 0.8rem;
+  line-height: 1.5;
 }
 
 .cookie-consent__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 16px;
+  gap: 8px;
+  margin-top: 12px;
 }
 
 .cookie-consent button,
@@ -524,17 +525,21 @@ body > :is(.navbar,.site-header) > [data-lesson-menu-nav] { position:static!impo
 
 @media (max-width: 520px) {
   .cookie-consent {
-    width: calc(100% - 20px);
-    padding: 17px;
+    inset: auto 10px 10px;
+    width: auto;
+    max-width: none;
+    padding: 14px;
   }
 
-  .cookie-consent__actions {
+  html .cookie-consent .cookie-consent__actions {
     display: grid;
     grid-template-columns: 1fr 1fr;
   }
 
   .cookie-consent button {
     width: 100%;
+    padding: 10px 8px;
+    font-size: 0.82rem;
   }
 }
 
@@ -542,8 +547,6 @@ body > :is(.navbar,.site-header) > [data-lesson-menu-nav] { position:static!impo
 .cookie-privacy-bar { display: flex; justify-content: center; padding: 8px 16px; background: var(--darja-bg-55, #f9f7ff); }
 .cookie-privacy-bar .cookie-settings-button { position: static; margin: 0; min-height: 38px; }
 .cookie-privacy-bar:has(.cookie-settings-button[hidden]) { display: none; }
-
-.cookie-consent::backdrop { background: var(--darja-bg-292, rgba(47, 36, 48, 0.45)); }
 
 /* Keep focus outlines immediate; animate only the button's visual states. */
 .cookie-consent button {
