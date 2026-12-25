@@ -1,62 +1,112 @@
-/* Contact window, shared by pages with the website navigation. */
+/* Contact letter, shared by pages with the website navigation. */
+@font-face { font-family: "Darja Hand"; src: url("fonts/performance/caveat-latin-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
 .darja-contact-dialog, .darja-contact-dialog * { box-sizing: border-box; }
 .darja-contact-dialog {
-  position: fixed; inset: 0; width: min(520px, calc(100% - 32px)); max-width: none;
-  max-height: calc(100dvh - 32px); margin: auto; padding: 32px;
-  overflow: auto; border: 1px solid var(--darja-line-62, #eadfe7); border-radius: 24px;
-  color: var(--darja-fg-63, #3f4c4a); background: var(--darja-bg-196, #fbf0f6);
-  box-shadow: 0 24px 80px var(--darja-shadow-197, rgba(70, 62, 77, .2)); text-align: left;
+  --paper: #fffdf8; --ink: #2f3557; --soft: #5d6178; --rule: #c9d3e6; --edge: #e4ddd2;
+  --env: #a9d3ea; --env-deep: #8fc1dd; --env-ink: #1f3354; --red: #c8325a; --blue: #2f5fa8; --go: #b0264d; --go-over: #8f1b3c;
+  position: fixed; inset: 0; width: min(600px, 100%); max-width: none; max-height: 100dvh; margin: auto; padding: 16px;
+  overflow: auto; overscroll-behavior: contain; border: 0; background: transparent; color: var(--ink); text-align: left;
+  font: 400 15px/1.6 "Poppins", "Darja Footer", sans-serif;
 }
-.darja-contact-dialog::backdrop { background: var(--darja-bg-198, rgba(48, 42, 53, .45)); backdrop-filter: blur(3px); }
-.darja-contact-dialog .darja-contact-close {
-  position: absolute; top: 12px; right: 12px; display: grid; place-items: center;
-  width: 40px; height: 40px; margin: 0; padding: 0; border: 0; border-radius: 50%;
-  color: var(--darja-fg-199, #69475a); background: transparent; font-size: 28px; line-height: 1; cursor: pointer;
-}
-.darja-contact-close:hover { background: var(--darja-bg-65, #f8dce8); transform: none; opacity: 1; }
-.darja-contact-dialog .darja-contact-heading { margin: 4px 30px 12px; font: 600 32px/1.2 Georgia, "Times New Roman", serif; text-align: center; }
-.darja-contact-dialog .darja-contact-intro { margin: 0 0 24px; color: var(--darja-fg-145, #657080); font: 400 14px/1.7 "Poppins", "Darja Footer", sans-serif; text-align: center; }
-.darja-contact-dialog form { display: grid; gap: 16px; margin: 0; }
-.darja-contact-dialog label { display: grid; gap: 7px; margin: 0; color: var(--darja-fg-131, #4e5965); font: 500 13px/1.5 "Poppins", "Darja Footer", sans-serif; }
-.darja-contact-dialog input, .darja-contact-dialog textarea {
-  display: block; width: 100%; min-width: 0; margin: 0; padding: 12px 14px;
-  border: 1px solid var(--darja-line-200, #e4d6e0); border-radius: 12px; color: var(--darja-fg-63, #3f4c4a); background: var(--darja-bg-8, #fff);
-  font: 400 16px/1.5 "Poppins", "Darja Footer", sans-serif;
-}
-.darja-contact-dialog input { min-height: 48px; }
-.darja-contact-dialog textarea { min-height: 140px; resize: vertical; }
-.darja-contact-dialog input::placeholder, .darja-contact-dialog textarea::placeholder { color: var(--darja-fg-201, #78818d); opacity: 1; }
-.darja-contact-dialog .darja-contact-send {
-  width: 100%; min-height: 48px; margin: 0; padding: 12px 20px;
-  border: 1px solid var(--darja-line-202, #cf91ae); border-radius: 999px; color: var(--darja-fg-203, #542740); background: var(--darja-bg-204, #edb6cc);
-  font: 600 15px/1.5 "Poppins", "Darja Footer", sans-serif; cursor: pointer;
-}
-.darja-contact-send:hover { background: var(--darja-bg-205, #f6dce7); transform: none; opacity: 1; }
-.darja-contact-send:disabled { cursor: wait; opacity: .7; }
-.darja-contact-dialog :is(input, textarea, button, a):focus-visible { outline: 3px solid var(--darja-line-206, #884565); outline-offset: 3px; }
-.darja-contact-dialog .darja-contact-status { margin: 0; padding: 10px 12px; border-radius: 10px; color: var(--darja-fg-199, #69475a); background: var(--darja-bg-8, #fff); font: 400 13px/1.6 "Poppins", "Darja Footer", sans-serif; }
-.darja-contact-status[data-state="success"] { color: var(--darja-fg-207, #315d50); background: var(--darja-bg-208, #e3f2ed); }
-.darja-contact-status[data-state="error"] { color: var(--darja-fg-209, #793750); background: var(--darja-bg-210, #fce3ec); }
-.darja-contact-dialog .darja-contact-note, .darja-contact-dialog .darja-contact-email { margin: 0; color: var(--darja-fg-145, #657080); font: 400 12px/1.6 "Poppins", "Darja Footer", sans-serif; text-align: center; }
-.darja-contact-dialog .darja-contact-email { margin-top: 16px; }
-.darja-contact-email a { color: var(--darja-fg-211, #884565); overflow-wrap: anywhere; text-underline-offset: 3px; }
+.darja-contact-dialog::backdrop { background: rgba(37, 33, 66, .62); }
+.darja-letter-scene { position: relative; overflow: hidden; border-radius: 10px 10px 18px 18px; }
+.darja-contact-dialog form { display: block; margin: 0; padding: 0; border: 0; background: none; }
+.darja-contact-dialog :is(p, h2, fieldset, legend) { margin: 0; padding: 0; border: 0; }
 .darja-contact-dialog [hidden], .darja-contact-dialog .darja-contact-honey { display: none !important; }
-@media (max-width: 600px) {
-  .darja-contact-dialog { width: calc(100% - 24px); max-height: calc(100dvh - 24px); padding: 28px 20px 24px; border-radius: 20px; }
-  .darja-contact-dialog .darja-contact-heading { font-size: 28px; }
+
+/* The sheet of paper */
+.darja-letter { margin: 0 18px; padding: 26px 34px 64px; border-radius: 10px 10px 0 0; background: var(--paper); animation: darja-letter-rise .75s cubic-bezier(.2, .8, .3, 1) both; }
+.darja-contact-dialog .darja-letter-hello { margin-right: 36px; color: var(--ink); font: 500 42px/1.1 "Darja Hand", "Segoe Print", cursive; letter-spacing: 0; text-align: left; outline: none; }
+.darja-contact-dialog .darja-letter-intro { margin: 8px 0 14px; color: var(--soft); font-size: 14px; line-height: 1.6; }
+.darja-contact-dialog .darja-letter label { display: block; margin: 0 0 3px; color: var(--soft); font: 500 13px/1.5 "Poppins", "Darja Footer", sans-serif; }
+.darja-contact-dialog :is(textarea, .darja-letter-from input) {
+  display: block; width: 100%; min-width: 0; margin: 0; border: 0; border-radius: 0; box-shadow: none; color: var(--ink); background: transparent;
+  font: 500 25px/36px "Darja Hand", "Noto Naskh Arabic", "Segoe Print", cursive;
 }
+.darja-contact-dialog .darja-letter textarea {
+  height: 148px; min-height: 112px; padding: 2px 4px; resize: vertical;
+  background-image: linear-gradient(transparent 35px, var(--rule) 35px); background-size: 100% 36px; background-position: 0 2px; background-attachment: local;
+}
+.darja-contact-dialog .darja-letter-from input { height: 44px; padding: 4px; border-bottom: 1px solid var(--rule); }
+.darja-contact-dialog textarea::placeholder { color: var(--soft); opacity: 1; }
+.darja-contact-dialog textarea:focus-visible { outline-width: 2px; outline-offset: 0; }
+.darja-letter-from { display: grid; grid-template-columns: 2fr 3fr; gap: 22px; margin-top: 4px; }
+.darja-contact-dialog .darja-contact-word-count { margin-top: 4px; color: var(--soft); font-size: 13px; text-align: right; }
+.darja-contact-dialog .darja-contact-word-count[data-state="error"] { color: var(--go); font-weight: 600; }
+
+/* The open envelope: airmail border, V-shaped front over the paper */
+.darja-envelope { position: relative; z-index: 1; margin-top: -48px; padding: 62px 30px 32px; color: var(--env-ink); }
+.darja-envelope::before, .darja-envelope::after { content: ""; position: absolute; inset: 0; z-index: -1; clip-path: polygon(0 0, 50% 48px, 100% 0, 100% 100%, 0 100%); }
+.darja-envelope::before { background: repeating-linear-gradient(-45deg, var(--red) 0 14px, var(--paper) 14px 24px, var(--blue) 24px 38px, var(--paper) 38px 48px); }
+.darja-envelope::after { inset: 0 10px 10px; background: linear-gradient(var(--env-deep), var(--env) 90px); border-radius: 0 0 9px 9px; }
+.darja-envelope { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px 28px; align-items: center; }
+.darja-contact-dialog .darja-stamps { display: flex; flex-wrap: wrap; gap: 4px 10px; min-width: 0; }
+.darja-contact-dialog .darja-stamps legend { width: 100%; margin-bottom: 8px; color: var(--env-ink); font: 600 14px/1.4 "Poppins", "Darja Footer", sans-serif; }
+.darja-stamps legend span { font-weight: 400; }
+.darja-contact-dialog .darja-stamp { position: relative; display: block; width: 68px; margin: 0; color: var(--env-ink); font: 500 13px/1.4 "Poppins", "Darja Footer", sans-serif; text-align: center; cursor: pointer; }
+.darja-contact-dialog .darja-stamp input { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; margin: 0; padding: 0; opacity: 0; cursor: pointer; }
+.darja-stamp svg, .darja-sealed-stamp svg { display: block; width: 100%; height: auto; overflow: visible; }
+.darja-stamp svg { transition: transform .25s cubic-bezier(.3, 1.6, .5, 1); }
+.darja-stamp:hover svg { transform: translateY(-3px); }
+.darja-stamp input:checked + svg { transform: translateY(-5px) rotate(-7deg) scale(1.06); }
+.darja-stamp input:checked ~ span { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.darja-stamp input:focus-visible + svg { outline: 3px solid var(--env-ink); outline-offset: 3px; }
+.stamp-edge { fill: none; stroke: #fff; stroke-width: 5; stroke-linecap: round; stroke-dasharray: 0 6; }
+.stamp-paper, .s-white { fill: #fff; } .s-blue { fill: #4f8fc9; } .s-rose { fill: #e0668c; } .s-sand { fill: #fbd98a; } .s-sun { fill: #ffd166; } .s-plum { fill: #6d2f57; }
+.s-line, .s-stroke { fill: none; stroke: #6d2f57; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; } .s-stroke { stroke-width: 3; }
+.darja-contact-dialog .darja-letter-send {
+  display: block; width: 100%; min-height: 52px; margin: 0; padding: 12px 20px; border: 0; border-radius: 999px; color: #fff; background: var(--go);
+  font: 600 17px/1.4 "Poppins", "Darja Footer", sans-serif; cursor: pointer; box-shadow: none;
+}
+.darja-contact-dialog .darja-letter-send:hover { background: var(--go-over); transform: none; opacity: 1; }
+.darja-contact-dialog .darja-contact-note { margin-top: 8px; color: var(--env-ink); font-size: 13px; line-height: 1.5; }
+.darja-contact-dialog .darja-contact-email { grid-column: 1 / -1; color: inherit; font-size: 14px; text-align: center; }
+.darja-contact-dialog .darja-contact-email a { color: inherit; font-weight: 600; overflow-wrap: anywhere; text-decoration: underline; text-underline-offset: 3px; }
+
+.darja-contact-dialog .darja-contact-close {
+  position: absolute; z-index: 2; top: 10px; right: 28px; display: grid; place-items: center; width: 44px; height: 44px; min-height: 0; margin: 0; padding: 0;
+  border: 0; border-radius: 50%; color: var(--ink); background: transparent; box-shadow: none; font: 400 30px/1 "Poppins", sans-serif; cursor: pointer;
+}
+.darja-contact-dialog .darja-contact-close:hover { background: var(--edge); transform: none; opacity: 1; }
+.darja-contact-dialog :is(textarea, input, button, a, .darja-contact-status):focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.darja-contact-dialog .darja-envelope :is(button, a):focus-visible { outline-color: var(--env-ink); }
+
+/* After sending: the letter slides in and the closed envelope is shown */
+.is-folding .darja-letter { animation: darja-letter-fold .65s cubic-bezier(.6, 0, .8, .4) both; }
+.darja-sealed { padding: 64px 34px 30px; border-radius: 10px 10px 18px 18px; background: var(--paper); text-align: center; animation: darja-sealed-in .4s ease-out both; }
+.darja-sealed-envelope { position: relative; width: min(380px, 100%); aspect-ratio: 8 / 5; margin: 0 auto 24px; border: 10px solid transparent; border-radius: 10px; background: linear-gradient(var(--env), var(--env)) padding-box, repeating-linear-gradient(-45deg, var(--red) 0 14px, var(--paper) 14px 24px, var(--blue) 24px 38px, var(--paper) 38px 48px) border-box; }
+.darja-sealed-stamp { position: absolute; top: 14px; right: 16px; width: 72px; transform: rotate(4deg); }
+.darja-contact-dialog .darja-sealed-envelope p { position: absolute; left: 24px; bottom: 20px; color: var(--env-ink); font: 500 30px/1.15 "Darja Hand", "Segoe Print", cursive; text-align: left; }
+.darja-contact-dialog .darja-contact-status { color: var(--ink); font-size: 16px; }
+.darja-contact-dialog .darja-letter-back { min-height: 48px; margin: 18px 0 14px; padding: 10px 26px; border: 2px solid var(--blue); border-radius: 999px; color: var(--ink); background: transparent; font: 600 15px/1.4 "Poppins", "Darja Footer", sans-serif; cursor: pointer; }
+@keyframes darja-letter-rise { from { transform: translateY(240px); } }
+@keyframes darja-letter-fold { to { transform: translateY(100%); } }
+@keyframes darja-sealed-in { from { opacity: 0; transform: translateY(14px); } }
+
+@media (max-width: 600px) {
+  .darja-contact-dialog { padding: 10px; }
+  .darja-letter { margin: 0 10px; padding: 20px 20px 58px; }
+  .darja-contact-dialog .darja-letter-hello { font-size: 36px; }
+  .darja-contact-dialog .darja-contact-close { right: 14px; }
+  .darja-letter-from { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .darja-envelope { grid-template-columns: minmax(0, 1fr); padding: 58px 24px 28px; }
+  .darja-contact-dialog .darja-stamps { justify-content: center; gap: 4px 20px; }
+  .darja-contact-dialog .darja-stamps legend { text-align: center; }
+  .darja-contact-dialog .darja-contact-note { text-align: center; }
+  .darja-sealed { padding: 60px 20px 26px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .darja-letter, .is-folding .darja-letter, .darja-sealed { animation: none; }
+  .darja-stamp svg { transition: none; }
+}
+html[data-theme="dark"] .darja-contact-dialog {
+  --paper: #2b2735; --ink: #f4eef6; --soft: #cbc1d3; --rule: #554d66; --edge: #403a4e;
+  --env: #2c4a68; --env-deep: #223b55; --env-ink: #eef5fb; --red: #d9577b; --blue: #7ba6dd; --go: #b83a60; --go-over: #9d2c50;
+}
+html[data-theme="dark"] .darja-contact-dialog .darja-contact-word-count[data-state="error"] { color: #ff9db6; }
+
 /* Keep all five navigation items readable without colliding with the logo. */
 @media (min-width: 761px) and (max-width: 1100px) {
   .home-page .podcast-nav { left: auto; right: 24px; transform: none; gap: 16px; }
   .home-page .podcast-nav > a, .home-page .podcast-nav .lesson-menu-link { font-size: 17px; }
-}
-
-.darja-contact-dialog .darja-contact-reply-time { margin: -12px 0 22px; color: var(--darja-fg-199, #69475a); font: 500 12px/1.6 "Poppins", "Darja Footer", sans-serif; text-align: center; }
-.darja-contact-dialog .darja-contact-word-count { margin: -9px 0 0; color: var(--darja-fg-145, #657080); font: 400 12px/1.5 "Poppins", "Darja Footer", sans-serif; text-align: right; }
-.darja-contact-dialog .darja-contact-word-count[data-state="error"] { color: var(--darja-fg-209, #793750); font-weight: 600; }
-.darja-contact-dialog textarea[aria-invalid="true"] { border-color: var(--darja-line-212, #a44c70); }
-
-/* Dark colours for pages that do not load theme.css, such as Private Lessons and Shop. */
-html[data-theme="dark"] .darja-contact-dialog {
-  --darja-line-62: #634159; --darja-fg-63: #f2ebf4; --darja-bg-196: #311c27; --darja-shadow-197: rgba(0,0,0,0.200); --darja-bg-198: rgba(48, 42, 53, .45); --darja-fg-199: #d2a2bd; --darja-bg-65: #311c25; --darja-fg-145: #c6bbce; --darja-fg-131: #c6bbce; --darja-line-200: #624159; --darja-bg-8: #27222b; --darja-fg-201: #c6bbce; --darja-line-202: #644050; --darja-fg-203: #d3a1bd; --darja-bg-204: #412530; --darja-bg-205: #311c25; --darja-line-206: #644051; --darja-fg-207: #a2d2c4; --darja-bg-208: #1c312a; --darja-fg-209: #d4a0b4; --darja-bg-210: #311c23; --darja-fg-211: #d2a2b9; --darja-line-212: #64404e;
 }
