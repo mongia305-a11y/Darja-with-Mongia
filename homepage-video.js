@@ -29,6 +29,11 @@ if (homeVideo) {
     previewTimer = undefined;
   }
 
+  function labelPause(label) {
+    pause.setAttribute('aria-label', label);
+    pause.classList.toggle('is-paused', label === 'Resume preview');
+  }
+
   function showPoster() {
     preview.pause();
     previewStarting = false;
@@ -68,7 +73,7 @@ if (homeVideo) {
         preview.pause();
         preview.hidden = false;
         pause.hidden = false;
-        pause.textContent = 'Resume preview';
+        labelPause('Resume preview');
       } else {
         showPoster();
       }
@@ -88,7 +93,7 @@ if (homeVideo) {
     frame.classList.remove('preview-loading');
     preview.hidden = false;
     pause.hidden = false;
-    pause.textContent = 'Pause preview';
+    labelPause('Pause preview');
   });
 
   preview.addEventListener('ended', () => {
@@ -116,7 +121,7 @@ if (homeVideo) {
     } else {
       pausedByVisitor = true;
       preview.pause();
-      pause.textContent = 'Resume preview';
+      labelPause('Resume preview');
     }
   });
 
@@ -131,6 +136,11 @@ if (homeVideo) {
       updatePreview();
     }, { threshold: .55 });
     observer.observe(frame);
+
+    // The materials and the booking button move for a few seconds each time they come into view.
+    new IntersectionObserver(([entry]) => {
+      homeVideo.classList.toggle('is-alive', entry.isIntersecting);
+    }, { threshold: .4 }).observe(homeVideo.querySelector('.home-video-materials'));
   }
 
   play.addEventListener('click', event => {
