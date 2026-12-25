@@ -414,3 +414,96 @@ html[data-theme="dark"] .social-tile-art { box-shadow: 0 0 0 4px #4a3b52, 0 10px
   .home-social-tile b { font-size: .84rem; }
   .home-social-tile small { font-size: .78rem; }
 }
+
+/* Top of Home: a clean headline and the teaching numbers. */
+html .home-page .hero-title {
+  color: #3b2c3d;
+  font-family: Poppins, sans-serif;
+  font-size: clamp(2rem, 3.45vw, 2.9rem);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -.035em;
+}
+html .home-page .hero-title em {
+  margin-top: 0;
+  padding-bottom: .16em;
+  color: #a5406f;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.12em;
+  font-weight: 500;
+  letter-spacing: -.02em;
+}
+/* A brush stroke that draws itself once. */
+html .home-page .hero-title em::after {
+  left: 0;
+  bottom: 0;
+  width: 97%;
+  height: .2em;
+  border-radius: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 14' preserveAspectRatio='none'%3E%3Cpath d='M3 10C50 3 120 2 237 6 160 5 90 7 40 12' fill='none' stroke='%23f0a9c5' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  opacity: 1;
+  transform: none;
+}
+html[data-theme="dark"] .home-page .hero-title { color: #faf0f5; }
+html[data-theme="dark"] .home-page .hero-title em { color: #fac1db; }
+html .home-page .hero-text > p { margin-top: 1rem; line-height: 1.7; }
+
+.hero .darja-trust-card {
+  width: min(100%, 34rem);
+  margin-top: 1.6rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: #645260;
+  background: none;
+}
+.hero .darja-trust-card .hero-teaching-stats { gap: .75rem; align-items: stretch; }
+.hero .darja-trust-card .hero-teaching-stat {
+  justify-content: flex-start;
+  gap: .1rem;
+  padding: .95rem .5rem .85rem;
+  border-radius: 1.25rem;
+  background: #fff;
+  box-shadow: 0 6px 22px #5b36521a;
+}
+.hero .darja-trust-card .hero-teaching-stat svg {
+  box-sizing: border-box;
+  width: 34px;
+  height: 34px;
+  margin-bottom: .35rem;
+  padding: 8px;
+  border-radius: 50%;
+  color: #a5406f;
+  background: #fdeaf1;
+}
+.hero .darja-trust-card .hero-teaching-stat:nth-child(2) svg { color: #97640a; background: #fdf0d0; }
+.hero .darja-trust-card .hero-teaching-stat:nth-child(3) svg { color: #2a7a5c; background: #dff2e9; }
+html .home-page .hero .darja-trust-card .hero-teaching-stat dd {
+  color: #3b2c3d;
+  font-size: clamp(1.25rem, 2.1vw, 1.6rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -.02em;
+}
+.hero-teaching-stat dd small { margin-left: .1em; color: #756371; font-size: .58em; font-weight: 500; letter-spacing: 0; }
+html .home-page .hero .darja-trust-card .hero-teaching-stat dt { font-size: .78rem; line-height: 1.35; text-wrap: balance; }
+html .home-page .hero .darja-trust-card .darja-stats-source { max-width: none; margin: .7rem 0 0; padding: 0; border: 0; line-height: 1.4; }
+.hero .darja-trust-card .darja-stats-source a { display: inline-block; padding: .4rem 0; text-decoration-color: #e5a9c3; text-decoration-thickness: 1.5px; text-underline-offset: .3em; }
+.hero .darja-trust-card .darja-stats-source a:hover { text-decoration-color: currentColor; }
+html[data-theme="dark"] .hero .darja-trust-card { color: #e7d2df; background: none; }
+html[data-theme="dark"] .hero .darja-trust-card .hero-teaching-stat:nth-child(n) svg { color: #f7b7da; background: #4a3547; }
+html[data-theme="dark"] .hero .darja-trust-card .hero-teaching-stat { background: #332636; box-shadow: none; }
+html[data-theme="dark"] .home-page .hero .darja-trust-card .hero-teaching-stat dd { color: #faf0f5; }
+html[data-theme="dark"] .hero-teaching-stat dd small { color: #dcc8d6; }
+@media (max-width: 480px) {
+  .hero .darja-trust-card .hero-teaching-stats { gap: .5rem; }
+  .hero .darja-trust-card .hero-teaching-stat { padding-inline: .3rem; }
+}
+@media (max-width: 359px) {
+  html .home-page .hero-title { font-size: 1.72rem; }
+  .home-video-materials li { font-size: .74rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .home-page .hero-title em::after { animation: home-brush .9s ease-out .35s both; }
+}
+@keyframes home-brush { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
