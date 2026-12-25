@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PARTS = (
     "home-styles-c20111c76c95.css", "home-inline.css", "home-styles-4d566e4881a2.css",
     "home-inline-2.css", "learning-paths.css", "site-navigation.css", "motion.css",
-    "homepage-video.css", "home-tunisian.css", "flipbook-offer.css",
+    "homepage-video.css", "home-tunisian.css", "home-try.css", "flipbook-offer.css",
 )
 joined = "\n".join((ROOT / part).read_text() for part in PARTS)
 small = subprocess.run(
