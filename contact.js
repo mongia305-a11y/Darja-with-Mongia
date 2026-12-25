@@ -4,7 +4,7 @@
   if (document.getElementById('darja-contact-dialog')) return;
   const stylesheet = document.createElement('link');
   stylesheet.rel = 'stylesheet';
-  stylesheet.href = new URL('contact.css?v=dark1', document.currentScript.src).href;
+  stylesheet.href = new URL('contact.css?v=2', document.currentScript.src).href;
   document.head.appendChild(stylesheet);
   const dialog = document.createElement('dialog');
   dialog.id = 'darja-contact-dialog';
@@ -30,6 +30,7 @@
       <input type="hidden" name="_subject" value="New message — Darja with Mongia">
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_next" value="https://darjawithmongia.com/message-sent.html">
       <input type="hidden" name="_replyto" value="">
       <input type="hidden" name="_url" value="">
       <input class="darja-contact-honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -121,6 +122,6 @@
     }
     form.elements._replyto.value = form.elements.email.value;
     form.elements._url.value = window.location.origin + window.location.pathname;
-    setStatus('A new tab has opened to send your message. Please check it for the confirmation. If no tab opened, use the email link below.', 'pending');
+    setStatus('Your message is being sent in a new tab. When you see the thank-you page there, it has been sent. If no tab opened, use the email link below.', 'pending');
   });
 })();
