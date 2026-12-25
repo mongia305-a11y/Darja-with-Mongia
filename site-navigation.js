@@ -128,4 +128,9 @@
   }
 
   addLessonChannels();
+
+  // The Contact link opens a message box. If this script cannot load, the link still opens an email.
+  const contact = document.createElement('script');
+  contact.src = '/contact.js?v=2';
+  document.head.append(contact);
 })();

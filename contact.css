@@ -15,13 +15,13 @@
 }
 .darja-contact-close:hover { background: var(--darja-bg-65, #f8dce8); transform: none; opacity: 1; }
 .darja-contact-dialog .darja-contact-heading { margin: 4px 30px 12px; font: 600 32px/1.2 Georgia, "Times New Roman", serif; text-align: center; }
-.darja-contact-dialog .darja-contact-intro { margin: 0 0 24px; color: var(--darja-fg-145, #657080); font: 400 14px/1.7 "Poppins", sans-serif; text-align: center; }
+.darja-contact-dialog .darja-contact-intro { margin: 0 0 24px; color: var(--darja-fg-145, #657080); font: 400 14px/1.7 "Poppins", "Darja Footer", sans-serif; text-align: center; }
 .darja-contact-dialog form { display: grid; gap: 16px; margin: 0; }
-.darja-contact-dialog label { display: grid; gap: 7px; margin: 0; color: var(--darja-fg-131, #4e5965); font: 500 13px/1.5 "Poppins", sans-serif; }
+.darja-contact-dialog label { display: grid; gap: 7px; margin: 0; color: var(--darja-fg-131, #4e5965); font: 500 13px/1.5 "Poppins", "Darja Footer", sans-serif; }
 .darja-contact-dialog input, .darja-contact-dialog textarea {
   display: block; width: 100%; min-width: 0; margin: 0; padding: 12px 14px;
   border: 1px solid var(--darja-line-200, #e4d6e0); border-radius: 12px; color: var(--darja-fg-63, #3f4c4a); background: var(--darja-bg-8, #fff);
-  font: 400 16px/1.5 "Poppins", sans-serif;
+  font: 400 16px/1.5 "Poppins", "Darja Footer", sans-serif;
 }
 .darja-contact-dialog input { min-height: 48px; }
 .darja-contact-dialog textarea { min-height: 140px; resize: vertical; }
@@ -29,15 +29,15 @@
 .darja-contact-dialog .darja-contact-send {
   width: 100%; min-height: 48px; margin: 0; padding: 12px 20px;
   border: 1px solid var(--darja-line-202, #cf91ae); border-radius: 999px; color: var(--darja-fg-203, #542740); background: var(--darja-bg-204, #edb6cc);
-  font: 600 15px/1.5 "Poppins", sans-serif; cursor: pointer;
+  font: 600 15px/1.5 "Poppins", "Darja Footer", sans-serif; cursor: pointer;
 }
 .darja-contact-send:hover { background: var(--darja-bg-205, #f6dce7); transform: none; opacity: 1; }
 .darja-contact-send:disabled { cursor: wait; opacity: .7; }
 .darja-contact-dialog :is(input, textarea, button, a):focus-visible { outline: 3px solid var(--darja-line-206, #884565); outline-offset: 3px; }
-.darja-contact-dialog .darja-contact-status { margin: 0; padding: 10px 12px; border-radius: 10px; color: var(--darja-fg-199, #69475a); background: var(--darja-bg-8, #fff); font: 400 13px/1.6 "Poppins", sans-serif; }
+.darja-contact-dialog .darja-contact-status { margin: 0; padding: 10px 12px; border-radius: 10px; color: var(--darja-fg-199, #69475a); background: var(--darja-bg-8, #fff); font: 400 13px/1.6 "Poppins", "Darja Footer", sans-serif; }
 .darja-contact-status[data-state="success"] { color: var(--darja-fg-207, #315d50); background: var(--darja-bg-208, #e3f2ed); }
 .darja-contact-status[data-state="error"] { color: var(--darja-fg-209, #793750); background: var(--darja-bg-210, #fce3ec); }
-.darja-contact-dialog .darja-contact-note, .darja-contact-dialog .darja-contact-email { margin: 0; color: var(--darja-fg-145, #657080); font: 400 12px/1.6 "Poppins", sans-serif; text-align: center; }
+.darja-contact-dialog .darja-contact-note, .darja-contact-dialog .darja-contact-email { margin: 0; color: var(--darja-fg-145, #657080); font: 400 12px/1.6 "Poppins", "Darja Footer", sans-serif; text-align: center; }
 .darja-contact-dialog .darja-contact-email { margin-top: 16px; }
 .darja-contact-email a { color: var(--darja-fg-211, #884565); overflow-wrap: anywhere; text-underline-offset: 3px; }
 .darja-contact-dialog [hidden], .darja-contact-dialog .darja-contact-honey { display: none !important; }
@@ -51,7 +51,12 @@
   .home-page .podcast-nav > a, .home-page .podcast-nav .lesson-menu-link { font-size: 17px; }
 }
 
-.darja-contact-dialog .darja-contact-reply-time { margin: -12px 0 22px; color: var(--darja-fg-199, #69475a); font: 500 12px/1.6 "Poppins", sans-serif; text-align: center; }
-.darja-contact-dialog .darja-contact-word-count { margin: -9px 0 0; color: var(--darja-fg-145, #657080); font: 400 12px/1.5 "Poppins", sans-serif; text-align: right; }
+.darja-contact-dialog .darja-contact-reply-time { margin: -12px 0 22px; color: var(--darja-fg-199, #69475a); font: 500 12px/1.6 "Poppins", "Darja Footer", sans-serif; text-align: center; }
+.darja-contact-dialog .darja-contact-word-count { margin: -9px 0 0; color: var(--darja-fg-145, #657080); font: 400 12px/1.5 "Poppins", "Darja Footer", sans-serif; text-align: right; }
 .darja-contact-dialog .darja-contact-word-count[data-state="error"] { color: var(--darja-fg-209, #793750); font-weight: 600; }
 .darja-contact-dialog textarea[aria-invalid="true"] { border-color: var(--darja-line-212, #a44c70); }
+
+/* Dark colours for pages that do not load theme.css, such as Private Lessons and Shop. */
+html[data-theme="dark"] .darja-contact-dialog {
+  --darja-line-62: #634159; --darja-fg-63: #f2ebf4; --darja-bg-196: #311c27; --darja-shadow-197: rgba(0,0,0,0.200); --darja-bg-198: rgba(48, 42, 53, .45); --darja-fg-199: #d2a2bd; --darja-bg-65: #311c25; --darja-fg-145: #c6bbce; --darja-fg-131: #c6bbce; --darja-line-200: #624159; --darja-bg-8: #27222b; --darja-fg-201: #c6bbce; --darja-line-202: #644050; --darja-fg-203: #d3a1bd; --darja-bg-204: #412530; --darja-bg-205: #311c25; --darja-line-206: #644051; --darja-fg-207: #a2d2c4; --darja-bg-208: #1c312a; --darja-fg-209: #d4a0b4; --darja-bg-210: #311c23; --darja-fg-211: #d2a2b9; --darja-line-212: #64404e;
+}
