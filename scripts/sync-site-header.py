@@ -16,8 +16,8 @@ pages = (
     "thank-you-in-tunisian-arabic.html", "message-sent.html",
 )
 shared_assets = (
-    '<link rel="stylesheet" href="/site-navigation.css?v=nav8">\n'
-    '  <script defer src="/site-navigation.js?v=nav8"></script>\n'
+    '<link rel="stylesheet" href="/site-navigation.css?v=nav9">\n'
+    '  <script defer src="/site-navigation.js?v=nav9"></script>\n'
 )
 footer = (root / "scripts/partials/site-footer.html").read_text().strip()
 # Pages without the cookie script get a plain link where its button would be.
@@ -35,8 +35,8 @@ for name in pages:
 for name in pages:
     path = root / name
     html = path.read_text()
-    html = re.sub(r'(/site-navigation\.(?:css|js)\?v=)[\w.-]+', r'\g<1>nav8', html)
-    if "<!-- shared-header:start -->" in html and '/theme.js?v=phase2' in html and '/site-navigation.js?v=nav8' in html:
+    html = re.sub(r'(/site-navigation\.(?:css|js)\?v=)[\w.-]+', r'\g<1>nav9', html)
+    if "<!-- shared-header:start -->" in html and '/theme.js?v=phase2' in html and '/site-navigation.js?v=nav9' in html:
         updated = re.sub(r'<!-- shared-header:start -->.*?<!-- shared-header:end -->', lambda _: header, html, count=1, flags=re.S)
         path.write_text(updated)
         continue
