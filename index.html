@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <script src="/theme.js?v=phase2"></script>
-  <link rel="stylesheet" href="/home.css?v=3">
+  <link rel="stylesheet" href="/home.css?v=4">
 
   <script src="cookie-consent-9ecc6df2d99d.js?v=4" defer></script>
   <meta name="google-site-verification" content="zJAbS_IWqtqFi3CZI5wleUfEBW05biST5pAYUlUQzvg" />
@@ -20,7 +20,7 @@
 
   <script defer src="/site-navigation.js?v=nav9"></script>
   <script defer src="/motion.js?v=review1"></script>
-  <script defer src="/homepage-video.js"></script>
+  <script defer src="/homepage-video.js?v=2"></script>
   <script defer src="/home-stickers.js?v=3"></script>
   <script defer src="/flipbook-offer.js?v=1"></script>
 </head>
@@ -142,20 +142,22 @@ with <em>confidence.</em>
         <strong>Learn Tunisian Arabic.<br><em>Speak like a local.</em></strong>
       </div>
       <video class="home-video-preview" data-preview-src="/media/homepage/meet-mongia-introduction-preview.mp4" preload="none" muted playsinline aria-hidden="true" hidden></video>
+      <button class="home-video-pause" type="button" aria-label="Pause preview" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="video-icon-pause" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/><path class="video-icon-resume" d="M8 5v14l11-7z"/></svg></button>
+      <video class="home-video-full" preload="none" playsinline controls aria-label="Meet Mongia, your Tunisian Arabic teacher" hidden></video>
+    </div>
+    <div class="home-video-watch">
       <a class="home-video-play" href="/media/homepage/meet-mongia-introduction.mp4" aria-label="Play Meet your teacher video">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
         <span>Meet your teacher</span>
       </a>
-      <button class="home-video-pause" type="button" hidden>Pause preview</button>
-      <video class="home-video-full" preload="none" playsinline controls aria-label="Meet Mongia, your Tunisian Arabic teacher" hidden></video>
     </div>
     <ul class="home-video-materials" aria-label="Lesson materials">
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h5M9 12h6m-6 4h6"/></svg>PDF materials</li>
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14v-2a9 9 0 1 1 18 0v2M3 13h5v7H5a2 2 0 0 1-2-2zm18 0h-5v7h3a2 2 0 0 0 2-2z"/></svg>Audio recordings</li>
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="14" height="13" rx="2"/><path d="M4 16H3V4h14v1m-6 7h6m-6 4h4"/></svg>Flashcards</li>
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Vocabulary lists</li>
+      <li class="material-pdf"><span class="material-art"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#4a2c3d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path class="mat-sheet-back" d="M20 12h22v38H20z" fill="#f7bcd4"/><g class="mat-sheet"><path d="M16 9h20l10 10v36H16z" fill="#fff"/><path d="M36 9v10h10" fill="#fbd9e6"/><path d="M22 26h17M22 32h12" stroke="#c98aa6"/><rect x="11" y="38" width="27" height="12" rx="3" fill="#d9558f"/><path d="M17 47v-6h2.2a1.8 1.8 0 0 1 0 3.7H17M24 41v6h1.2a3 3 0 0 0 0-6zM32.5 47v-6h3M32.5 44h2.4" stroke="#fff" stroke-width="1.5"/></g></svg></span><span>PDF materials</span></li>
+      <li class="material-audio"><span class="material-art"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#4a2c3d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 37v-5a20 20 0 0 1 40 0v5" stroke-width="6.5"/><path d="M12 37v-5a20 20 0 0 1 40 0v5" stroke="#5ea9d9" stroke-width="2.6"/><rect x="7" y="34" width="11" height="19" rx="5" fill="#5ea9d9"/><rect x="46" y="34" width="11" height="19" rx="5" fill="#5ea9d9"/><g class="mat-bars" stroke="#d9558f" stroke-width="3.6"><path d="M25 39v8"/><path d="M32 33v20"/><path d="M39 38v10"/></g></svg></span><span>Audio recordings</span></li>
+      <li class="material-cards"><span class="material-art"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#4a2c3d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="15" width="30" height="38" rx="5" fill="#f2bb55" transform="rotate(-10 25 34)"/><g class="mat-flip"><rect x="22" y="12" width="31" height="40" rx="5" fill="#fff"/><g class="mat-front" fill="#a8327a" stroke="none" text-anchor="middle"><text x="37.5" y="36" font-size="25" font-weight="700" font-family="Tahoma, Arial, sans-serif">ع</text></g><g class="mat-back" fill="#1f7a68" stroke="none" text-anchor="middle"><text x="37.5" y="41" font-size="25" font-weight="700" font-family="Poppins, sans-serif">3</text></g></g></svg></span><span>Flashcards</span></li>
+      <li class="material-list"><span class="material-art"><svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#4a2c3d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="11" width="40" height="44" rx="5" fill="#fff"/><path d="M12 20v-4a5 5 0 0 1 5-5h30a5 5 0 0 1 5 5v4z" fill="#5aa87c"/><path d="M22 7v8M42 7v8"/><path d="M31 28h14M31 37.5h11M31 47h14" stroke="#8fb9a4"/><g class="mat-ticks" stroke="#d9558f" stroke-width="2.8"><path pathLength="1" d="M18 28l3 3 5-6"/><path pathLength="1" d="M18 37.5l3 3 5-6"/><path pathLength="1" d="M18 47l3 3 5-6"/></g></svg></span><span>Vocabulary lists</span></li>
     </ul>
-    <a class="home-video-book" href="/live-lessons/#free-introduction">Book your free 30-minute introduction</a>
+    <a class="home-video-book" href="/live-lessons/#free-introduction"><svg viewBox="-16 -16 32 32" aria-hidden="true"><g fill="#fff" stroke="#4a2036" stroke-width="1.4"><ellipse cy="-8.5" rx="4.6" ry="6"/><ellipse cy="-8.5" rx="4.6" ry="6" transform="rotate(72)"/><ellipse cy="-8.5" rx="4.6" ry="6" transform="rotate(144)"/><ellipse cy="-8.5" rx="4.6" ry="6" transform="rotate(216)"/><ellipse cy="-8.5" rx="4.6" ry="6" transform="rotate(288)"/><circle r="3.6" fill="#f2bb55"/></g></svg><span>Book your free 30-minute introduction</span></a>
   </div>
 </section>
 
