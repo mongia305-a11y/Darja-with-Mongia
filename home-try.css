@@ -1,5 +1,5 @@
-/* Home: the one-minute lesson and the free introduction steps. */
-.home-try {
+/* Home: the one-minute lesson, student reviews and the free introduction steps. */
+.home-try, .home-reviews {
   --try-ink: #3b2c3d;
   --try-soft: #645260;
   --try-accent: #9f3f63;
@@ -23,8 +23,8 @@
   border-radius: 2rem;
   background: #e6f3fb;
 }
-.home-try h2 { margin: 0; font-size: clamp(1.55rem, 3vw, 2rem); line-height: 1.2; letter-spacing: -.02em; color: inherit; }
-.home-try p { margin: 0; }
+.home-try h2, .home-reviews h2 { margin: 0; font-size: clamp(1.55rem, 3vw, 2rem); line-height: 1.2; letter-spacing: -.02em; color: inherit; }
+.home-try p, .home-reviews p { margin: 0; }
 .try-tag { display: inline-block; margin-bottom: .8rem !important; padding: .25rem .8rem; border-radius: 1rem; color: #1d5a80; background: #fff; font-size: .82rem; font-weight: 600; }
 .try-intro > p:not(.try-tag) { margin-top: .7rem; color: var(--try-soft); line-height: 1.6; }
 .try-steps { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.3rem 0 0; padding: 0; list-style: none; counter-reset: try; }
@@ -72,6 +72,17 @@
 .try-hint { min-height: 3em; color: var(--try-soft); font-size: .92rem; line-height: 1.5; }
 .home-try :is(button, a):focus-visible { outline: 3px solid var(--try-accent); outline-offset: 3px; }
 
+.reviews-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.5rem; }
+.reviews-score { display: flex; align-items: center; gap: .6rem; color: var(--try-soft); }
+.reviews-score b { color: var(--try-ink); }
+.review-stars { color: #c98a12; letter-spacing: .1em; }
+.home-reviews ul { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(0, 1fr)); gap: 1.1rem; margin: 1.3rem 0 1rem; padding: 0; list-style: none; }
+.home-reviews li { display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; padding: 1.4rem 1.3rem 1.2rem; border-radius: 1.4rem; background: var(--try-paper); box-shadow: 0 6px 22px #5b36521a; }
+.home-reviews li::before { content: "“"; height: 1.6rem; color: #e58fb3; font: 700 3.6rem/1 Georgia, serif; }
+.home-reviews blockquote { flex: 1; margin: 0; line-height: 1.65; }
+.review-name { font-size: .9rem; color: var(--try-soft); }
+.review-name b { margin-right: .35rem; color: var(--try-accent); font-size: 1rem; }
+
 .intro-steps { margin: 0 0 1.5rem; }
 .intro-steps h3 { margin: 0 0 1rem; font-size: 1.15rem; }
 .intro-steps ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; counter-reset: intro; }
@@ -81,7 +92,7 @@
 .intro-steps li span { font-size: .94rem; }
 .intro-steps > p { margin: 1.1rem 0 0; font-weight: 600; }
 
-html[data-theme="dark"] .home-try { --try-ink: #faf0f5; --try-soft: #dcc8d6; --try-accent: #f5bbd6; --try-paper: #332636; --try-line: #634956; --booking-accent: #efaccb; --booking-accent-ink: #38202d; }
+html[data-theme="dark"] :is(.home-try, .home-reviews) { --try-ink: #faf0f5; --try-soft: #dcc8d6; --try-accent: #f5bbd6; --try-paper: #332636; --try-line: #634956; --booking-accent: #efaccb; --booking-accent-ink: #38202d; }
 html[data-theme="dark"] .home-try { background: #22303b; }
 html[data-theme="dark"] .try-bubble { background: #4a3547; }
 html[data-theme="dark"] .try-out .try-bubble { background: #2c4a41; }
@@ -91,9 +102,10 @@ html[data-theme="dark"] .try-out .try-play { color: #fff; }
 html[data-theme="dark"] .try-again.is-playing { background: #4a3547; }
 html[data-theme="dark"] .try-say { background: #4a3f2c; }
 html[data-theme="dark"] .try-say span { color: #eaddc4; }
+html[data-theme="dark"] .review-stars { color: #f2bb55; }
 
 @media (max-width: 760px) {
-  .home-try { width: min(100% - 2rem, 34rem); margin-top: 2.25rem; }
+  .home-try, .home-reviews { width: min(100% - 2rem, 34rem); margin-top: 2.25rem; }
   .home-try { grid-template-columns: minmax(0, 1fr); padding: 1.5rem 1rem 1rem; }
   .try-intro { text-align: center; }
   .try-steps { justify-content: center; gap: .2rem; }
@@ -101,6 +113,7 @@ html[data-theme="dark"] .try-say span { color: #eaddc4; }
   .try-done h3 { text-align: center; }
   .try-next { align-self: stretch; }
   .try-actions > button { flex: 1 1 auto; }
+  .home-reviews ul { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
   .intro-steps ol { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
   .intro-steps li { min-height: 2.4rem; padding: 0 0 0 3.3rem; }
   .intro-steps li:not(:last-child)::after { top: 2.7rem; right: auto; bottom: -.9rem; left: 1.1rem; border-top: 0; border-left: 3px dotted #e5a9c3; }
