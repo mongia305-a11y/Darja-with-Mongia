@@ -131,6 +131,8 @@
   function enhanceForm(candidate) {
     if (candidate.dataset.darjaEnhanced) return;
     candidate.dataset.darjaEnhanced = 'true';
+    // Kit's script stores a visitor ID, so contact Kit only once someone uses the form.
+    candidate.addEventListener('focusin', loadClient, { once: true });
     const input = candidate.querySelector('input[name="email_address"]');
     if (input) {
       input.type = 'email';
@@ -219,7 +221,6 @@
     stopAutomaticOpening();
     updateFallback();
     document.documentElement.classList.add('darja-newsletter-open');
-    loadClient();
     return true;
   }
 
@@ -229,7 +230,6 @@
       closePopup();
       return;
     }
-    loadClient();
     if (signupPage || /placement-test\.html$/.test(location.pathname) || !canOpenAutomatically()) {
       stopAutomaticOpening();
       return;
